@@ -1,4 +1,5 @@
 import { quickMappings } from '../../learning/data/quickMappings';
+import { stage3aQuestions } from './bank/stage3a';
 import { stage2Questions } from './bank/stage2';
 import probability from './bank/probability';
 import batchA from './bank/batch-a';
@@ -18,6 +19,6 @@ export { difficulties, difficultyLabels, questionTypes } from './schema';
 export type { MultipleChoiceQuestion, Difficulty, MultipleChoiceQuestionType } from './schema';
 
 // One validation pass across all files also detects duplicate IDs across subjects.
-const bank: MultipleChoiceQuestion[] = [...probability, ...statistics, ...measureTheory, ...stochasticProcesses, ...stochasticCalculus, ...batchA, ...batchB, ...finance, ...programming, ...machineLearning, ...stage2Questions];
+const bank: MultipleChoiceQuestion[] = [...probability, ...statistics, ...measureTheory, ...stochasticProcesses, ...stochasticCalculus, ...batchA, ...batchB, ...finance, ...programming, ...machineLearning, ...stage2Questions, ...stage3aQuestions];
 validateMultipleChoiceBank(bank);
 export const questions = bank.map(q => ({ ...q, practiceMode: 'quick' as const, objectiveIds: quickMappings[q.id]?.objectiveIds ?? [] }));

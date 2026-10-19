@@ -1,4 +1,5 @@
 import type { LearningObjective } from '../schema';
+import { stage3aObjectives } from './stage3aObjectives';
 import { stage2Objectives } from './stage2Objectives';
 export const objectives = [
   {
@@ -1180,5 +1181,6 @@ export const objectives = [
       "lo-stochastic-calculus-ito-integral"
     ]
   },
-  ...stage2Objectives
+  ...stage2Objectives,
+  ...stage3aObjectives
 ] satisfies LearningObjective[];

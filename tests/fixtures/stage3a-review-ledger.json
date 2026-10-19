@@ -1,0 +1,1761 @@
+[
+  {
+    "id": "s3a-prob-countable-uniform",
+    "difficultyRationale": "Uses a two-case contradiction with countable additivity and finite partial sums.",
+    "verificationBasis": "If $c=0$, countable additivity gives $P(\\mathbb N)=\\sum_{n\\ge1}0=0$. If $c>0$, choose an integer $m>1/c$; the first $m$ points have mass $mc>1$. Nonnegativity excludes $c<0$. Hence there is no uniform probability on a countably infinite set with this sigma-algebra.",
+    "overlapReview": "Existing probability-space questions cover normalisation and summable events, not impossibility of a countable uniform model.",
+    "objectiveReview": "Directly assesses: lo-probability-probability-spaces. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. Reference is a directly supporting result or explicitly a foundation: see the question knowledgeIds; full specialised derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3a-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "Yes, with $c=0$.",
+        "accepted": false,
+        "review": "Countable union of zero-mass singletons has mass zero, violating total mass one."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "Yes, with any sufficiently small $c>0$.",
+        "accepted": false,
+        "review": "Any positive c fails on a sufficiently large finite initial segment."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "No such probability exists.",
+        "accepted": true,
+        "review": "The zero and positive cases exhaust all nonnegative singleton masses."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "Yes, with $c=1$.",
+        "accepted": false,
+        "review": "Two points alone would have total mass two."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Executable finite checks support the recorded exact argument; they do not prove uncountable-set claims, continuous-time theorems or asymptotic limits.",
+    "sources": [
+      "https://www.statslab.cam.ac.uk/~james/Lectures/pmall.pdf",
+      "Explicit axiom/series/likelihood/coupling argument in this record; executable checks in scripts/verify-stage3a-code.ts"
+    ],
+    "assumptionsChecked": "All singleton events are measurable; countably additive probability, not finite additivity; c≥0.",
+    "objectiveIds": [
+      "lo-probability-probability-spaces"
+    ],
+    "familyId": "s3a-prob-countable-uniform",
+    "knowledgeIds": [
+      "def-probability-space"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "s3a-prob-self-information",
+    "difficultyRationale": "Requires recognising shared event information and solving the independence equation p=p².",
+    "verificationBasis": "The event $A$ is in both $\\sigma(X)$ and $\\sigma(1_A)$. Independence therefore gives $p=P(A\\cap A)=p^2$, so $p$ is zero or one. Both endpoints are attainable by a constant $X$ on the appropriate side of $a$. A nontrivial deterministic piece of information about $X$ cannot be independent of $X$.",
+    "overlapReview": "Uses containment of sigma-algebras to rule out independent self-information; distinct from parity and Gaussian covariance examples.",
+    "objectiveReview": "Directly assesses: lo-probability-independence. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. Reference is a directly supporting result or explicitly a foundation: see the question knowledgeIds; full specialised derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3a-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "$p=1/2$.",
+        "accepted": false,
+        "review": "At p=1/2 the joint probability is 1/2, while the product is 1/4."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "$p\\in\\{0,1\\}$.",
+        "accepted": true,
+        "review": "Solving p=p² on [0,1] gives exactly the two endpoints."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "Every $p\\in[0,1]$ is possible.",
+        "accepted": false,
+        "review": "Interior probabilities fail p=p²."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "$p=0$ only.",
+        "accepted": false,
+        "review": "A constant X≤a gives p=1 and a constant indicator, so one is allowed."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Executable finite checks support the recorded exact argument; they do not prove uncountable-set claims, continuous-time theorems or asymptotic limits.",
+    "sources": [
+      "https://www.statslab.cam.ac.uk/~james/Lectures/pmall.pdf",
+      "Explicit axiom/series/likelihood/coupling argument in this record; executable checks in scripts/verify-stage3a-code.ts"
+    ],
+    "assumptionsChecked": "X is real and measurable; the indicator and event use the same X; both endpoint cases checked.",
+    "objectiveIds": [
+      "lo-probability-independence"
+    ],
+    "familyId": "s3a-prob-self-information",
+    "knowledgeIds": [
+      "def-mutual-independence"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "s3a-prob-discrete-pit",
+    "difficultyRationale": "Requires evaluating a CDF on its atomic support and retaining the input masses.",
+    "verificationBasis": "The only inputs are $X=0$ and $X=1$, with masses $1-p$ and $p$. Since $F_X(0)=1-p$ and $F_X(1)=1$, pushing those masses through $F_X$ gives the stated two-atom law. The usual unrandomised probability integral transform needs a continuous CDF to yield a uniform law; it does not apply here.",
+    "overlapReview": "Existing transformations use continuous or mixed transforms, not the failure of the unrandomised discrete probability integral transform.",
+    "objectiveReview": "Directly assesses: lo-probability-random-variables. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. Reference is a directly supporting result or explicitly a foundation: see the question knowledgeIds; full specialised derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3a-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "Uniform on $(0,1)$.",
+        "accepted": false,
+        "review": "The transformed variable has two atoms, unlike the continuous uniform law."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "Bernoulli$(p)$.",
+        "accepted": false,
+        "review": "Its lower value is 1−p, strictly between zero and one, rather than zero."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "It equals $1$ almost surely.",
+        "accepted": false,
+        "review": "With probability 1−p>0 the value is 1−p<1, so the transformed variable is not constant. This distractor also stays distinct at p=1/2."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "It equals $1-p$ with probability $1-p$ and $1$ with probability $p$.",
+        "accepted": true,
+        "review": "Evaluation of the CDF at the two support points gives these values and masses."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Executable finite checks support the recorded exact argument; they do not prove uncountable-set claims, continuous-time theorems or asymptotic limits.",
+    "sources": [
+      "https://www.statslab.cam.ac.uk/~james/Lectures/pmall.pdf",
+      "Explicit axiom/series/likelihood/coupling argument in this record; executable checks in scripts/verify-stage3a-code.ts"
+    ],
+    "assumptionsChecked": "0<p<1, including p=1/2; ordinary right-continuous CDF; no randomised PIT.",
+    "objectiveIds": [
+      "lo-probability-random-variables"
+    ],
+    "familyId": "s3a-prob-discrete-pit",
+    "knowledgeIds": [
+      "def-pushforward-measure"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "s3a-prob-random-reflection",
+    "difficultyRationale": "Requires conditional distribution invariance and a diagonal-event argument for dependence.",
+    "verificationBasis": "Conditionally on either value of $B$, $Y$ is uniform, so its law does not depend on $B$. However, $P(Y=U)=1/2$: the B=0 branch gives equality, while the B=1 branch requires U=1/2, a null event. Independent continuous uniforms have zero probability of equality, so $Y$ and $U$ are dependent despite each being uniform.",
+    "overlapReview": "Tests invariance under a random measure-preserving transformation and a singular joint law, rather than Gaussian sign mixing or changed numeric transforms.",
+    "objectiveReview": "Directly assesses: lo-probability-random-variables, lo-probability-independence. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. Reference is a directly supporting result or explicitly a foundation: see the question knowledgeIds; full specialised derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3a-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "Y is independent of B, but Y is not independent of U.",
+        "accepted": true,
+        "review": "The conditional laws agree for B, whereas the diagonal has positive mass for (U,Y)."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "Y is independent of both B and U.",
+        "accepted": false,
+        "review": "Independence of U and Y would give zero mass to the diagonal."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "Y is independent of U, but not of B.",
+        "accepted": false,
+        "review": "Both assertions are reversed: conditional uniformity gives independence from B."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "Y is independent of neither B nor U.",
+        "accepted": false,
+        "review": "The common uniform conditional law proves independence from B."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Executable finite checks support the recorded exact argument; they do not prove uncountable-set claims, continuous-time theorems or asymptotic limits.",
+    "sources": [
+      "https://www.statslab.cam.ac.uk/~james/Lectures/pmall.pdf",
+      "Explicit axiom/series/likelihood/coupling argument in this record; executable checks in scripts/verify-stage3a-code.ts"
+    ],
+    "assumptionsChecked": "Continuous uniform input and independent fair bit; equality event at U=1/2 is null.",
+    "objectiveIds": [
+      "lo-probability-random-variables",
+      "lo-probability-independence"
+    ],
+    "familyId": "s3a-prob-random-reflection",
+    "knowledgeIds": [
+      "def-pushforward-measure"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "s3a-prob-uncountable-null-union",
+    "difficultyRationale": "One direct application of the countability restriction in the probability axiom; Easy.",
+    "verificationBasis": "The union is $[0,1]$, which is Borel and has probability one. Every singleton is Borel and null. Countable additivity controls countably many disjoint sets, not this uncountable family. In particular, a countable collection of points is null, but the entire interval is not.",
+    "overlapReview": "Contrasts uncountable unions with the countably infinite uniform-model obstruction; asks for the invalid axiom use rather than equal-mass existence.",
+    "objectiveReview": "Directly assesses: lo-probability-probability-spaces. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. Reference is a directly supporting result or explicitly a foundation: see the question knowledgeIds; full specialised derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3a-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "Singletons are not Borel sets.",
+        "accepted": false,
+        "review": "Closed singletons are Borel."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "The union is not measurable.",
+        "accepted": false,
+        "review": "The union is the whole Borel interval."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "Countable additivity was applied to an uncountable union.",
+        "accepted": true,
+        "review": "The index set is uncountable, outside the additivity axiom."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "The uniform law has positive singleton masses.",
+        "accepted": false,
+        "review": "Lebesgue measure of every singleton is zero."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Executable finite checks support the recorded exact argument; they do not prove uncountable-set claims, continuous-time theorems or asymptotic limits.",
+    "sources": [
+      "https://www.statslab.cam.ac.uk/~james/Lectures/pmall.pdf",
+      "Explicit axiom/series/likelihood/coupling argument in this record; executable checks in scripts/verify-stage3a-code.ts"
+    ],
+    "assumptionsChecked": "Borel sigma-algebra and Lebesgue probability on the unit interval; each singleton and full union measurable.",
+    "objectiveIds": [
+      "lo-probability-probability-spaces"
+    ],
+    "familyId": "s3a-prob-uncountable-null-union",
+    "knowledgeIds": [
+      "def-probability-space"
+    ],
+    "difficulty": "easy"
+  },
+  {
+    "id": "s3a-stat-unbiased-inconsistent",
+    "difficultyRationale": "Separates mean behaviour from a nonvanishing sampling error probability.",
+    "verificationBasis": "$E_\\theta T_n=\\theta$, but $P_\\theta(|T_n-\\theta|>1)=P(|Z|>1)>0$ for standard normal $Z$, independently of $n$. Thus it is unbiased and not consistent. Its variance and MSE stay equal to one: more available data do not help an estimator that ignores them.",
+    "overlapReview": "Existing items define consistency and expectation of a sample mean; this counterexample separates unbiasedness from consistency by ignoring new data.",
+    "objectiveReview": "Directly assesses: lo-statistics-estimation. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. Reference is a directly supporting result or explicitly a foundation: see the question knowledgeIds; full specialised derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3a-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "It is unbiased and consistent.",
+        "accepted": false,
+        "review": "The fixed positive normal tail prevents consistency."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "It is unbiased but inconsistent.",
+        "accepted": true,
+        "review": "Expectation is θ and the nonvanishing tail disproves consistency."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "It is biased but consistent.",
+        "accepted": false,
+        "review": "There is no bias and the tail does not vanish."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "It is biased and its variance tends to zero.",
+        "accepted": false,
+        "review": "Bias is zero and variance remains one."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Executable finite checks support the recorded exact argument; they do not prove uncountable-set claims, continuous-time theorems or asymptotic limits.",
+    "sources": [
+      "Existing Reference identified by the question knowledgeIds (likelihood/risk/conditional-variance/p-value definition); explicit derivation in this record.",
+      "scripts/verify-stage3a-code.ts: independent likelihood improvement, residual decomposition or finite-state enumeration, as applicable."
+    ],
+    "assumptionsChecked": "I.i.d. normal sample with known variance one; T uses the first observation for every n; θ fixed.",
+    "objectiveIds": [
+      "lo-statistics-estimation"
+    ],
+    "familyId": "s3a-stat-unbiased-inconsistent",
+    "knowledgeIds": [
+      "def-statistical-risk"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "s3a-stat-open-mle",
+    "difficultyRationale": "Distinguishes strict increase and supremum from attainment on an open parameter space.",
+    "verificationBasis": "$L(p)=p^n$ is strictly increasing for $0<p<1$. Its supremum is one as $p\\uparrow1$, but the endpoint is excluded. Every admissible $p$ can be improved by $(1+p)/2$. A supremum need not be attained; closing the parameter space would change the answer.",
+    "overlapReview": "Unlike closed constrained-normal and multinomial boundary MLEs, this asks whether an estimator exists on an open space.",
+    "objectiveReview": "Directly assesses: lo-statistics-maximum-likelihood. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. Reference is a directly supporting result or explicitly a foundation: see the question knowledgeIds; full specialised derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3a-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "The unique MLE is $p=1$.",
+        "accepted": false,
+        "review": "One is not an admissible parameter."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "The MLE is $p=1-1/n$.",
+        "accepted": false,
+        "review": "For n=1 this is excluded zero; for n>1 increasing p improves it."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "Every $p\\in(0,1)$ maximises the likelihood.",
+        "accepted": false,
+        "review": "The derivative np^(n−1) is positive throughout the parameter space."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "The likelihood has supremum 1, but no MLE in the parameter space.",
+        "accepted": true,
+        "review": "Strict increase and the excluded upper endpoint prove non-attainment."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Executable finite checks support the recorded exact argument; they do not prove uncountable-set claims, continuous-time theorems or asymptotic limits.",
+    "sources": [
+      "Existing Reference identified by the question knowledgeIds (likelihood/risk/conditional-variance/p-value definition); explicit derivation in this record.",
+      "scripts/verify-stage3a-code.ts: independent likelihood improvement, residual decomposition or finite-state enumeration, as applicable."
+    ],
+    "assumptionsChecked": "n≥1; strictly open Bernoulli parameter space; all observed trials successes.",
+    "objectiveIds": [
+      "lo-statistics-maximum-likelihood"
+    ],
+    "familyId": "s3a-stat-open-mle",
+    "knowledgeIds": [
+      "def-maximum-likelihood"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "s3a-stat-nonidentifiable-mle",
+    "difficultyRationale": "Completes the likelihood square and handles the two-to-one parameter map.",
+    "verificationBasis": "The residual sum of squares decomposes as $\\sum_i(x_i-\\bar x)^2+n(\\theta^2-\\bar x)^2$. The second term has minimum zero at both roots of $\\theta^2=\\bar x$. They are distinct since the mean is positive. The model cannot distinguish the sign of $\\theta$; maximisation does not restore identifiability.",
+    "overlapReview": "Adds nonidentifiability and a set-valued MLE, absent from previous single-maximiser likelihood questions.",
+    "objectiveReview": "Directly assesses: lo-statistics-maximum-likelihood. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. Reference is a directly supporting result or explicitly a foundation: see the question knowledgeIds; full specialised derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3a-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "$\\{\\sqrt{\\bar x}\\}$.",
+        "accepted": false,
+        "review": "The negative root gives exactly the same sampling model and likelihood."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "$\\{\\bar x\\}$.",
+        "accepted": false,
+        "review": "For example at x̄=4, θ=4 gives mean16, whereas θ=±2 fit mean4."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "$\\{-\\sqrt{\\bar x},\\sqrt{\\bar x}\\}$.",
+        "accepted": true,
+        "review": "Both roots and only those roots make the nonnegative residual term zero."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "There is no maximum.",
+        "accepted": false,
+        "review": "Both finite roots attain the minimum squared residual and hence the maximum likelihood."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Executable finite checks support the recorded exact argument; they do not prove uncountable-set claims, continuous-time theorems or asymptotic limits.",
+    "sources": [
+      "Existing Reference identified by the question knowledgeIds (likelihood/risk/conditional-variance/p-value definition); explicit derivation in this record.",
+      "scripts/verify-stage3a-code.ts: independent likelihood improvement, residual decomposition or finite-state enumeration, as applicable."
+    ],
+    "assumptionsChecked": "Known variance one; θ ranges over all reals; positive observed mean ensures two distinct roots.",
+    "objectiveIds": [
+      "lo-statistics-maximum-likelihood"
+    ],
+    "familyId": "s3a-stat-nonidentifiable-mle",
+    "knowledgeIds": [
+      "def-maximum-likelihood"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "s3a-stat-rao-blackwell-equality",
+    "difficultyRationale": "Derives an equality condition from total variance and rejects irrelevant estimator properties.",
+    "verificationBasis": "Total variance gives $\\operatorname{Var}(U)-\\operatorname{Var}(V)=E[\\operatorname{Var}(U\\mid T)]=E[(U-V)^2]$. This is zero exactly when $U=V$ almost surely at the fixed parameter. Unbiasedness, completeness and zero mean do not remove variation in U left unexplained by T.",
+    "overlapReview": "Existing Rao–Blackwell item states the inequality; this derives its equality condition and checks why completeness is insufficient.",
+    "objectiveReview": "Directly assesses: lo-statistics-sufficiency. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. Reference is a directly supporting result or explicitly a foundation: see the question knowledgeIds; full specialised derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3a-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "Exactly when $U=V$ almost surely.",
+        "accepted": true,
+        "review": "A nonnegative squared difference has zero expectation exactly when it vanishes almost surely."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "Whenever $U$ is unbiased.",
+        "accepted": false,
+        "review": "Take two independent Bernoulli observations, U=X₁ and T=X₁+X₂; U is unbiased but averaging reduces variance for 0<p<1."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "Whenever $T$ is complete.",
+        "accepted": false,
+        "review": "The Bernoulli sum is complete and sufficient, yet averaging X₁ reduces its variance."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "Whenever $E[U]=0$.",
+        "accepted": false,
+        "review": "For two centred independent normals U=X₁ and T=X₁+X₂, the mean is zero but variance drops from one to one-half."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Executable finite checks support the recorded exact argument; they do not prove uncountable-set claims, continuous-time theorems or asymptotic limits.",
+    "sources": [
+      "Existing Reference identified by the question knowledgeIds (likelihood/risk/conditional-variance/p-value definition); explicit derivation in this record.",
+      "scripts/verify-stage3a-code.ts: independent likelihood improvement, residual decomposition or finite-state enumeration, as applicable."
+    ],
+    "assumptionsChecked": "Finite second moment; conditional expectation version parameter-independent; equality asserted at a fixed parameter.",
+    "objectiveIds": [
+      "lo-statistics-sufficiency"
+    ],
+    "familyId": "s3a-stat-rao-blackwell-equality",
+    "knowledgeIds": [
+      "thm-rao-blackwell"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "s3a-stat-composite-null-tail",
+    "difficultyRationale": "Combines monotone coupling for a composite null with an inclusive discrete tail.",
+    "verificationBasis": "Couple Bernoulli trials as $1_{\\{U_i\\le p\\}}$ with common independent uniform $U_i$. The count and its upper-tail event increase with p, so the supremum over the null occurs at p=1/2. The tail is $(\\binom42+\\binom43+\\binom44)/16=11/16$. Including the observed count is essential in this nonrandomised tail.",
+    "overlapReview": "Existing p-value calculation has a simple null; this requires proving the least-favourable member of a composite null before summing.",
+    "objectiveReview": "Directly assesses: lo-statistics-hypothesis-testing. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. Reference is a directly supporting result or explicitly a foundation: see the question knowledgeIds; full specialised derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3a-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "$3/8$.",
+        "accepted": false,
+        "review": "3/8 is the probability of exactly two, omitting larger counts."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "$11/16$.",
+        "accepted": true,
+        "review": "Monotone coupling locates the supremum at the null boundary, where the inclusive tail is 11/16."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "$5/16$.",
+        "accepted": false,
+        "review": "5/16 is the strict tail P(S>2), excluding the observed count."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "$1/2$.",
+        "accepted": false,
+        "review": "Discrete upper tails are not generally one-half at this count."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Executable finite checks support the recorded exact argument; they do not prove uncountable-set claims, continuous-time theorems or asymptotic limits.",
+    "sources": [
+      "Existing Reference identified by the question knowledgeIds (likelihood/risk/conditional-variance/p-value definition); explicit derivation in this record.",
+      "scripts/verify-stage3a-code.ts: independent likelihood improvement, residual decomposition or finite-state enumeration, as applicable."
+    ],
+    "assumptionsChecked": "Inclusive upper tail; composite null includes endpoints; coupling uses independent uniform trials.",
+    "objectiveIds": [
+      "lo-statistics-hypothesis-testing"
+    ],
+    "familyId": "s3a-stat-composite-null-tail",
+    "knowledgeIds": [
+      "def-valid-p-value"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "s3a-measure-uncountable-supremum",
+    "difficultyRationale": "Constructs the supremum and checks a superlevel set against a non-Borel premise.",
+    "verificationBasis": "Each singleton is closed, so each indicator is Borel measurable. The pointwise supremum is $1_A$, whose inverse image of $(1/2,\\infty)$ is the non-Borel set A. Closure of measurable functions under countable suprema does not extend to arbitrary uncountable index sets.",
+    "overlapReview": "Extends the countable-supremum competency through failure of the uncountable claim; no numerical reskin of the earlier set identity.",
+    "objectiveReview": "Directly assesses: lo-measure-theory-measurable-functions. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. Reference is a directly supporting result or explicitly a foundation: see the question knowledgeIds; full specialised derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3a-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "Every f_a and f are Borel measurable.",
+        "accepted": false,
+        "review": "The strict superlevel set at 1/2 is the non-Borel set A."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "Some f_a must be nonmeasurable.",
+        "accepted": false,
+        "review": "Every singleton is closed regardless of which A indexes it."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "Every f_a is Borel measurable, but f is not.",
+        "accepted": true,
+        "review": "Singleton measurability and the superlevel-set test prove this conclusion."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "f is identically zero.",
+        "accepted": false,
+        "review": "At every x in A the function indexed by a=x is one."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Executable finite checks support the recorded exact argument; they do not prove uncountable-set claims, continuous-time theorems or asymptotic limits.",
+    "sources": [
+      "https://www.statslab.cam.ac.uk/~james/Lectures/pmall.pdf",
+      "Explicit axiom/series/likelihood/coupling argument in this record; executable checks in scripts/verify-stage3a-code.ts"
+    ],
+    "assumptionsChecked": "Non-Borel A is a premise; each singleton Borel; the index set must be uncountable.",
+    "objectiveIds": [
+      "lo-measure-theory-measurable-functions"
+    ],
+    "familyId": "s3a-measure-uncountable-supremum",
+    "knowledgeIds": [
+      "def-measurable-function"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "s3a-measure-signed-monotone-shift",
+    "difficultyRationale": "Repairs signed monotone convergence with an integrable shift before integrating.",
+    "verificationBasis": "The integrable lower bound is $-x^{-1/2}$, of integral −2. After adding $x^{-1/2}$ the sequence is nonnegative and increasing to $x^{-1/3}$, of integral 3/2. Monotone convergence applies to the shifted sequence. Subtracting the finite shift gives the limit $-2+3/2=-1/2$.",
+    "overlapReview": "Earlier signed MCT example fails because its lower mass is infinite; this requires repairing the theorem using an integrable lower bound.",
+    "objectiveReview": "Directly assesses: lo-measure-theory-convergence-theorems. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. Reference is a directly supporting result or explicitly a foundation: see the question knowledgeIds; full specialised derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3a-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "The limit is $-1/2$; apply monotone convergence to $f_n+x^{-1/2}$.",
+        "accepted": true,
+        "review": "The shift is nonnegative and monotone and has a finite integral that can be subtracted."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "The limit is $+\\infty$; increasing functions always have divergent integrals.",
+        "accepted": false,
+        "review": "The shifted limiting integral is finite, equal to 3/2."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "The limit is $0$; pointwise limits ignore the negative term.",
+        "accepted": false,
+        "review": "The pointwise limit retains −x^(-1/2); its integral is −2+3/2."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "No interchange is possible because f_n can be negative.",
+        "accepted": false,
+        "review": "An integrable lower bound allows a legal shift; nonnegativity of the original functions is unnecessary."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Executable finite checks support the recorded exact argument; they do not prove uncountable-set claims, continuous-time theorems or asymptotic limits.",
+    "sources": [
+      "https://www.statslab.cam.ac.uk/~james/Lectures/pmall.pdf",
+      "Explicit axiom/series/likelihood/coupling argument in this record; executable checks in scripts/verify-stage3a-code.ts"
+    ],
+    "assumptionsChecked": "Measurable signed functions; n≥1; common integrable lower bound; both power integrals finite.",
+    "objectiveIds": [
+      "lo-measure-theory-convergence-theorems"
+    ],
+    "familyId": "s3a-measure-signed-monotone-shift",
+    "knowledgeIds": [
+      "thm-monotone-convergence"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "s3a-measure-counting-lp",
+    "difficultyRationale": "Compares two series norms and checks the finite-measure hypothesis of an inclusion.",
+    "verificationBasis": "$\\|f-f_n\\|_2^2=\\sum_{k>n}k^{-2}\\le\\int_n^\\infty x^{-2}dx=1/n$, so L² convergence holds. But $\\sum_{k\\ge1}1/k=\\infty$, so $f$ is not in L¹ and no L¹ convergence to f is possible. The finite-measure implication L²⊂L¹ cannot be transferred to counting measure on an infinite set.",
+    "overlapReview": "Adds Lp reasoning on an infinite counting-measure space rather than another shrinking spike on a probability space.",
+    "objectiveReview": "Mapped to lo-lp-measure-space: Calculate Lp norms and test whether norm inclusions require finite total measure. Existing broad objectives did not state this skill; a reusable competency was added without prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. Reference is a directly supporting result or explicitly a foundation: see the question knowledgeIds; full specialised derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3a-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "$f_n\\to f$ in both $L^1$ and $L^2$.",
+        "accepted": false,
+        "review": "The harmonic series diverges, so the proposed L¹ limit is not integrable."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "$f_n\\to f$ in $L^1$ but not $L^2$.",
+        "accepted": false,
+        "review": "The L² tail is bounded by 1/n, while the L¹ tail is infinite."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "$f_n$ converges in neither space.",
+        "accepted": false,
+        "review": "The summable squared tail proves L² convergence."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "$f_n\\to f$ in $L^2$, but $f\\notin L^1$.",
+        "accepted": true,
+        "review": "The p-series tail proves L² convergence and the harmonic series rules out membership in L¹."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Executable finite checks support the recorded exact argument; they do not prove uncountable-set claims, continuous-time theorems or asymptotic limits.",
+    "sources": [
+      "https://www.statslab.cam.ac.uk/~james/Lectures/pmall.pdf",
+      "Explicit axiom/series/likelihood/coupling argument in this record; executable checks in scripts/verify-stage3a-code.ts"
+    ],
+    "assumptionsChecked": "Infinite counting measure; f,f_n in L²; f not in L¹; finite-mass inclusion inapplicable.",
+    "objectiveIds": [
+      "lo-lp-measure-space"
+    ],
+    "familyId": "s3a-measure-counting-lp",
+    "knowledgeIds": [
+      "result-lp-general-measure"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "s3a-measure-differentiate-integral",
+    "difficultyRationale": "Applies the mean value theorem uniformly in a parameter before dominated convergence.",
+    "verificationBasis": "For each x, the quotient $(e^{-(1+h)x}-e^{-x})/h$ tends to $-xe^{-x}$. The mean value theorem puts its absolute value below $xe^{-x/2}$ for the stated h. That envelope has integral four, so dominated convergence gives $I'(1)=-\\int_0^\\infty xe^{-x}dx=-1$. Positivity of a function does not fix the sign of its derivative.",
+    "overlapReview": "Uses DCT on parameter difference quotients, rather than on an already-given sequence or supplied numerical integral.",
+    "objectiveReview": "Directly assesses: lo-measure-theory-convergence-theorems. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. Reference is a directly supporting result or explicitly a foundation: see the question knowledgeIds; full specialised derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3a-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "All difference quotients are bounded by 1, an integrable bound on $[0,\\infty)$.",
+        "accepted": false,
+        "review": "A constant bound is not integrable on the infinite half-line."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "For $0<|h|<1/2$, the mean value theorem bounds the difference quotient in absolute value by $xe^{-x/2}$, which is integrable.",
+        "accepted": true,
+        "review": "The parameter neighbourhood keeps the exponential decay at least e^(-x/2), producing a valid common integrable envelope."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "Pointwise differentiability alone always permits this interchange.",
+        "accepted": false,
+        "review": "Interchange requires control such as domination; pointwise limits of integrals alone can fail."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "The derivative is positive because the integrand is positive.",
+        "accepted": false,
+        "review": "The integrand decreases with θ, and the derivative is negative."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Executable finite checks support the recorded exact argument; they do not prove uncountable-set claims, continuous-time theorems or asymptotic limits.",
+    "sources": [
+      "https://www.statslab.cam.ac.uk/~james/Lectures/pmall.pdf",
+      "Explicit axiom/series/likelihood/coupling argument in this record; executable checks in scripts/verify-stage3a-code.ts"
+    ],
+    "assumptionsChecked": "Parameter neighbourhood 0<|h|<1/2; pointwise derivative; measurable quotient and integrable common envelope.",
+    "objectiveIds": [
+      "lo-measure-theory-convergence-theorems"
+    ],
+    "familyId": "s3a-measure-differentiate-integral",
+    "knowledgeIds": [
+      "thm-dominated-convergence"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "s3a-measure-null-infinite-section",
+    "difficultyRationale": "Interprets an extended inner integral on a null set and cross-checks integration order.",
+    "verificationBasis": "The function is measurable and nonnegative, so Tonelli applies without a prior finite-integrability assumption. The inner integral is zero for x≠0 and infinity at x=0; this extended nonnegative function has Lebesgue integral zero because its support is null. Equivalently, integrating over x first gives zero for every y. Infinite values on null sets do not force a positive integral.",
+    "overlapReview": "Tests exceptional sections and extended nonnegative integration, absent from the existing finite singular-kernel and signed Fubini tasks.",
+    "objectiveReview": "Directly assesses: lo-measure-theory-product-measures. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. Reference is a directly supporting result or explicitly a foundation: see the question knowledgeIds; full specialised derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3a-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "$+\\infty$, since one section has infinite integral.",
+        "accepted": false,
+        "review": "A single exceptional null section does not determine the integral."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "Undefined, because $0\\cdot\\infty$ cannot occur in integration.",
+        "accepted": false,
+        "review": "The nonnegative Lebesgue integral is defined using simple functions even for infinite values on null sets."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "$0$, by Tonelli; the infinite inner integral is confined to a null set.",
+        "accepted": true,
+        "review": "Tonelli applies and either integration order gives zero."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "$1$, since the section at zero is constant one.",
+        "accepted": false,
+        "review": "The x singleton has measure zero, not one."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Executable finite checks support the recorded exact argument; they do not prove uncountable-set claims, continuous-time theorems or asymptotic limits.",
+    "sources": [
+      "https://www.statslab.cam.ac.uk/~james/Lectures/pmall.pdf",
+      "Explicit axiom/series/likelihood/coupling argument in this record; executable checks in scripts/verify-stage3a-code.ts"
+    ],
+    "assumptionsChecked": "Nonnegative product-measurable f; both spaces sigma-finite; infinite section occurs only at a null singleton.",
+    "objectiveIds": [
+      "lo-measure-theory-product-measures"
+    ],
+    "familyId": "s3a-measure-null-infinite-section",
+    "knowledgeIds": [
+      "thm-tonelli"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "s3a-process-marginals-not-process-law",
+    "difficultyRationale": "Compares one-time and two-time Gaussian covariance laws.",
+    "verificationBasis": "Both have marginal law $N(0,t)$. But $\\operatorname{Cov}(W_1,W_4)=1$, whereas $\\operatorname{Cov}(Y_1,Y_4)=2$. The two-time Gaussian laws therefore differ. Also $Y_2-Y_1=(\\sqrt2-1)Z$ and $Y_1=Z$ have nonzero covariance, so those disjoint increments are dependent. Being Gaussian does not make covariance information redundant.",
+    "overlapReview": "Existing general-definition items recognise finite-dimensional laws or versions; this explicitly distinguishes two continuous Gaussian processes by covariance.",
+    "objectiveReview": "Directly assesses: lo-stochastic-processes-general-definitions. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. Reference is a directly supporting result or explicitly a foundation: see the question knowledgeIds; full specialised derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3a-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "They have the same one-time laws, but different finite-dimensional laws.",
+        "accepted": true,
+        "review": "Marginal variances agree, but the two-time covariances do not."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "They have identical finite-dimensional laws because both are Gaussian.",
+        "accepted": false,
+        "review": "Gaussian process laws depend on the full covariance function, not just its diagonal."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "Y is a modification of W for every coupling.",
+        "accepted": false,
+        "review": "A modification has equal values almost surely at each fixed time and hence identical finite-dimensional laws, impossible here."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "Y has independent increments.",
+        "accepted": false,
+        "review": "Adjacent increments share Z with nonzero covariance."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Executable finite checks support the recorded exact argument; they do not prove uncountable-set claims, continuous-time theorems or asymptotic limits.",
+    "sources": [
+      "https://www.statslab.cam.ac.uk/~james/Lectures/pmall.pdf",
+      "Explicit axiom/series/likelihood/coupling argument in this record; executable checks in scripts/verify-stage3a-code.ts"
+    ],
+    "assumptionsChecked": "Centred Gaussian constructions; degenerate Gaussian vectors allowed; compare covariances at positive distinct times.",
+    "objectiveIds": [
+      "lo-stochastic-processes-general-definitions"
+    ],
+    "familyId": "s3a-process-marginals-not-process-law",
+    "knowledgeIds": [
+      "result-joint-gaussian-conditioning"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "s3a-process-first-return",
+    "difficultyRationale": "Enumerates paths with an earlier-return exclusion, rather than just a terminal count.",
+    "verificationBasis": "There are sixteen equally likely four-step paths. Six end at zero, but four of these already return at time two. Only ++−− and −−++ first return at four, so the probability is 2/16=1/8. A return at the specified time is different from a first return.",
+    "overlapReview": "Existing walk items assess martingales, second moments and absorption; this enumerates a first-return constraint.",
+    "objectiveReview": "Mapped to lo-random-walk-first-return: Compute first-return probabilities by excluding paths with earlier returns. Existing broad objectives did not state this skill; a reusable competency was added without prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. Reference is a directly supporting result or explicitly a foundation: see the question knowledgeIds; full specialised derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3a-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "$3/8$.",
+        "accepted": false,
+        "review": "Six of sixteen paths end at zero, but four have an earlier return."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "$1/4$.",
+        "accepted": false,
+        "review": "Four of sixteen counts the zero-ending paths excluded by an earlier return."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "$1/16$.",
+        "accepted": false,
+        "review": "This counts only one of the two reflected first-return paths."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "$1/8$.",
+        "accepted": true,
+        "review": "Exactly the two paths with equal first two steps and opposite last two steps qualify."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Executable finite checks support the recorded exact argument; they do not prove uncountable-set claims, continuous-time theorems or asymptotic limits.",
+    "sources": [
+      "https://www.statslab.cam.ac.uk/~james/Lectures/pmall.pdf",
+      "Explicit axiom/series/likelihood/coupling argument in this record; executable checks in scripts/verify-stage3a-code.ts"
+    ],
+    "assumptionsChecked": "Independent fair increments; first return excludes time zero and any earlier positive return.",
+    "objectiveIds": [
+      "lo-random-walk-first-return"
+    ],
+    "familyId": "s3a-process-first-return",
+    "knowledgeIds": [
+      "def-stopping-time"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "s3a-process-kernel-joint-positivity",
+    "difficultyRationale": "Tests a full covariance quadratic form rather than only pairwise principal blocks.",
+    "verificationBasis": "The proposed variance of the sum is $3+2(3)(-3/4)=-3/2$. Every covariance matrix must be positive semidefinite on all coefficient vectors, not just pairs. Here each 2×2 block has eigenvalues 1/4 and 7/4, but the full matrix fails on (1,1,1). Negative pairwise covariance is allowed; the obstruction is joint inconsistency.",
+    "overlapReview": "Existing Gaussian question distinguishes normal marginals from joint Gaussianity; this checks consistency of a proposed covariance kernel across three times.",
+    "objectiveReview": "Directly assesses: lo-stochastic-processes-gaussian-processes. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. Reference is a directly supporting result or explicitly a foundation: see the question knowledgeIds; full specialised derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3a-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "Yes: valid pairwise covariance matrices suffice.",
+        "accepted": false,
+        "review": "The full quadratic form at (1,1,1) is negative."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "No: the proposed variance of the sum of all three coordinates is negative.",
+        "accepted": true,
+        "review": "A negative variance is impossible for any real random vector, Gaussian or otherwise."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "Yes: negative correlation always gives a valid Gaussian vector.",
+        "accepted": false,
+        "review": "Three simultaneous negative covariances of this magnitude violate positive semidefiniteness."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "No: Gaussian coordinates must have nonnegative pairwise covariance.",
+        "accepted": false,
+        "review": "A two-dimensional normal with correlation −3/4 is perfectly valid."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Executable finite checks support the recorded exact argument; they do not prove uncountable-set claims, continuous-time theorems or asymptotic limits.",
+    "sources": [
+      "https://www.statslab.cam.ac.uk/~james/Lectures/pmall.pdf",
+      "Explicit axiom/series/likelihood/coupling argument in this record; executable checks in scripts/verify-stage3a-code.ts"
+    ],
+    "assumptionsChecked": "Covariance entries imply a full quadratic form; positive 2×2 blocks alone insufficient; all three times distinct.",
+    "objectiveIds": [
+      "lo-stochastic-processes-gaussian-processes"
+    ],
+    "familyId": "s3a-process-kernel-joint-positivity",
+    "knowledgeIds": [
+      "result-joint-gaussian-conditioning"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "s3a-process-immigration-death",
+    "difficultyRationale": "Solves a state-dependent recurrence and normalises the resulting mass sequence.",
+    "verificationBasis": "Local balance gives $\\pi_{n+1}/\\pi_n=\\alpha/((n+1)\\beta)$, hence $\\pi_n=\\pi_0(\\alpha/\\beta)^n/n!$. The series normalises for every positive ratio, with $\\pi_0=e^{-\\alpha/\\beta}$. Thus the invariant law is Poisson, not geometric: the increasing death rate supplies the factorial denominator.",
+    "overlapReview": "Existing birth–death items recall local balance or explosion; this solves and normalises a state-dependent stationary recurrence.",
+    "objectiveReview": "Directly assesses: lo-stochastic-processes-birth-death-processes. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. Reference is a directly supporting result or explicitly a foundation: see the question knowledgeIds; full specialised derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3a-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "Geometric with ratio $\\alpha/\\beta$ for all $\\alpha,\\beta>0$.",
+        "accepted": false,
+        "review": "A geometric law has constant adjacent-mass ratio, unlike α/((n+1)β)."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "Uniform on $\\mathbb N_0$.",
+        "accepted": false,
+        "review": "A uniform law on countably many states cannot normalise and fails the balance ratios."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "Poisson with mean $\\alpha/\\beta$.",
+        "accepted": true,
+        "review": "The factorial recurrence and exponential normalisation give precisely this law."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "No stationary probability exists when $\\alpha\\ge\\beta$.",
+        "accepted": false,
+        "review": "The exponential series is finite for every finite positive α/β."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Executable finite checks support the recorded exact argument; they do not prove uncountable-set claims, continuous-time theorems or asymptotic limits.",
+    "sources": [
+      "https://www.statslab.cam.ac.uk/~james/Lectures/pmall.pdf",
+      "Explicit axiom/series/likelihood/coupling argument in this record; executable checks in scripts/verify-stage3a-code.ts"
+    ],
+    "assumptionsChecked": "Nonexplosive irreducible chain given; α,β>0; zero death at state zero; recurrence normalises for every ratio.",
+    "objectiveIds": [
+      "lo-stochastic-processes-birth-death-processes"
+    ],
+    "familyId": "s3a-process-immigration-death",
+    "knowledgeIds": [
+      "result-birth-death-balance"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "s3a-process-nonlinear-clock",
+    "difficultyRationale": "Checks independent and stationary increments separately after a nonlinear clock change.",
+    "verificationBasis": "Disjoint time intervals remain disjoint after the deterministic increasing clock change, so increments are independent. But $X_{s+h}-X_s$ is Poisson with mean $(s+h)^2-s^2=2sh+h^2$, which depends on s. The process retains càdlàg paths and stochastic continuity; the missing Lévy property is stationarity of increments.",
+    "overlapReview": "Existing Lévy question lists properties and compound-Poisson item computes moments; this diagnoses a nonlinear deterministic time change.",
+    "objectiveReview": "Directly assesses: lo-stochastic-processes-levy-processes. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. Reference is a directly supporting result or explicitly a foundation: see the question knowledgeIds; full specialised derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3a-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "Its increments are not stationary, although they are independent.",
+        "accepted": true,
+        "review": "Equal-length intervals at different start times have different Poisson means."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "Its increments are not independent, although they are stationary.",
+        "accepted": false,
+        "review": "Disjoint clock intervals use independent Poisson increments."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "Its paths are not càdlàg.",
+        "accepted": false,
+        "review": "Composition with the continuous strictly increasing clock preserves right continuity and left limits."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "It is not stochastically continuous.",
+        "accepted": false,
+        "review": "The increment parameter tends to zero as the interval shrinks at a fixed time."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Executable finite checks support the recorded exact argument; they do not prove uncountable-set claims, continuous-time theorems or asymptotic limits.",
+    "sources": [
+      "https://www.statslab.cam.ac.uk/~james/Lectures/pmall.pdf",
+      "Explicit axiom/series/likelihood/coupling argument in this record; executable checks in scripts/verify-stage3a-code.ts"
+    ],
+    "assumptionsChecked": "Deterministic continuous strictly increasing clock; disjoint clock increments independent; stochastic continuity retained.",
+    "objectiveIds": [
+      "lo-stochastic-processes-levy-processes"
+    ],
+    "familyId": "s3a-process-nonlinear-clock",
+    "knowledgeIds": [
+      "def-poisson-process"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "s3a-calc-weak-coupling",
+    "difficultyRationale": "Applies uniqueness quantifiers to a concrete coupling with different driving noises.",
+    "verificationBasis": "The two solution processes have the same Brownian law. Their difference at time t is N(0,2t), so equality has probability zero. Pathwise uniqueness compares solutions with the same initial condition and the same driving Brownian motion on the same space. For that comparison the integral equation forces $X_t=W_t$, so this SDE has strong existence and pathwise uniqueness.",
+    "overlapReview": "Existing items define strong and weak solutions or state Yamada–Watanabe; this tests whether a concrete independent coupling disproves uniqueness.",
+    "objectiveReview": "Directly assesses: lo-stochastic-calculus-strong-and-weak-solutions. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. Reference is a directly supporting result or explicitly a foundation: see the question knowledgeIds; full specialised derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3a-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "Pathwise uniqueness fails for this SDE.",
+        "accepted": false,
+        "review": "The example does not use a common driver, which pathwise uniqueness requires."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "Uniqueness in law fails for this SDE.",
+        "accepted": false,
+        "review": "Both processes have the same Brownian distribution."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "Strong existence fails for this SDE.",
+        "accepted": false,
+        "review": "For any prescribed Brownian driver, X=W is an adapted explicit solution."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "It violates neither pathwise uniqueness nor uniqueness in law; the driving Brownian motions differ.",
+        "accepted": true,
+        "review": "Equality of laws does not require independently coupled realisations to agree."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Executable finite checks support the recorded exact argument; they do not prove uncountable-set claims, continuous-time theorems or asymptotic limits.",
+    "sources": [
+      "https://people.maths.ox.ac.uk/fehrman/SDENotes.pdf",
+      "src/data/knowledge/calculus.ts; referenced hypotheses reviewed individually"
+    ],
+    "assumptionsChecked": "Common initial value but independent distinct drivers; fixed t>0; uniqueness compares equal drivers.",
+    "objectiveIds": [
+      "lo-stochastic-calculus-strong-and-weak-solutions"
+    ],
+    "familyId": "s3a-calc-weak-coupling",
+    "knowledgeIds": [
+      "def-sde-uniqueness-notions"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "s3a-calc-local-explosion",
+    "difficultyRationale": "Solves an ODE and distinguishes local uniqueness from nonexplosion.",
+    "verificationBasis": "Separating the ODE gives $d(1/X_t)/dt=-1$, hence $X_t=1/(1-t)$ until explosion. It tends to infinity as t increases to one, so it cannot extend as a finite continuous real solution through that time. Local Lipschitz continuity ensures local uniqueness, not global nonexplosion. The drift fails the linear-growth condition in the standard global theorem.",
+    "overlapReview": "Only existing existence item recognises global hypotheses; this explicitly solves a locally well-posed equation that explodes.",
+    "objectiveReview": "Directly assesses: lo-stochastic-calculus-existence-and-uniqueness. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. Reference is a directly supporting result or explicitly a foundation: see the question knowledgeIds; full specialised derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3a-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "$X_t=e^t$ for all $t\\ge0$.",
+        "accepted": false,
+        "review": "The derivative of e^t is e^t, not e^(2t) except at t=0."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "$X_t=(1-t)^{-1}$ for $0\\le t<1$, exploding at time 1.",
+        "accepted": true,
+        "review": "Direct differentiation and the initial value verify the unique pre-explosion solution."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "$X_t=(1+t)^{-1}$ for all $t\\ge0$.",
+        "accepted": false,
+        "review": "Its derivative is negative, whereas the prescribed drift is positive."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "There are multiple solutions before time 1 because the drift is not globally Lipschitz.",
+        "accepted": false,
+        "review": "The locally Lipschitz drift gives uniqueness up to explosion; failure of a sufficient global hypothesis is not a nonuniqueness proof."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Executable finite checks support the recorded exact argument; they do not prove uncountable-set claims, continuous-time theorems or asymptotic limits.",
+    "sources": [
+      "https://people.maths.ox.ac.uk/fehrman/SDENotes.pdf",
+      "src/data/knowledge/calculus.ts; referenced hypotheses reviewed individually"
+    ],
+    "assumptionsChecked": "Real-valued continuous solution; local Lipschitz drift; zero diffusion; no post-explosion extension through infinity.",
+    "objectiveIds": [
+      "lo-stochastic-calculus-existence-and-uniqueness"
+    ],
+    "familyId": "s3a-calc-local-explosion",
+    "knowledgeIds": [
+      "thm-global-strong-sde"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "s3a-calc-forward-variable-diffusion",
+    "difficultyRationale": "Transfers derivatives onto a variable coefficient and density, retaining product terms.",
+    "verificationBasis": "For a compactly supported smooth test function f, the weak forward equation is $\\partial_t\\int f(y)p\\,dy=\\int (1+y^2)f''(y)p\\,dy$. Integrating by parts twice transfers both derivatives to $(1+y^2)p$, with positive sign. Expanding gives $(1+y^2)p_{yy}+4yp_y+2p$. Leaving the coefficient outside loses its derivative terms.",
+    "overlapReview": "Existing forward-equation question recognises L* abstractly; this derives the variable-coefficient adjoint and exposes the lost product derivatives.",
+    "objectiveReview": "Directly assesses: lo-stochastic-calculus-kolmogorov-equations, lo-stochastic-calculus-infinitesimal-generators. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. Reference is a directly supporting result or explicitly a foundation: see the question knowledgeIds; full specialised derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3a-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "$\\partial_t p=(1+y^2)\\partial_{yy}p$.",
+        "accepted": false,
+        "review": "This omits 4yp_y+2p; the backward operator is not its forward adjoint with variable coefficient."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "$\\partial_t p=\\partial_y[(1+y^2)p]$.",
+        "accepted": false,
+        "review": "The diffusion generator has two spatial derivatives, not one."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "$\\partial_t p=\\partial_{yy}[(1+y^2)p]$.",
+        "accepted": true,
+        "review": "Two integrations by parts give this adjoint without boundary terms for compact tests."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "$\\partial_t p=-\\partial_{yy}[(1+y^2)p]$.",
+        "accepted": false,
+        "review": "Two derivative transfers give a positive, not negative, sign."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Executable finite checks support the recorded exact argument; they do not prove uncountable-set claims, continuous-time theorems or asymptotic limits.",
+    "sources": [
+      "https://people.maths.ox.ac.uk/fehrman/SDENotes.pdf",
+      "src/data/knowledge/calculus.ts; referenced hypotheses reviewed individually"
+    ],
+    "assumptionsChecked": "Assumed smooth density; stated generator; compact smooth tests justify the formal adjoint without boundary terms.",
+    "objectiveIds": [
+      "lo-stochastic-calculus-kolmogorov-equations",
+      "lo-stochastic-calculus-infinitesimal-generators"
+    ],
+    "familyId": "s3a-calc-forward-variable-diffusion",
+    "knowledgeIds": [
+      "result-diffusion-adjoint"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "s3a-calc-drift-martingale-problem",
+    "difficultyRationale": "Combines compact-test localisation, bounded optional sampling and the martingale expectation condition; Hard.",
+    "verificationBasis": "Up to exit, f(x)=x and f''(x)=0, so the claimed compensated process is $X_{t\\wedge\\tau_R}$. Bounded-time optional sampling gives $E[W_{t\\wedge\\tau_R}]=0$ and hence mean $E[t\\wedge\\tau_R]>0$: continuity and X₀=0 imply τ_R>0 a.s. A martingale starting at zero would have zero mean. The correct generator has the extra drift term f'.",
+    "overlapReview": "Existing martingale-problem item states the contract; this refutes a proposed law using an admissible compact test and stopping.",
+    "objectiveReview": "Directly assesses: lo-stochastic-calculus-martingale-problems. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. Reference is a directly supporting result or explicitly a foundation: see the question knowledgeIds; full specialised derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3a-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "The stopped compensated test is $X_{t\\wedge\\tau_R}$ and has expectation $E[t\\wedge\\tau_R]>0$ for every $t>0$.",
+        "accepted": true,
+        "review": "The compact test localises the linear function; bounded stopping preserves the Brownian zero mean but leaves positive drift."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "The stopped test has mean zero because every continuous process is a martingale.",
+        "accepted": false,
+        "review": "Continuity alone does not imply the conditional-mean martingale property."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "The claim is valid because X has quadratic variation t.",
+        "accepted": false,
+        "review": "Quadratic variation identifies diffusion, not the drift in the martingale problem."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "The claim is valid because stopping removes deterministic drift.",
+        "accepted": false,
+        "review": "Stopping integrates the drift only until exit; it does not cancel it."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Executable finite checks support the recorded exact argument; they do not prove uncountable-set claims, continuous-time theorems or asymptotic limits.",
+    "sources": [
+      "https://people.maths.ox.ac.uk/fehrman/SDENotes.pdf",
+      "src/data/knowledge/calculus.ts; referenced hypotheses reviewed individually"
+    ],
+    "assumptionsChecked": "Usual Brownian filtration; R>0; compact test equals x on interval; exit positive a.s.; stopping bounded by t.",
+    "objectiveIds": [
+      "lo-stochastic-calculus-martingale-problems"
+    ],
+    "familyId": "s3a-calc-drift-martingale-problem",
+    "knowledgeIds": [
+      "def-martingale-problem"
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "s3a-calc-random-sign-brownian",
+    "difficultyRationale": "Verifies predictability, integrability and bracket hypotheses of a Brownian characterisation.",
+    "verificationBasis": "The continuous adapted W is predictable, so the Borel composition h(W) is predictable. Its square is exactly one, including at zero. On every finite horizon it has finite expected energy. Thus M is a continuous martingale with M₀=0 and quadratic variation $[M]_t=\\int_0^t h(W_s)^2ds=t$. Lévy’s characterisation gives Brownian motion relative to the same filtration, without independence of the integrand.",
+    "overlapReview": "Existing deterministic-integral law and DDS items do not ask whether a random sign transform is Brownian in the original filtration.",
+    "objectiveReview": "Directly assesses: lo-stochastic-calculus-continuous-martingales. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. Reference is a directly supporting result or explicitly a foundation: see the question knowledgeIds; full specialised derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3a-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "M is not a martingale because the integrand is random.",
+        "accepted": false,
+        "review": "Bounded predictable random integrands give square-integrable Brownian integrals on finite horizons."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "M has finite variation because its integrand is bounded.",
+        "accepted": false,
+        "review": "Its quadratic variation is t, whereas continuous finite-variation paths have zero quadratic variation."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "M is Brownian only if the integrand is independent of W.",
+        "accepted": false,
+        "review": "Independence is unnecessary; the characterisation uses the martingale and bracket conditions."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "M is standard Brownian motion in this filtration by Lévy’s characterisation.",
+        "accepted": true,
+        "review": "All characterisation hypotheses are satisfied and the bracket is exactly t."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Executable finite checks support the recorded exact argument; they do not prove uncountable-set claims, continuous-time theorems or asymptotic limits.",
+    "sources": [
+      "https://people.maths.ox.ac.uk/fehrman/SDENotes.pdf#page=123",
+      "thm-levy-characterisation: same-filtration continuity, martingale and bracket hypotheses checked."
+    ],
+    "assumptionsChecked": "Usual Brownian filtration; Borel h with h(0)=1; predictable composition; finite-horizon L² energy and continuous integral.",
+    "objectiveIds": [
+      "lo-stochastic-calculus-continuous-martingales"
+    ],
+    "familyId": "s3a-calc-random-sign-brownian",
+    "knowledgeIds": [
+      "thm-levy-characterisation"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "s3a-prog-decltype-alias",
+    "difficultyRationale": "Traces two deduction rules and their separate copy and alias consequences.",
+    "verificationBasis": "For the unparenthesised id-expression x, decltype(x) is its declared type int, so a is an independent copy. The parenthesised expression (x) is an lvalue, making decltype((x)) int&; b aliases x. Assigning a changes only the copy, while assigning b changes x to nine.",
+    "overlapReview": "Existing forwarding and move questions do not test the parenthesis-sensitive decltype(auto) deduction rule.",
+    "objectiveReview": "Mapped to lo-cpp-copy-alias-proxy: Trace C++20 copies and aliases, including decltype deduction and container proxy references. Existing broad objectives did not state this skill; a reusable competency was added without prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. Reference is a directly supporting result or explicitly a foundation: see the question knowledgeIds; full specialised derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3a-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "3 7",
+        "accepted": false,
+        "review": "This ignores the reference deduced for b."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "9 9",
+        "accepted": false,
+        "review": "Changing x through b does not change the independent a."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "9 7",
+        "accepted": true,
+        "review": "The copy a becomes seven and the aliased x becomes nine."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "7 9",
+        "accepted": false,
+        "review": "The assignments do not exchange values: a stays seven."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Executable finite checks support the recorded exact argument; they do not prove uncountable-set claims, continuous-time theorems or asymptotic limits.",
+    "sources": [
+      "https://eel.is/c++draft/dcl.type.decltype",
+      "https://eel.is/c++draft/class.temporary",
+      "https://eel.is/c++draft/vector.bool.pspc",
+      "https://eel.is/c++draft/priority.queue"
+    ],
+    "assumptionsChecked": "C++20 ordinary variable deduction; both variables and referent stay alive; full program with iostream.",
+    "objectiveIds": [
+      "lo-cpp-copy-alias-proxy"
+    ],
+    "familyId": "s3a-prog-decltype-alias",
+    "knowledgeIds": [
+      "prog-decltype-deduction"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "s3a-prog-temporary-scope",
+    "difficultyRationale": "Combines direct reference binding with scope exit and observable destructor order.",
+    "verificationBasis": "Direct binding of the local const reference to R{} extends the temporary’s lifetime to the reference’s enclosing scope. A is printed while the object is alive. The temporary is destroyed at the inner closing brace, printing D, before B is printed. This direct binding is not a reference returned to an already-destroyed local object.",
+    "overlapReview": "Existing expired-reference and span examples concern dangling storage; this tests valid lifetime extension and destructor timing.",
+    "objectiveReview": "Directly assesses: lo-programming-c-object-oriented-programming-and-memory. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. Reference is a directly supporting result or explicitly a foundation: see the question knowledgeIds; full specialised derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3a-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "DAB",
+        "accepted": false,
+        "review": "The temporary is not destroyed at the binding full-expression because its lifetime is extended."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "ADB",
+        "accepted": true,
+        "review": "A precedes scope-end destruction D, and B follows the inner scope."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "ABD",
+        "accepted": false,
+        "review": "Lifetime extension ends at the inner scope, not at the end of main."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "Undefined behaviour when the inner scope ends.",
+        "accepted": false,
+        "review": "The destructor runs on a live lifetime-extended object; no expired object is read."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Executable finite checks support the recorded exact argument; they do not prove uncountable-set claims, continuous-time theorems or asymptotic limits.",
+    "sources": [
+      "https://eel.is/c++draft/dcl.type.decltype",
+      "https://eel.is/c++draft/class.temporary",
+      "https://eel.is/c++draft/vector.bool.pspc",
+      "https://eel.is/c++draft/priority.queue"
+    ],
+    "assumptionsChecked": "C++20 direct local const-reference binding, not return/parameter binding; destructor at inner scope exit.",
+    "objectiveIds": [
+      "lo-programming-c-object-oriented-programming-and-memory"
+    ],
+    "familyId": "s3a-prog-temporary-scope",
+    "knowledgeIds": [
+      "prog-temporary-extension"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "s3a-prog-bool-proxy",
+    "difficultyRationale": "Distinguishes an auto-deduced proxy from a converted bool snapshot.",
+    "verificationBasis": "For vector<bool>, mutable element access returns a proxy reference object. auto preserves that proxy type, so assigning through proxy updates the stored bit. Initialising bool copy converts the original bit value into an independent bool, which stays false. The vector remains alive and does not reallocate, so the proxy stays usable.",
+    "overlapReview": "Adds the specialised vector<bool> proxy trap, distinct from ordinary pointer rebinding, vector capacity and iterator erasure.",
+    "objectiveReview": "Mapped to lo-cpp-copy-alias-proxy: Trace C++20 copies and aliases, including decltype deduction and container proxy references. Existing broad objectives did not state this skill; a reusable competency was added without prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. Reference is a directly supporting result or explicitly a foundation: see the question knowledgeIds; full specialised derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3a-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "0 0",
+        "accepted": false,
+        "review": "Assigning through the proxy changes the underlying bit to true."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "1 1",
+        "accepted": false,
+        "review": "The ordinary bool variable is a snapshot, not a reference."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "The assignment is ill-formed.",
+        "accepted": false,
+        "review": "The mutable proxy supports assignment from bool in C++20."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "1 0",
+        "accepted": true,
+        "review": "The proxy writes through while the bool copy retains its earlier false value."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Executable finite checks support the recorded exact argument; they do not prove uncountable-set claims, continuous-time theorems or asymptotic limits.",
+    "sources": [
+      "https://eel.is/c++draft/dcl.type.decltype",
+      "https://eel.is/c++draft/class.temporary",
+      "https://eel.is/c++draft/vector.bool.pspc",
+      "https://eel.is/c++draft/priority.queue"
+    ],
+    "assumptionsChecked": "C++20 mutable vector<bool> access; live vector; valid index; no proxy invalidation; default numeric bool output.",
+    "objectiveIds": [
+      "lo-cpp-copy-alias-proxy"
+    ],
+    "familyId": "s3a-prog-bool-proxy",
+    "knowledgeIds": [
+      "prog-bool-proxy"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "s3a-prog-heap-order",
+    "difficultyRationale": "Traces comparator direction through removal and insertion in a heap.",
+    "verificationBasis": "The greater comparator makes the smallest element the top of this priority queue. Initially that is one. Popping removes it, leaving three and four; inserting two makes two the new top. Heap storage order is not insertion order, and top is always checked after the preceding mutations.",
+    "overlapReview": "Existing heap-merge complexity and descending binary search do not trace a comparator-configured priority queue.",
+    "objectiveReview": "Directly assesses: lo-programming-c-stl-and-algorithms. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. Reference is a directly supporting result or explicitly a foundation: see the question knowledgeIds; full specialised derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3a-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "4 3",
+        "accepted": false,
+        "review": "This treats the greater comparator as the default max-heap order."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "1 3",
+        "accepted": false,
+        "review": "Three is top only after pop and before the push of two."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "1 2",
+        "accepted": true,
+        "review": "The minimum is one before pop and two after the new insertion."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "4 4",
+        "accepted": false,
+        "review": "This both reverses the comparator and ignores removal."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Executable finite checks support the recorded exact argument; they do not prove uncountable-set claims, continuous-time theorems or asymptotic limits.",
+    "sources": [
+      "https://eel.is/c++draft/dcl.type.decltype",
+      "https://eel.is/c++draft/class.temporary",
+      "https://eel.is/c++draft/vector.bool.pspc",
+      "https://eel.is/c++draft/priority.queue"
+    ],
+    "assumptionsChecked": "C++20 integer strict weak comparator; all top/pop calls on nonempty queue; correct greater comparator.",
+    "objectiveIds": [
+      "lo-programming-c-stl-and-algorithms"
+    ],
+    "familyId": "s3a-prog-heap-order",
+    "knowledgeIds": [
+      "prog-priority-queue-order"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "s3a-prog-monotone-stack",
+    "difficultyRationale": "Uses aggregate charging across nested loops to establish matching bounds.",
+    "verificationBasis": "Each input element is appended once and can be popped at most once. Across the whole run there are at most n pops, n successful outer passes and at most one terminating while-condition check per outer pass, so total work is O(n). Reading and appending all n elements gives Ω(n), hence Θ(n). Nested syntax alone does not imply quadratic total work.",
+    "overlapReview": "Existing complexity items analyse binary search, resizing, geometric loops and heap merges; this is aggregate amortised analysis of a monotone stack.",
+    "objectiveReview": "Directly assesses: lo-programming-algorithms-and-complexity. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. Reference is a directly supporting result or explicitly a foundation: see the question knowledgeIds; full specialised derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3a-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "$\\Theta(n)$.",
+        "accepted": true,
+        "review": "The aggregate push/pop count is linear and all n inputs must be processed."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "$\\Theta(n\\log n)$.",
+        "accepted": false,
+        "review": "There is no logarithmic search or repeated logarithmic work in the stated operations."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "$\\Theta(n^2)$.",
+        "accepted": false,
+        "review": "A single element cannot be popped repeatedly, so summing n work for every pass overcounts."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "$\\Theta(\\log n)$.",
+        "accepted": false,
+        "review": "The outer loop alone has n iterations."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Executable finite checks support the recorded exact argument; they do not prove uncountable-set claims, continuous-time theorems or asymptotic limits.",
+    "sources": [
+      "src/data/knowledge/programming.ts: prog-big-o; aggregate push/pop proof"
+    ],
+    "assumptionsChecked": "Python 3; n≥1 finite real inputs; comparisons and list end operations unit amortised cost.",
+    "objectiveIds": [
+      "lo-programming-algorithms-and-complexity"
+    ],
+    "familyId": "s3a-prog-monotone-stack",
+    "knowledgeIds": [
+      "prog-big-o"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "s3a-ml-loss-target",
+    "difficultyRationale": "Compares quadratic minimisation with a piecewise absolute-risk minimisation.",
+    "verificationBasis": "The squared risk is $\\frac35a^2+\\frac25(a-10)^2=(a-4)^2+24$, uniquely minimised at the conditional mean four. The absolute risk is $\\frac35|a|+\\frac25|a-10|$. It decreases up to zero and increases thereafter (slope 1/5 between zero and ten), so its unique minimiser is the conditional median zero. A loss function determines which feature-conditional summary is optimal.",
+    "overlapReview": "Existing Bayesian squared-loss item uses a posterior mean; this compares feature-conditional regression targets for two losses with unequal outcome masses.",
+    "objectiveReview": "Mapped to lo-conditional-prediction-loss: Derive optimal feature-conditional predictions under squared and absolute loss. Existing broad objectives did not state this skill; a reusable competency was added without prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. Reference is a directly supporting result or explicitly a foundation: see the question knowledgeIds; full specialised derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3a-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "$(0,4)$.",
+        "accepted": false,
+        "review": "This reverses the two loss targets."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "$(4,0)$.",
+        "accepted": true,
+        "review": "Completing the square and checking the piecewise absolute-risk slopes give four and zero."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "$(5,5)$.",
+        "accepted": false,
+        "review": "Five is the midpoint of the support, but does not account for unequal masses."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "$(4,4)$.",
+        "accepted": false,
+        "review": "Four minimises squared risk, but moving from four to zero lowers absolute risk by 4/5."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Executable finite checks support the recorded exact argument; they do not prove uncountable-set claims, continuous-time theorems or asymptotic limits.",
+    "sources": [
+      "https://cs229.stanford.edu/notes2022fall/main_notes.pdf",
+      "Explicit scalar risks/joint masses in this record; executable cross-checks in scripts/verify-stage3a-code.ts"
+    ],
+    "assumptionsChecked": "Fixed feature value; both masses positive; real predictions; finite conditional first and second moments.",
+    "objectiveIds": [
+      "lo-conditional-prediction-loss"
+    ],
+    "familyId": "s3a-ml-loss-target",
+    "knowledgeIds": [
+      "def-statistical-risk"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "s3a-ml-negative-ensemble-weight",
+    "difficultyRationale": "Derives an optimum with a covariance term and checks its feasibility under nonnegative weighting.",
+    "verificationBasis": "The variance is $a^2+4(1-a)^2+3a(1-a)=2a^2-5a+4=2(a-5/4)^2+7/8$. Its unique unconstrained minimum is at a=5/4, which assigns weight −1/4 to the second predictor. If weights must be nonnegative and sum to one, a is restricted to [0,1]; the minimum then occurs at a=1 and has variance one. Correlation changes the optimum: inverse-variance weighting a=4/5 would assume zero covariance.",
+    "overlapReview": "Existing ml-forest-correlation computes variance of an equally weighted average. This task optimises unequal correlated errors, discovers a negative weight and compares the constrained optimum. Shares the existing variance-transfer family rather than presenting it as unrelated coverage.",
+    "objectiveReview": "Directly assesses lo-machine-learning-supervised-learning: ensemble error variance and the role of error correlation. Reuses variance-transfer family.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. Reference is a directly supporting result or explicitly a foundation: see the question knowledgeIds; full specialised derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3a-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "$a=1/2$; yes.",
+        "accepted": false,
+        "review": "At a=1/2 the derivative 4a−5 is −3, so this is not a stationary optimum."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "$a=4/5$; yes.",
+        "accepted": false,
+        "review": "4/5 uses inverse-variance weighting for uncorrelated errors, contradicting covariance 3/2."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "$a=1$; yes.",
+        "accepted": false,
+        "review": "One is the constrained optimum only; the allowed negative second weight reduces the variance further."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "$a=5/4$; no.",
+        "accepted": true,
+        "review": "Completing the square gives a=5/4 and second weight −1/4, which is inadmissible for a convex combination."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Executable finite checks support the recorded exact argument; they do not prove uncountable-set claims, continuous-time theorems or asymptotic limits.",
+    "sources": [
+      "https://cs229.stanford.edu/notes2022fall/main_notes.pdf",
+      "Explicit scalar risks/joint masses in this record; executable cross-checks in scripts/verify-stage3a-code.ts"
+    ],
+    "assumptionsChecked": "Centred finite-variance errors; valid covariance determinant 7/4>0; real affine weights sum to one; nonnegativity is a separate constraint.",
+    "objectiveIds": [
+      "lo-machine-learning-supervised-learning"
+    ],
+    "familyId": "variance-transfer",
+    "knowledgeIds": [
+      "ml-ensemble-variance"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "s3a-ml-relu-plateau",
+    "difficultyRationale": "Applies the chain rule in an inactive region and compares with an attainable better prediction.",
+    "verificationBasis": "For every w<0 the ReLU output is constant zero, so the loss is constant 1/2 and its derivative is zero. The update therefore leaves w at −1 forever; no convention for the derivative at the kink is relevant. At w=1 the prediction is one and loss is zero. A zero gradient on a flat inactive region does not certify global optimality.",
+    "overlapReview": "Existing saddle example has an unstable direction; this instead traces an inactive nonlinear unit and its flat suboptimal region.",
+    "objectiveReview": "Directly assesses: lo-machine-learning-optimisation-and-training. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. Reference is a directly supporting result or explicitly a foundation: see the question knowledgeIds; full specialised derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3a-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "It stays at $-1$ with loss $1/2$, although loss zero is achievable.",
+        "accepted": true,
+        "review": "The derivative vanishes throughout the negative half-line but L(1)=0."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "It moves towards $w=1$ because the target is positive.",
+        "accepted": false,
+        "review": "The chain-rule factor from the inactive ReLU is zero, cancelling the upstream error gradient."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "It reaches the kink at zero in finitely many steps.",
+        "accepted": false,
+        "review": "Every exact step is zero, so the iterate never reaches the kink."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "It stays at $-1$ and this is the unique global minimiser.",
+        "accepted": false,
+        "review": "The loss at w=1 is strictly smaller."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Executable finite checks support the recorded exact argument; they do not prove uncountable-set claims, continuous-time theorems or asymptotic limits.",
+    "sources": [
+      "https://cs229.stanford.edu/notes2022fall/main_notes.pdf",
+      "Explicit scalar risks/joint masses in this record; executable cross-checks in scripts/verify-stage3a-code.ts"
+    ],
+    "assumptionsChecked": "Exact gradient descent; finite step size; initial point strictly negative; kink derivative convention irrelevant.",
+    "objectiveIds": [
+      "lo-machine-learning-optimisation-and-training"
+    ],
+    "familyId": "s3a-ml-relu-plateau",
+    "knowledgeIds": [
+      "ml-backpropagation"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "s3a-ml-duplicate-naive-bayes",
+    "difficultyRationale": "Contrasts an actual joint event with a misspecified conditional-independence product.",
+    "verificationBasis": "The true joint event {F=G=1} is just {F=1}, so its likelihood ratio and posterior odds are three. Naive multiplication instead gives $(3/4)^2/(1/4)^2=9$. The features are deterministically linked, not conditionally independent given the class. Duplicating evidence can make the resulting probabilities overconfident without adding information.",
+    "overlapReview": "Existing Bayes and Gaussian-conditioning tasks do not test a conditional-independence model failure caused by exact duplicate features.",
+    "objectiveReview": "Mapped to lo-naive-bayes-dependence: Compute posterior odds and diagnose violations of naive Bayes conditional independence. Existing broad objectives did not state this skill; a reusable competency was added without prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. Reference is a directly supporting result or explicitly a foundation: see the question knowledgeIds; full specialised derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3a-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "$(9,9)$.",
+        "accepted": false,
+        "review": "The true joint likelihood does not multiply because G=F."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "$(3,3)$.",
+        "accepted": false,
+        "review": "The naive rule explicitly multiplies two ratios and therefore gives nine."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "$(3,9)$.",
+        "accepted": true,
+        "review": "One actual likelihood ratio gives three; its inappropriate square gives nine."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "$(9,3)$.",
+        "accepted": false,
+        "review": "This reverses the true and misspecified odds."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Executable finite checks support the recorded exact argument; they do not prove uncountable-set claims, continuous-time theorems or asymptotic limits.",
+    "sources": [
+      "https://cs229.stanford.edu/notes2022fall/main_notes.pdf",
+      "Explicit scalar risks/joint masses in this record; executable cross-checks in scripts/verify-stage3a-code.ts"
+    ],
+    "assumptionsChecked": "Equal nonzero priors; duplicate feature exactly equal; conditioning event positive; naive product distinguished from true joint law.",
+    "objectiveIds": [
+      "lo-naive-bayes-dependence"
+    ],
+    "familyId": "s3a-ml-duplicate-naive-bayes",
+    "knowledgeIds": [
+      "result-bayes-partitions"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "s3a-ml-covariate-shift-risk",
+    "difficultyRationale": "Combines support and conditional-law assumptions with target-to-training density ratios.",
+    "verificationBasis": "The density ratios are $w(0)=(1/4)/(3/4)=1/3$ and $w(1)=(3/4)/(1/4)=3$. The target risk is $(1/4)(1/10)+(3/4)(2/5)=13/40$. Weighting the training expectation gives the same sum because the conditional error law is unchanged and target support is covered by training. The unweighted training risk is 7/40.",
+    "overlapReview": "Existing evaluation questions concern leakage, selection and metrics; this explicitly changes the evaluation distribution under support and conditional-law assumptions.",
+    "objectiveReview": "Mapped to lo-covariate-shift-risk: Reweight a fixed predictor’s risk under covariate shift and verify support and conditional-law assumptions. Existing broad objectives did not state this skill; a reusable competency was added without prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. Reference is a directly supporting result or explicitly a foundation: see the question knowledgeIds; full specialised derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3a-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "$(3,1/3)$; $7/40$.",
+        "accepted": false,
+        "review": "These are inverse density ratios, and 7/40 is the training risk."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "$(1/3,3)$; $13/40$.",
+        "accepted": true,
+        "review": "The target-over-training weights change the feature mixture and give target risk 13/40."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "$(1,1)$; $7/40$.",
+        "accepted": false,
+        "review": "Unit weights estimate the training mixture, which differs from the target mixture."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "$(1/3,3)$; $7/40$.",
+        "accepted": false,
+        "review": "The weights are right, but their weighted error is 13/40 rather than the unweighted 7/40."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Executable finite checks support the recorded exact argument; they do not prove uncountable-set claims, continuous-time theorems or asymptotic limits.",
+    "sources": [
+      "https://cs229.stanford.edu/notes2022fall/main_notes.pdf",
+      "Explicit scalar risks/joint masses in this record; executable cross-checks in scripts/verify-stage3a-code.ts"
+    ],
+    "assumptionsChecked": "Fixed classifier; both feature supports match; unchanged Y|X; target-over-training weights; finite bounded loss.",
+    "objectiveIds": [
+      "lo-covariate-shift-risk"
+    ],
+    "familyId": "s3a-ml-covariate-shift-risk",
+    "knowledgeIds": [
+      "result-covariate-shift"
+    ],
+    "difficulty": "medium"
+  }
+]

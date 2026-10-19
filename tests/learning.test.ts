@@ -16,8 +16,8 @@ import { STORAGE_KEY } from '../src/features/quick-practice/progress';
 class MemoryStorage implements StorageLike {data=new Map<string,string>();getItem(k:string){return this.data.get(k)??null;}setItem(k:string,v:string){this.data.set(k,v);}removeItem(k:string){this.data.delete(k);}}
 const at='2026-10-24T23:30:00.000Z';
 const event=(fields:Partial<ReviewEvent>={}):ReviewEvent=>({id:'event-1',mode:'quick',itemId:'prob-001',at,outcome:'correct',hints:0,objectiveIds:['lo-probability-independence'],provenance:'assessed',...fields});
-test('objective registry and explicit many-to-many mappings preserve all 450 IDs',()=>{
- validateObjectives(objectives);assert.equal(questions.length,450);assert.equal(Object.keys(quickMappings).length,450);
+test('objective registry and explicit many-to-many mappings preserve all 485 IDs',()=>{
+ validateObjectives(objectives);assert.equal(questions.length,485);assert.equal(Object.keys(quickMappings).length,485);
  const ids=new Set(objectives.map(o=>o.id));for(const q of questions)for(const id of q.objectiveIds)assert.ok(ids.has(id));
  assert.ok(objectives.some(o=>o.prerequisiteIds?.some(id=>objectives.find(p=>p.id===id)?.category!==o.category)));
  assert.ok(questions.some(q=>q.objectiveIds.length>1));

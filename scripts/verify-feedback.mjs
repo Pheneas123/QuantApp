@@ -17,7 +17,7 @@ try {
   await page.goto(server.resolvedUrls.local[0]);
   await page.evaluate(({key,legacy})=>localStorage.setItem(key,JSON.stringify(legacy)),{key,legacy});
   await page.reload();
-  await page.getByRole('button',{name:'Probability 50 questions',exact:true}).click();
+  await page.getByRole('button',{name:'Probability 55 questions',exact:true}).click();
   await page.getByRole('combobox',{name:'Subcategory'}).selectOption('Conditional expectation');
   await page.getByRole('button',{name:'Easy',exact:true}).click();
   const history=()=>page.evaluate(key=>JSON.parse(localStorage.getItem(key)),key);

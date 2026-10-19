@@ -1,8 +1,10 @@
 import type { ItemMapping } from '../schema';
+import { stage3aMappings } from './stage3aMappings';
 import { stage2Mappings } from './stage2Mappings';
 /** Explicit reviewed mappings; no runtime inference from taxonomy. */
 export const quickMappings: Record<string, ItemMapping> = {
   ...stage2Mappings,
+  ...stage3aMappings,
   "prob-007": {
     "objectiveIds": [
       "lo-probability-probability-spaces"
