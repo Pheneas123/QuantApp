@@ -6,7 +6,7 @@ QuantApp is a local-first study application for mathematics, quantitative financ
 
 ## What you can study
 
-The curriculum covers eight categories: Probability, Statistics, Measure Theory, Stochastic Processes, Stochastic Calculus, Finance, Programming and Machine Learning. It includes 485 multiple-choice questions, 6 Guided Problems with 23 parts, 6 Written Problems, 178 Reference entries and 108 learning objectives.
+The curriculum covers eight categories: Probability, Statistics, Measure Theory, Stochastic Processes, Stochastic Calculus, Finance, Programming and Machine Learning. It includes 505 multiple-choice questions, 6 Guided Problems with 23 parts, 6 Written Problems, 186 Reference entries and 110 learning objectives.
 
 - **Quick Practice:** choose categories, subcategories, difficulty and session length. Practise all or unseen questions, review incorrect or unsure answers, or filter by flags and due reviews. Answers receive explanations and links to related Reference entries.
 - **Guided Problems:** work through ordered parts using immediate learning feedback or assessment feedback at completion. Interrupted attempts, answer order and hint use are saved for resuming.

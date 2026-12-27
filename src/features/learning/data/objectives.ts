@@ -1,5 +1,6 @@
 import type { LearningObjective } from '../schema';
 import { stage3aObjectives } from './stage3aObjectives';
+import { stage3bObjectives } from './stage3bObjectives';
 import { stage2Objectives } from './stage2Objectives';
 export const objectives = [
   {
@@ -1182,5 +1183,6 @@ export const objectives = [
     ]
   },
   ...stage2Objectives,
-  ...stage3aObjectives
+  ...stage3aObjectives,
+  ...stage3bObjectives
 ] satisfies LearningObjective[];

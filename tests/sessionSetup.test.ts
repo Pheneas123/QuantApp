@@ -38,8 +38,8 @@ test('category, subcategory, difficulty and all three modes use the latest statu
   assert.deepEqual(ids({ mode: 'unseen' }), []);
   assert.deepEqual(ids({ difficulty: 'hard' }), []);
   assert.deepEqual(ids({ category: 'Statistics' }), []);
-  assert.equal(eligibleQuestions(questions, defaultFilters, history).length, 485);
-  assert.equal(eligibleQuestions(questions, { ...defaultFilters, subcategory: filters.subcategory }, history).length, 485);
+  assert.equal(eligibleQuestions(questions, defaultFilters, history).length, 505);
+  assert.equal(eligibleQuestions(questions, { ...defaultFilters, subcategory: filters.subcategory }, history).length, 505);
   assert.ok(ids({ subcategory: 'All' }).includes('calc-002'));
 });
 

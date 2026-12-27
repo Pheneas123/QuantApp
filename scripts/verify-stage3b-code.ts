@@ -1,0 +1,109 @@
+// Independent constructions and computations; no learner-provided code is executed.
+import assert from 'node:assert/strict';
+import { stage3bQuestions } from '../src/features/quick-practice/data/bank/stage3b';
+const checked=new Set<string>();
+const q=(id:string)=>{const item=stage3bQuestions.find(q=>q.id==='s3b-'+id);assert.ok(item,id);return item;};
+function answer(id:string,expected:string){const item=q(id);assert.deepEqual(item.answers.flatMap((a,i)=>a===expected?[i]:[]),[item.correctAnswer],id);checked.add(item.id);}
+const close=(a:number,b:number,tol=1e-10)=>assert.ok(Math.abs(a-b)<tol,`${a} != ${b}`);
+const sum=(xs:number[])=>xs.reduce((a,b)=>a+b,0);
+const range=(n:number,from=0)=>Array.from({length:n},(_,i)=>i+from);
+// Composite midpoint rule, used only on smooth bounded integrands.
+const integrate=(f:(x:number)=>number,a:number,b:number,n=200000)=>{const h=(b-a)/n;let s=0;for(let i=0;i<n;i++)s+=f(a+(i+.5)*h);return s*h;};
+
+// Ten equal cells of [0,1]: enumerate every choice of event sets with sizes 7, 6 and 8.
+const cells=range(1024),size=(m:number)=>m.toString(2).replaceAll('0','').length;
+const [A,B,C]=[7,6,8].map(k=>cells.filter(m=>size(m)===k));let least=10,most=0;
+for(const a of [A[0]])for(const b of B)for(const c of C){const k=size(a&b&c);least=Math.min(least,k);most=Math.max(most,k);}
+assert.deepEqual([least,most],[1,6]);answer('prob-intersection-lower-bound','0.1');
+
+// CDF differences of X² computed from interval lengths, compared with integrated branch densities.
+const cdf=(y:number)=>(Math.min(2,Math.sqrt(y))-Math.max(-1,-Math.sqrt(y)))/3;
+for(const [a,b] of [[.1,.4],[.5,.95]])close(cdf(b)-cdf(a),integrate(y=>1/(3*Math.sqrt(y)),a,b),1e-8);
+for(const [a,b] of [[1.1,2],[2,3.9]])close(cdf(b)-cdf(a),integrate(y=>1/(6*Math.sqrt(y)),a,b),1e-8);
+answer('prob-two-branch-density','$\\frac{1}{3\\sqrt y}$ and $\\frac{1}{6\\sqrt y}$');
+
+// All two-by-two tables with fair marginals have one free cell.
+const equalities=range(51).map(i=>{const a=i/100,t=[[a,.5-a],[.5-a,a]];for(const r of t){assert.ok(r.every(p=>p>=0));close(sum(r),.5);}return t[0][0]+t[1][1];});
+close(Math.min(...equalities),0);close(Math.max(...equalities),1);answer('prob-fair-bit-couplings','$[0,1]$');
+
+// Enumerate prize location and host choice; keep only "door 3 opened, no prize".
+const posterior=(informed:boolean)=>{const seen=[0,0,0];for(const prize of [1,2,3]){const doors=[2,3].filter(d=>!informed||d!==prize);for(const d of doors)if(d===3&&prize!==3)seen[prize-1]+=1/3/doors.length;}return seen[0]/sum(seen);};
+close(posterior(true),1/3);close(posterior(false),1/2);answer('prob-host-mechanism','$(1/3,1/2)$');
+
+// Enumerate the 2×3 equally likely ball labels; the third ball copies the first colour.
+const draws=[0,1].flatMap(first=>[0,1,first].map(second=>[first,second]));
+close(draws.filter(([a,b])=>a===1&&b===1).length/draws.filter(d=>d[1]===1).length,2/3);answer('prob-reinforced-urn-backwards','2/3');
+
+close(sum(range(200,1).map(k=>.5**k*(1/3)*(2/3)**(k-1))),1/4);answer('prob-geometric-tie','1/4');
+
+// Quarter-cells: each uniform falls in the first quarter for one of four equally likely labels.
+const triples=range(64).map(i=>[i&3,(i>>2)&3,i>>4]);close(triples.filter(t=>t.filter(x=>x===0).length>=2).length/64,5/32);
+answer('prob-uniform-median','5/32');
+
+// Exact partial integrals: mean part 1-1/(1+T), second-moment part 2log(1+T)+2/(1+T)-2.
+for(const T of [1,10,50]){close(integrate(x=>(1+x)**-2,0,T),1-1/(1+T),1e-6);close(integrate(x=>2*x*(1+x)**-2,0,T),2*Math.log(1+T)+2/(1+T)-2,1e-5);}
+assert.ok(2*Math.log(1+1e100)-2>400);answer('prob-tail-moments','$(1,\\infty)$');
+
+// Fixed-point distribution for n=10 from exact derangement counts, plus direct enumeration for n=6.
+const D=[1,0];for(let n=2;n<=10;n++)D[n]=(n-1)*(D[n-1]+D[n-2]);
+const fact=(n:number):number=>n<2?1:n*fact(n-1),choose=(n:number,k:number)=>fact(n)/fact(k)/fact(n-k);
+const fixed=range(11).map(k=>choose(10,k)*D[10-k]/fact(10));close(sum(fixed),1);
+close(sum(fixed.map((p,k)=>k*p)),1);close(sum(fixed.map((p,k)=>k*k*p))-1,1);
+const perms=(xs:number[]):number[][]=>xs.length?xs.flatMap((x,i)=>perms(xs.toSpliced(i,1)).map(p=>[x,...p])):[[]];
+const counts=perms(range(6)).map(p=>p.filter((x,i)=>x===i).length);close(sum(counts)/720,1);close(sum(counts.map(x=>x*x))/720-1,1);
+answer('prob-permutation-fixed-points','$(1,1)$');
+
+// Enumerate i.i.d. draws from several nonconstant positive laws.
+for(const law of [[[1,.5],[2,.5]],[[1,.9],[1000,.1]],[[.01,.2],[1,.3],[1e6,.5]]]){
+ let mean=0;const visit=(xs:number[],p:number)=>{if(xs.length===5){mean+=p*(xs[0]+xs[1])/sum(xs);return;}for(const [x,w] of law)visit([...xs,x],p*w);};visit([],1);close(mean,2/5);
+}
+answer('prob-exchangeable-share','It equals $2/5$ for every such law.');
+
+// Moments via the normal density; the MGF integrand itself is unbounded for each tested t>0.
+const normal=(z:number)=>Math.exp(-z*z/2)/Math.sqrt(2*Math.PI);
+for(const n of [1,2,3])close(integrate(z=>Math.exp(n*z)*normal(z),-12,16)/Math.exp(n*n/2),1,1e-8);
+for(const t of [1,.1,.001])assert.ok(t*Math.exp(40)-40*40/2>1e6);
+answer('prob-moments-without-mgf','All moments $E[X^n]$ are finite, but $M(t)=\\infty$ for all $t>0$.');
+
+for(const t of range(50).map(i=>i/7))close(.5+.25*2*Math.cos(2*t),Math.cos(t)**2);
+const third=(t:number)=>(1+2*Math.cos(2*t))/3;assert.ok(Math.abs(third(Math.PI/2)-Math.cos(Math.PI/2)**2)>.3);
+answer('prob-cosine-squared-law','$P(X=0)=1/2$, $P(X=2)=P(X=-2)=1/4$.');
+
+// Exact binomial law of the up-moves: unit mean, while P(W_n>0.01) shrinks.
+const logChoose=(n:number,k:number)=>{let s=0;for(let i=1;i<=k;i++)s+=Math.log((n-k+i)/i);return s;};
+const growth=(n:number)=>{let mean=0,large=0;for(let k=0;k<=n;k++){const lp=logChoose(n,k)-n*Math.log(2),lw=k*Math.log(1.5)+(n-k)*Math.log(.5);mean+=Math.exp(lp+lw);if(lw>Math.log(.01))large+=Math.exp(lp);}return [mean,large];};
+for(const n of [10,100,400])close(growth(n)[0],1,1e-8);assert.ok(growth(400)[1]<.01&&growth(400)[1]<growth(100)[1]);assert.ok(Math.log(1.5)+Math.log(.5)<0);
+answer('prob-typical-growth','$E[W_n]=1$ for all $n$, and $W_n\\to0$ almost surely.');
+
+// Example P(X=2^k)=2^-k: truncated means are finite and grow without bound (K=2^m gives m+1).
+for(const m of [1,5,20,40])close(sum(range(200,1).map(k=>Math.min(2**k,2**m)*2**-k)),m+1,1e-9);
+answer('prob-infinite-mean-average','It tends to $\\infty$ almost surely.');
+
+// Exact Binomial tails for signs ±2, compared with the normal limits.
+const signTail=(n:number,threshold:number)=>sum(range(n+1).filter(k=>2*(2*k-n)>threshold).map(k=>Math.exp(logChoose(n,k)-n*Math.log(2))));
+const upper=.5-integrate(normal,0,1);close(upper,.1587,5e-5);assert.ok(Math.abs(signTail(4001,2*Math.sqrt(4001))-upper)<.01);
+const chebyshev=(n:number)=>4/(n*.01**2);assert.ok(chebyshev(1e9)<1e-4);
+answer('prob-fluctuation-scales','$0.1587$ and $0$');
+
+const poisson=(l:number,k:number)=>Math.exp(-l)*l**k/fact(k);
+for(let k=0;k<8;k++)close(Math.exp(logChoose(1e6,k)-k*Math.log(1e6)+(1e6-k)*Math.log1p(-1e-6)),poisson(1,k),1e-5);
+for(const n of [100,1e6])close(n*(1/n)*(1-1/n)**2/(1-1/n),1-1/n);// normalised variance carried by jumps 1-1/n
+answer('prob-rare-event-row-sums','The law of $N-1$ with $N\\sim\\operatorname{Poisson}(1)$');
+
+for(const n of [1,10,1000]){const first=1/Math.sqrt(2*n)-1/Math.sqrt(n),second=1/Math.sqrt(2*n);close(n*first**2+n*second**2,2-Math.sqrt(2));}
+answer('prob-clt-not-in-probability','$N(0,2-\\sqrt2)$');
+
+for(const p of [.1,.6,.95,.9999]){const other=(1-10*p)/(1-p);close(10*p+other*(1-p),1,1e-9);}
+answer('prob-markov-needs-nonnegative','$1$');
+
+const chernoff=(l:number)=>Math.exp(4*(Math.exp(l)-1)-8*l),best=Math.min(...range(30000,1).map(i=>chernoff(i/10000)));
+close(best,Math.exp(4)/256,1e-7);close(chernoff(1),Math.exp(4*Math.E-12));close(chernoff(1),.324,5e-4);close(best,.213,5e-4);
+const tail=1-sum(range(8).map(k=>poisson(4,k)));assert.ok(tail<best&&best<1/4&&best<chernoff(1));
+answer('prob-poisson-chernoff','$e^4/256\\approx0.213$');
+
+const law=[[2,1/5],[-1/2,4/5]];close(sum(law.map(([x,p])=>x*p)),0);close(sum(law.map(([x,p])=>x*x*p)),1);
+close(Math.min(...range(5000).map(i=>{const b=i/1000;return (1+b*b)/(2+b)**2;})),1/5);
+answer('prob-sharp-one-sided-bound','1/5');
+
+assert.equal(checked.size,stage3bQuestions.length);
+console.log(`PASS: ${checked.size}/${stage3bQuestions.length} Stage 3B keys cross-checked by enumeration, exact sums, quadrature or explicit laws. Limit theorems and statements over all laws rest on the derivations in the ledger; finite checks are supplementary.`);
