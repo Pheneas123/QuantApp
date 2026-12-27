@@ -26,7 +26,7 @@ test('Stage 3B preserves every complete baseline record and mapping, including a
  for(const [id,expected]of Object.entries(baseline.mappings))assert.equal(hash(quickMappings[id]),expected,id);
  assert.equal(guidedProblems.length,6);assert.equal(writtenProblems.length,6);assert.equal(objectives.length,110);
  assert.equal(Object.keys(baseline.objectives).length,108);
- assert.equal(Object.keys(baseline.knowledge).length,178);assert.equal(knowledge.length,186);
+ assert.equal(Object.keys(baseline.knowledge).length,244);assert.equal(knowledge.length,252);
 });
 test('every Stage 3B item has all-choice evidence, reviewed assembled mappings, usable references and valid TeX',()=>{
  assert.equal(ledger.length,20);assert.equal(new Set(ledger.map((r:{id:string})=>r.id)).size,20);

@@ -17,6 +17,12 @@ import { updateSchedule, objectiveEvidence, type ReviewEvent } from '../src/feat
 const baseline = JSON.parse(readFileSync('tests/fixtures/stage2-baseline.json', 'utf8'));
 const ledger = JSON.parse(readFileSync('tests/fixtures/stage2-review-ledger.json', 'utf8'));
 const hash = (value: unknown) => createHash('sha256').update(JSON.stringify(value)).digest('hex');
+// Finance hints and Reference links were added after these baselines; every other field must still match.
+const withoutStudyAids = (record: { id: string; category?: string } | undefined) => {
+ if (record?.category !== 'Finance' || !record.id.startsWith('fin-')) return record;
+ const { hints: _hints, knowledgeIds: _knowledgeIds, ...original } = record as Record<string, unknown>;
+ return original;
+};
 const q = (slug: string) => { const item = stage2Questions.find(q => q.id === 's2-' + slug); assert.ok(item, slug); return item; };
 const correct = (slug: string) => { const item = q(slug); return item.answers[item.correctAnswer]; };
 const close = (x: number, y: number) => assert.ok(Math.abs(x - y) < 1e-10, `${x} ≠ ${y}`);
@@ -31,7 +37,7 @@ test('Stage 2 exact allocation and full original content preservation', () => {
  assert.deepEqual(categories.map(c => stage2Questions.filter(q => q.category === c).length), [13,22,16,6,13,0,25,25]);
  assert.equal(new Set(questions.map(q => q.id)).size, 505);
  for (const [key, records] of Object.entries({questions, knowledge, objectives, guidedProblems, writtenProblems})) {
-  for (const [id, expected] of Object.entries(baseline[key])) assert.equal(hash(records.find(r => r.id === id)), expected, `${key}/${id}: original full record`);
+  for (const [id, expected] of Object.entries(baseline[key])) assert.equal(hash(withoutStudyAids(records.find(r => r.id === id))), expected, `${key}/${id}: original full record`);
  }
  assert.equal(Object.keys(baseline.questions).length,330);assert.equal(Object.keys(baseline.knowledge).length,132);
  assert.equal(Object.keys(baseline.objectives).length,94);

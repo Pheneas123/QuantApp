@@ -6,7 +6,7 @@ QuantApp is a local-first study application for mathematics, quantitative financ
 
 ## What you can study
 
-The curriculum covers eight categories: Probability, Statistics, Measure Theory, Stochastic Processes, Stochastic Calculus, Finance, Programming and Machine Learning. It includes 505 multiple-choice questions, 6 Guided Problems with 23 parts, 6 Written Problems, 186 Reference entries and 110 learning objectives.
+The curriculum covers eight categories: Probability, Statistics, Measure Theory, Stochastic Processes, Stochastic Calculus, Finance, Programming and Machine Learning. It includes 505 multiple-choice questions, 6 Guided Problems with 23 parts, 6 Written Problems, 252 Reference entries and 110 learning objectives.
 
 - **Quick Practice:** choose categories, subcategories, difficulty and session length. Practise all or unseen questions, review incorrect or unsure answers, or filter by flags and due reviews. Answers receive explanations and links to related Reference entries.
 - **Guided Problems:** work through ordered parts using immediate learning feedback or assessment feedback at completion. Interrupted attempts, answer order and hint use are saved for resuming.
@@ -59,6 +59,8 @@ The build validates both question banks, runs TypeScript checking and creates `d
 Browser checks require Playwright Chromium (`npx playwright install chromium`) or a system browser. In environments that require it, use `PWA_CHROMIUM=/usr/bin/chromium PWA_NO_SANDBOX=1` before the command. Run browser suites sequentially.
 
 Additional scripts cover session setup, feedback, Reference navigation, the question bank and reviewed code examples; see `package.json`. Code execution checks require Python/NumPy and g++. `npm run coverage:learning` generates ignored JSON and Markdown reports under `docs/`.
+
+Every pull request runs [the check workflow](.github/workflows/check-pull-request.yml): unit tests, the production build, Pages asset paths and the browser suites, including offline use. It has read-only access and never deploys.
 
 ## Publish changes
 

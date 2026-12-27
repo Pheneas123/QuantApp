@@ -15,18 +15,24 @@ import { updateSchedule, objectiveEvidence, type ReviewEvent } from '../src/feat
 const baseline = JSON.parse(readFileSync('tests/fixtures/stage3a-baseline.json','utf8'));
 const ledger = JSON.parse(readFileSync('tests/fixtures/stage3a-review-ledger.json','utf8'));
 const hash=(value:unknown)=>createHash('sha256').update(JSON.stringify(value)).digest('hex');
+// Finance hints and Reference links were added after these baselines; every other field must still match.
+const withoutStudyAids = (record: { id: string; category?: string } | undefined) => {
+ if (record?.category !== 'Finance' || !record.id.startsWith('fin-')) return record;
+ const { hints: _hints, knowledgeIds: _knowledgeIds, ...original } = record as Record<string, unknown>;
+ return original;
+};
 test('Stage 3A preserves every complete baseline record and mapping, including all 450 MCQs',()=>{
  assert.equal(stage3aQuestions.length,35);assert.equal(questions.length,505);
  assert.deepEqual(categories.map(c=>questions.filter(q=>q.category===c).length),[75,55,55,55,55,100,55,55]);
  assert.deepEqual(categories.map(c=>stage3aQuestions.filter(q=>q.category===c).length),[5,5,5,5,5,0,5,5]);
  assert.equal(Object.keys(baseline.questions).length,450);
  for(const [key,records] of Object.entries({questions,knowledge,objectives,guidedProblems,writtenProblems})) {
-  for(const [id,expected] of Object.entries(baseline[key]))assert.equal(hash(records.find(r=>r.id===id)),expected,key+'/'+id);
+  for(const [id,expected] of Object.entries(baseline[key]))assert.equal(hash(withoutStudyAids(records.find(r=>r.id===id))),expected,key+'/'+id);
  }
  for(const [id,expected]of Object.entries(baseline.mappings))assert.equal(hash(quickMappings[id]),expected,id);
  assert.equal(guidedProblems.length,6);assert.equal(writtenProblems.length,6);assert.equal(objectives.length,110);
  assert.equal(Object.keys(baseline.objectives).length,102);
- assert.equal(Object.keys(baseline.knowledge).length,170);assert.equal(knowledge.length,186);
+ assert.equal(Object.keys(baseline.knowledge).length,170);assert.equal(knowledge.length,252);
 });
 test('every Stage 3A item has all-choice evidence, reviewed assembled mappings, usable references and valid TeX',()=>{
  assert.equal(ledger.length,35);assert.equal(new Set(ledger.map((r:{id:string})=>r.id)).size,35);

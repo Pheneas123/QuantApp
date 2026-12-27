@@ -3,6 +3,9 @@ import assert from 'node:assert/strict';
 import katex from 'katex';
 import finance from '../src/features/quick-practice/data/bank/finance/index.ts';
 import { curriculum } from '../src/data/curriculum.ts';
+import financeReferences from '../src/data/knowledge/finance.ts';
+import { knowledgeById } from '../src/data/knowledge/index.ts';
+import { americanProseWords } from '../scripts/content-style.ts';
 import { questions } from '../src/features/quick-practice/data/questions.ts';
 import { validateMultipleChoiceBank } from '../src/features/quick-practice/data/schema.ts';
 import { availableSubcategories, changeCategory, defaultFilters, eligibleQuestions } from '../src/features/quick-practice/sessionSetup.ts';
@@ -37,6 +40,28 @@ test('Finance has ten topics with educational explanations and valid mathematics
         assert.doesNotThrow(() => katex.renderToString(match[1] ?? match[2], { throwOnError: true }), q.id);
       }
       assert.equal((text.match(/\$/g) ?? []).length % 2, 0, q.id + ' delimiters');
+    }
+  }
+});
+
+test('every Finance topic has references, and every question has same-topic links and hints that do not state the answer', () => {
+  const linked = new Set(finance.flatMap(q => q.knowledgeIds));
+  for (const subcategory of curriculum.Finance) assert.ok(financeReferences.some(k => k.subcategory === subcategory), subcategory);
+  for (const entry of financeReferences) {
+    assert.equal(entry.category, 'Finance', entry.id);
+    assert.ok(linked.has(entry.id), entry.id + ': not linked from any question');
+    for (const text of [entry.name, entry.statement, entry.assumptions, entry.conclusion, entry.intuition]) {
+      assert.equal((text?.match(/\$/g) ?? []).length % 2, 0, entry.id + ' delimiters');
+    }
+  }
+  for (const q of finance) {
+    assert.ok(q.knowledgeIds.some(id => knowledgeById.get(id)?.subcategory === q.subcategory), q.id + ': no reference from its own topic');
+    assert.ok(q.hints.length >= 1 && q.hints.length <= 2, q.id);
+    for (const hint of q.hints) {
+      assert.deepEqual(americanProseWords(hint), [], q.id);
+      assert.ok(!hint.includes(q.answers[q.correctAnswer]), q.id + ': hint states the answer');
+      assert.equal((hint.match(/\$/g) ?? []).length % 2, 0, q.id + ' delimiters');
+      for (const match of hint.matchAll(/\$([^$]*?)\$/g)) assert.doesNotThrow(() => katex.renderToString(match[1], { throwOnError: true }), q.id);
     }
   }
 });
