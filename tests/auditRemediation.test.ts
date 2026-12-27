@@ -8,7 +8,7 @@ test('academic remediation retains all canonical keys, correct meanings and orig
  assert.equal(questions.length,485);
  assert.equal(hash(questions.slice(0,330).map(q=>[q.id,q.correctAnswer,q.answers[q.correctAnswer]])),'b88306f8e89082b442eb7339d7cc3662b41d0d3b5d2b0c18fd6cbc557138ca3e');
  assert.equal(hash(knowledge.slice(0,122)),'c04a9512b1c1537cb67b674f10f6c24963b44d44d0787ba64309ed786764cee5');
- assert.equal(knowledge.length,178);
+ assert.equal(knowledge.length,244);
 });
 test('standalone prompts carry the audited uniqueness, filtration, dtype and timing conditions',()=>{
  const q=(id:string)=>questions.find(q=>q.id===id)!;
