@@ -60,6 +60,8 @@ Browser checks require Playwright Chromium (`npx playwright install chromium`) o
 
 Additional scripts cover session setup, feedback, Reference navigation, the question bank and reviewed code examples; see `package.json`. Code execution checks require Python/NumPy and g++. `npm run coverage:learning` generates ignored JSON and Markdown reports under `docs/`.
 
+Every pull request runs [the check workflow](.github/workflows/check-pull-request.yml): unit tests, the production build, Pages asset paths and the browser suites, including offline use. It has read-only access and never deploys.
+
 ## Publish changes
 
 The public repository is `Pheneas123/QuantApp`, with `main` as the deployment branch. From an existing checkout:
