@@ -65,3 +65,5 @@ jobs:
         run: node --import tsx scripts/verify-stage2.mjs
       - name: "Browser: Stage 3A content"
         run: node --import tsx scripts/verify-stage3a.mjs
+      - name: "Browser: Stage 3B content"
+        run: node --import tsx scripts/verify-stage3b.mjs

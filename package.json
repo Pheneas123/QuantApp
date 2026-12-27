@@ -27,7 +27,9 @@
     "validate:pages": "node scripts/validate-pages.mjs",
     "test:pages": "npm run build && npm run validate:pages && node --import tsx scripts/verify-pages.mjs",
     "test:stage3a-code": "node --import tsx scripts/verify-stage3a-code.ts",
-    "test:stage3a": "npm run build && node --import tsx scripts/verify-stage3a.mjs"
+    "test:stage3a": "npm run build && node --import tsx scripts/verify-stage3a.mjs",
+    "test:stage3b-code": "node --import tsx scripts/verify-stage3b-code.ts",
+    "test:stage3b": "npm run build && node --import tsx scripts/verify-stage3b.mjs"
   },
   "dependencies": {
     "highlight.js": "^11.12.0",

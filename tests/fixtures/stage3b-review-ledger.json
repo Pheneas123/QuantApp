@@ -1,0 +1,989 @@
+[
+  {
+    "id": "s3b-prob-intersection-lower-bound",
+    "difficultyRationale": "Needs complementation, a union bound and an attaining construction.",
+    "verificationBasis": "The complements have probabilities 0.3, 0.4 and 0.2. The union bound gives $P(A^c\\cup B^c\\cup C^c)\\le0.9$, so the intersection has probability at least 0.1. Disjoint complements attain this, for example three disjoint subintervals of $[0,1]$ under the uniform law. The product 0.336 assumes independence, and 0.6 is the largest possible value.",
+    "overlapReview": "Existing probability-space items cover normalisation, limsup events and additivity errors; none finds an extremal probability over dependence structures.",
+    "objectiveReview": "Directly assesses: lo-probability-probability-spaces. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. References: def-probability-space; the full derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3b-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "0",
+        "accepted": false,
+        "review": "The union bound on complements excludes any value below 0.1."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "0.336",
+        "accepted": false,
+        "review": "This is the product under independence, which is not assumed and is not minimal."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "0.1",
+        "accepted": true,
+        "review": "Lower bound 1-0.9, attained by disjoint complements."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "0.6",
+        "accepted": false,
+        "review": "This is the maximum, attained when B is contained in both A and C."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Finite and numerical checks support the recorded argument; they do not prove limit theorems or statements over all laws.",
+    "sources": [
+      "Explicit derivation in this record; executable checks in scripts/verify-stage3b-code.ts"
+    ],
+    "assumptionsChecked": "Only the three marginal probabilities are fixed; attainment uses complements of total length 0.9 in [0,1].",
+    "objectiveIds": [
+      "lo-probability-probability-spaces"
+    ],
+    "familyId": "s3b-prob-intersection-lower-bound",
+    "knowledgeIds": [
+      "def-probability-space"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "s3b-prob-two-branch-density",
+    "difficultyRationale": "Requires counting preimages separately on two ranges before applying the Jacobian.",
+    "verificationBasis": "For $0<y<1$ both roots $\\pm\\sqrt y$ lie in $(-1,2)$, so two branches contribute $2\\cdot\\frac13\\cdot\\frac1{2\\sqrt y}=\\frac1{3\\sqrt y}$. For $1<y<4$ only $+\\sqrt y$ lies in the support, giving $\\frac1{6\\sqrt y}$. The two pieces integrate to $2/3$ and $1/3$, which sum to one.",
+    "overlapReview": "The mixed-transform item creates an atom with a piecewise linear map and prob-012 uses a monotone map; neither has several smooth branches.",
+    "objectiveReview": "Directly assesses: lo-probability-random-variables. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. References: result-density-branches; the full derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3b-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "$\\frac{1}{3\\sqrt y}$ and $\\frac{1}{6\\sqrt y}$",
+        "accepted": true,
+        "review": "Two preimages below 1 and one above 1; total mass 2/3+1/3=1."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "$\\frac{1}{6\\sqrt y}$ and $\\frac{1}{6\\sqrt y}$",
+        "accepted": false,
+        "review": "Omits the negative branch for y<1; total mass is only 2/3."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "$\\frac{1}{3\\sqrt y}$ and $\\frac{1}{3\\sqrt y}$",
+        "accepted": false,
+        "review": "Counts a negative preimage for y>1 outside the support; total mass is 4/3."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "$\\frac{1}{6\\sqrt y}$ and $\\frac{1}{3\\sqrt y}$",
+        "accepted": false,
+        "review": "Reverses the branch counts; total mass is 1/3+2/3=1, but negative roots are admissible only for y<1."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Finite and numerical checks support the recorded argument; they do not prove limit theorems or statements over all laws.",
+    "sources": [
+      "Explicit derivation in this record; executable checks in scripts/verify-stage3b-code.ts"
+    ],
+    "assumptionsChecked": "Uniform law on (-1,2); density stated away from the null boundary points 0, 1 and 4.",
+    "objectiveIds": [
+      "lo-probability-random-variables"
+    ],
+    "familyId": "s3b-prob-two-branch-density",
+    "knowledgeIds": [
+      "result-density-branches"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "s3b-prob-fair-bit-couplings",
+    "difficultyRationale": "A one-parameter two-by-two table settles the question directly.",
+    "verificationBasis": "Let $a=P(X=1,Y=1)$. The marginals force $P(X=0,Y=0)=a$ and give each mismatch probability $1/2-a$, so $a$ can be anything in $[0,1/2]$. Hence $P(X=Y)=2a$ ranges over $[0,1]$. The endpoints are $Y=1-X$ and $Y=X$, while independence gives only the value $1/2$. Marginal laws do not determine a joint law.",
+    "overlapReview": "Differs from the random-reflection item, which fixes one joint construction; here all joint laws with fixed marginals are described.",
+    "objectiveReview": "Directly assesses: lo-probability-random-variables. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. References: def-pushforward-measure; the full derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3b-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "$\\{1/2\\}$",
+        "accepted": false,
+        "review": "Holds for independent bits only."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "$[0,1/2]$",
+        "accepted": false,
+        "review": "Excludes the admissible coupling Y=X."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "$[1/2,1]$",
+        "accepted": false,
+        "review": "Excludes the admissible coupling Y=1-X."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "$[0,1]$",
+        "accepted": true,
+        "review": "P(X=Y)=2a with a ranging over [0,1/2]."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Finite and numerical checks support the recorded argument; they do not prove limit theorems or statements over all laws.",
+    "sources": [
+      "Explicit derivation in this record; executable checks in scripts/verify-stage3b-code.ts"
+    ],
+    "assumptionsChecked": "A common probability space; both marginals are fair; every table with a in [0,1/2] is a valid joint law.",
+    "objectiveIds": [
+      "lo-probability-random-variables"
+    ],
+    "familyId": "s3b-prob-fair-bit-couplings",
+    "knowledgeIds": [
+      "def-pushforward-measure"
+    ],
+    "difficulty": "easy"
+  },
+  {
+    "id": "s3b-prob-host-mechanism",
+    "difficultyRationale": "Requires building a separate likelihood for each observation mechanism.",
+    "verificationBasis": "For prize locations 1, 2, 3, the likelihoods of seeing door 3 opened empty are $(1/2,1,0)$ for Host I and $(1/2,1/2,0)$ for Host II. With equal priors the posterior of door 1 is $\\frac{1/2}{3/2}=1/3$ for Host I and $\\frac{1/2}{1}=1/2$ for Host II. The visible evidence is identical; the mechanism producing it changes the likelihood.",
+    "overlapReview": "The sampling-scheme item changes how a ball is selected; this one changes how evidence is revealed after a fixed choice.",
+    "objectiveReview": "Directly assesses: lo-probability-conditional-probability. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. References: result-bayes-partitions; the full derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3b-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "$(1/3,1/3)$",
+        "accepted": false,
+        "review": "Ignores that the uninformed host could have revealed the prize."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "$(1/3,1/2)$",
+        "accepted": true,
+        "review": "Posteriors (1/2)/(3/2) and (1/2)/1."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "$(1/2,1/2)$",
+        "accepted": false,
+        "review": "Treats two unopened doors as equally likely even for the informed host."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "$(1/2,1/3)$",
+        "accepted": false,
+        "review": "Reverses the two mechanisms."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Finite and numerical checks support the recorded argument; they do not prove limit theorems or statements over all laws.",
+    "sources": [
+      "Explicit derivation in this record; executable checks in scripts/verify-stage3b-code.ts"
+    ],
+    "assumptionsChecked": "Uniform prize; your choice is door 1; host randomisation is independent of the prize where a random choice is made.",
+    "objectiveIds": [
+      "lo-probability-conditional-probability"
+    ],
+    "familyId": "s3b-prob-host-mechanism",
+    "knowledgeIds": [
+      "result-bayes-partitions"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "s3b-prob-reinforced-urn-backwards",
+    "difficultyRationale": "Combines a changing urn composition with conditioning against the time order.",
+    "verificationBasis": "$P(R_1R_2)=\\frac12\\cdot\\frac23=\\frac13$ and $P(B_1R_2)=\\frac12\\cdot\\frac13=\\frac16$, so $P(R_2)=\\frac12$. Therefore $P(R_1\\mid R_2)=\\frac{1/3}{1/2}=\\frac23$. The first draw is not affected by the second, but observing the second still carries information about it. The value $1/3$ is the joint probability before dividing.",
+    "overlapReview": "Existing Bayes items use diagnostic tests and box selection; none has reinforcement or conditions an earlier draw on a later one.",
+    "objectiveReview": "Directly assesses: lo-probability-conditional-probability. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. References: result-bayes-partitions; the full derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3b-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "1/2",
+        "accepted": false,
+        "review": "Ignores the information in the second draw."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "1/3",
+        "accepted": false,
+        "review": "This is the joint probability of two reds, not the conditional one."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "3/4",
+        "accepted": false,
+        "review": "The joint and evidence probabilities give 2/3, not 3/4."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "2/3",
+        "accepted": true,
+        "review": "(1/3)/(1/2)=2/3."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Finite and numerical checks support the recorded argument; they do not prove limit theorems or statements over all laws.",
+    "sources": [
+      "Explicit derivation in this record; executable checks in scripts/verify-stage3b-code.ts"
+    ],
+    "assumptionsChecked": "Uniform draws; exactly one extra ball of the drawn colour is added.",
+    "objectiveIds": [
+      "lo-probability-conditional-probability"
+    ],
+    "familyId": "s3b-prob-reinforced-urn-backwards",
+    "knowledgeIds": [
+      "result-bayes-partitions"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "s3b-prob-geometric-tie",
+    "difficultyRationale": "Requires multiplying two mass functions and summing the resulting series.",
+    "verificationBasis": "These are first-success times with success probabilities $1/2$ and $1/3$. A tie at $k$ has probability $(\\frac12\\cdot\\frac23)^{k-1}\\cdot\\frac12\\cdot\\frac13=\\frac16(\\frac13)^{k-1}$. Summing the geometric series gives $\\frac{1/6}{1-1/3}=\\frac14$. The value $1/6$ counts only a tie at the first trial; the value 0 would suit independent continuous times.",
+    "overlapReview": "The Poisson-competition item conditions on a sum; no existing item treats geometric laws or ties.",
+    "objectiveReview": "Directly assesses: lo-independent-order-comparison. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. References: result-geometric-competition; the full derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3b-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "0",
+        "accepted": false,
+        "review": "Independent discrete variables can tie; each common value has positive mass."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "1/4",
+        "accepted": true,
+        "review": "(1/6)/(1-1/3)=1/4."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "1/6",
+        "accepted": false,
+        "review": "Only the k=1 term."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "1/3",
+        "accepted": false,
+        "review": "This is the common ratio (probability neither succeeds in a round), not the tie probability."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Finite and numerical checks support the recorded argument; they do not prove limit theorems or statements over all laws.",
+    "sources": [
+      "Explicit derivation in this record; executable checks in scripts/verify-stage3b-code.ts"
+    ],
+    "assumptionsChecked": "Independence; support starts at 1; parameters 1/2 and 1/3.",
+    "objectiveIds": [
+      "lo-independent-order-comparison"
+    ],
+    "familyId": "s3b-prob-geometric-tie",
+    "knowledgeIds": [
+      "result-geometric-competition"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "s3b-prob-uniform-median",
+    "difficultyRationale": "The order-statistic event must be translated into a binomial tail.",
+    "verificationBasis": "The median is at most $1/4$ exactly when at least two of the three values are. That count is Binomial$(3,1/4)$, so the probability is $3(\\frac14)^2\\frac34+(\\frac14)^3=\\frac9{64}+\\frac1{64}=\\frac5{32}$. The value $9/64$ omits the case in which all three are below $1/4$. Although $E[M]=1/2$ like a single uniform, the median is more concentrated.",
+    "overlapReview": "The Statistics exponential-minimum item uses an extreme value; this one needs a middle order statistic and a two-term count.",
+    "objectiveReview": "Directly assesses: lo-independent-order-comparison. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. References: result-uniform-order-statistics; the full derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3b-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "5/32",
+        "accepted": true,
+        "review": "Binomial counts two and three: 9/64+1/64."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "9/64",
+        "accepted": false,
+        "review": "Counts exactly two and omits three."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "1/4",
+        "accepted": false,
+        "review": "This is the probability for one observation."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "1/64",
+        "accepted": false,
+        "review": "This is the event that the maximum is at most 1/4."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Finite and numerical checks support the recorded argument; they do not prove limit theorems or statements over all laws.",
+    "sources": [
+      "Explicit derivation in this record; executable checks in scripts/verify-stage3b-code.ts"
+    ],
+    "assumptionsChecked": "Three independent continuous uniforms, so ties have probability zero.",
+    "objectiveIds": [
+      "lo-independent-order-comparison"
+    ],
+    "familyId": "s3b-prob-uniform-median",
+    "knowledgeIds": [
+      "result-uniform-order-statistics"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "s3b-prob-tail-moments",
+    "difficultyRationale": "Uses two tail-integral formulas and a divergence comparison.",
+    "verificationBasis": "Integrating the tail gives $E[X]=\\int_0^\\infty(1+x)^{-2}dx=1$. Also $E[X^2]=\\int_0^\\infty2x(1+x)^{-2}dx$, whose integrand behaves like $2/x$ at infinity, so the integral diverges. A finite mean therefore does not guarantee a finite second moment.",
+    "overlapReview": "Existing Expectation items use covariance identities and indicators; none computes moments from a tail or meets an infinite moment.",
+    "objectiveReview": "Directly assesses: lo-probability-expectation. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. References: result-tail-integral; the full derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3b-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "$(1,2)$",
+        "accepted": false,
+        "review": "The second tail integral diverges logarithmically, so it is not 2."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "$(\\infty,\\infty)$",
+        "accepted": false,
+        "review": "The first tail integral converges to 1."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "$(1,\\infty)$",
+        "accepted": true,
+        "review": "First integral equals 1; the second behaves like the integral of 2/x."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "$(1/2,\\infty)$",
+        "accepted": false,
+        "review": "The tail integral of (1+x)^(-2) is 1, not 1/2."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Finite and numerical checks support the recorded argument; they do not prove limit theorems or statements over all laws.",
+    "sources": [
+      "Explicit derivation in this record; executable checks in scripts/verify-stage3b-code.ts"
+    ],
+    "assumptionsChecked": "X is nonnegative and the tail is specified for all x≥0; expectations may be infinite.",
+    "objectiveIds": [
+      "lo-probability-expectation"
+    ],
+    "familyId": "s3b-prob-tail-moments",
+    "knowledgeIds": [
+      "result-tail-integral"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "s3b-prob-permutation-fixed-points",
+    "difficultyRationale": "Requires a pair probability and all covariance terms, not only linearity.",
+    "verificationBasis": "Write $N=\\sum_iI_i$ with $P(I_i=1)=1/10$, so $E[N]=1$. For $i\\ne j$, $P(I_i=I_j=1)=\\frac1{10\\cdot9}$, hence $\\operatorname{Cov}(I_i,I_j)=\\frac1{90}-\\frac1{100}=\\frac1{900}$. The variance is $10\\cdot\\frac1{10}\\cdot\\frac9{10}+90\\cdot\\frac1{900}=\\frac9{10}+\\frac1{10}=1$. Treating the indicators as independent loses the covariance contribution and gives $9/10$.",
+    "overlapReview": "The distinct-labels item needs only an expectation under independent draws; this one needs the variance of dependent indicators.",
+    "objectiveReview": "Directly assesses: lo-probability-expectation, lo-variance-sum. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. References: result-indicator-expectation; the full derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3b-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "$(1,1)$",
+        "accepted": true,
+        "review": "Mean 1; variance 9/10 plus ordered-pair covariances totalling 1/10."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "$(1,9/10)$",
+        "accepted": false,
+        "review": "Drops the positive covariances."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "$(1,0)$",
+        "accepted": false,
+        "review": "N is not constant: the identity has ten fixed points."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "$(10,9)$",
+        "accepted": false,
+        "review": "Omits the factor 1/10 in each indicator mean."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Finite and numerical checks support the recorded argument; they do not prove limit theorems or statements over all laws.",
+    "sources": [
+      "Explicit derivation in this record; executable checks in scripts/verify-stage3b-code.ts"
+    ],
+    "assumptionsChecked": "Uniform law on all 10! permutations.",
+    "objectiveIds": [
+      "lo-probability-expectation",
+      "lo-variance-sum"
+    ],
+    "familyId": "s3b-prob-permutation-fixed-points",
+    "knowledgeIds": [
+      "result-indicator-expectation"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "s3b-prob-exchangeable-share",
+    "difficultyRationale": "Needs a symmetry argument and a check that integrability of X is unnecessary.",
+    "verificationBasis": "Each share $X_i/(X_1+\\cdots+X_5)$ lies in $(0,1)$, so it is integrable for every law. By symmetry the five shares have equal expectations, and they sum to one, so each has expectation $1/5$. Linearity gives $E[R]=2/5$, even when $E[X_1]=\\infty$. This is not a claim that an expected ratio generally equals the ratio of expectations.",
+    "overlapReview": "No existing item uses exchangeability or the expectation of a ratio.",
+    "objectiveReview": "Directly assesses: lo-probability-expectation. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. References: result-exchangeable-shares; the full derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3b-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "It equals $2/5$ only when $E[X_1]<\\infty$.",
+        "accepted": false,
+        "review": "Shares are bounded, so the mean of X is irrelevant."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "Its value depends on the law of $X_1$.",
+        "accepted": false,
+        "review": "Symmetry fixes the value without using the law."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "It equals $2/5$ only when $X_1$ is constant.",
+        "accepted": false,
+        "review": "Constancy is sufficient but not necessary."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "It equals $2/5$ for every such law.",
+        "accepted": true,
+        "review": "Five equal expected shares sum to one."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Finite and numerical checks support the recorded argument; they do not prove limit theorems or statements over all laws.",
+    "sources": [
+      "Explicit derivation in this record; executable checks in scripts/verify-stage3b-code.ts"
+    ],
+    "assumptionsChecked": "Strict positivity makes the denominator nonzero; i.i.d. implies exchangeability.",
+    "objectiveIds": [
+      "lo-probability-expectation"
+    ],
+    "familyId": "s3b-prob-exchangeable-share",
+    "knowledgeIds": [
+      "result-exchangeable-shares"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "s3b-prob-moments-without-mgf",
+    "difficultyRationale": "Separates two finiteness questions and needs a growth comparison.",
+    "verificationBasis": "For each positive integer $n$, $E[X^n]=E[e^{nZ}]=e^{n^2/2}<\\infty$. For $t>0$, $M(t)$ integrates $\\frac1{\\sqrt{2\\pi}}\\exp(te^z-z^2/2)$, whose exponent tends to $+\\infty$ as $z\\to\\infty$, so $M(t)=\\infty$. Finite moments of every order do not guarantee a moment generating function that is finite near zero.",
+    "overlapReview": "Existing items recall the PGF and characteristic function; none treats existence of a moment generating function.",
+    "objectiveReview": "Directly assesses: lo-probability-generating-functions. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. References: result-moment-generating-function; the full derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3b-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "$E[X^2]=\\infty$, so $M(t)=\\infty$ for all $t>0$.",
+        "accepted": false,
+        "review": "The second moment is e², which is finite."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "All moments $E[X^n]$ are finite, but $M(t)=\\infty$ for all $t>0$.",
+        "accepted": true,
+        "review": "Moments are e^(n²/2); the exponential of an exponential dominates the Gaussian tail."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "All moments are finite, so $M(t)<\\infty$ near zero.",
+        "accepted": false,
+        "review": "The implication runs only from a finite MGF near zero to finite moments."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "$M(t)$ is finite exactly when $t<1$.",
+        "accepted": false,
+        "review": "Divergence occurs for every t>0, including t<1."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Finite and numerical checks support the recorded argument; they do not prove limit theorems or statements over all laws.",
+    "sources": [
+      "Explicit derivation in this record; executable checks in scripts/verify-stage3b-code.ts"
+    ],
+    "assumptionsChecked": "Real t; n is a positive integer; the expectation of a positive variable may be infinite.",
+    "objectiveIds": [
+      "lo-probability-generating-functions"
+    ],
+    "familyId": "s3b-prob-moments-without-mgf",
+    "knowledgeIds": [
+      "result-moment-generating-function"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "s3b-prob-cosine-squared-law",
+    "difficultyRationale": "Requires expanding and inverting a transform, then invoking uniqueness.",
+    "verificationBasis": "Since $\\cos t=\\frac{e^{it}+e^{-it}}2$, squaring gives $\\cos^2t=\\frac14e^{-2it}+\\frac12+\\frac14e^{2it}$. The coefficients are the masses at $-2$, $0$ and $2$, and uniqueness of characteristic functions identifies the law. Equivalently, $X$ is the sum of two independent fair signs, each with characteristic function $\\cos t$.",
+    "overlapReview": "The PGF-coefficient item reads a polynomial; the Cauchy item scales a characteristic function; neither recovers a law from trigonometric form.",
+    "objectiveReview": "Directly assesses: lo-probability-generating-functions. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. References: result-generating-functions; the full derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3b-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "$P(X=1)=P(X=-1)=1/2$.",
+        "accepted": false,
+        "review": "This law has characteristic function cos t."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "$P(X=-2)=P(X=0)=P(X=2)=1/3$.",
+        "accepted": false,
+        "review": "This law gives (1+2cos 2t)/3, which is -1/3 at t=π/2."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "$P(X=0)=1/2$, $P(X=2)=P(X=-2)=1/4$.",
+        "accepted": true,
+        "review": "Exponential coefficients 1/4, 1/2 and 1/4."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "$P(X=0)=P(X=2)=1/2$.",
+        "accepted": false,
+        "review": "This asymmetric law has a non-real characteristic function."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Finite and numerical checks support the recorded argument; they do not prove limit theorems or statements over all laws.",
+    "sources": [
+      "Explicit derivation in this record; executable checks in scripts/verify-stage3b-code.ts"
+    ],
+    "assumptionsChecked": "X is real; characteristic functions determine laws.",
+    "objectiveIds": [
+      "lo-probability-generating-functions"
+    ],
+    "familyId": "s3b-prob-cosine-squared-law",
+    "knowledgeIds": [
+      "result-generating-functions"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "s3b-prob-typical-growth",
+    "difficultyRationale": "Requires a logarithmic transformation and separating mean from path behaviour.",
+    "verificationBasis": "Independence gives $E[W_n]=(E[X_1])^n=1$. The strong law applied to logarithms gives $\\frac1n\\log W_n\\to E[\\log X_1]=\\frac12\\log\\frac34<0$ almost surely. Hence $\\log W_n\\to-\\infty$ and $W_n\\to0$ almost surely. Rare large products keep the expectation at one, so the typical path and the mean behave differently.",
+    "overlapReview": "Existing LLN items average raw variables; the shrinking-interval item shows lost mass without products or logarithms.",
+    "objectiveReview": "Directly assesses: lo-probability-laws-of-large-numbers. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. References: thm-strong-law; the full derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3b-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "$E[W_n]=1$ for all $n$, and $W_n\\to0$ almost surely.",
+        "accepted": true,
+        "review": "Mean stays 1 while the average logarithm tends to a negative constant."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "$E[W_n]=1$ for all $n$, and $W_n\\to1$ almost surely.",
+        "accepted": false,
+        "review": "The strong law concerns the average logarithm, which is not tending to zero."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "$E[W_n]\\to0$, and $W_n\\to0$ almost surely.",
+        "accepted": false,
+        "review": "The expectation is exactly 1 for each n."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "$E[W_n]=1$ for all $n$, and $W_n\\to\\infty$ almost surely.",
+        "accepted": false,
+        "review": "The limiting average logarithm is negative, not positive."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Finite and numerical checks support the recorded argument; they do not prove limit theorems or statements over all laws.",
+    "sources": [
+      "Explicit derivation in this record; executable checks in scripts/verify-stage3b-code.ts"
+    ],
+    "assumptionsChecked": "Factors are positive and bounded away from zero, so the logarithm is integrable.",
+    "objectiveIds": [
+      "lo-probability-laws-of-large-numbers"
+    ],
+    "familyId": "s3b-prob-typical-growth",
+    "knowledgeIds": [
+      "thm-strong-law"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "s3b-prob-infinite-mean-average",
+    "difficultyRationale": "Combines truncation, the strong law and monotone convergence.",
+    "verificationBasis": "Fix $K$. The variables $X_i\\wedge K$ are bounded, so the strong law gives $\\liminf_n\\bar X_n\\ge E[X_1\\wedge K]$ almost surely. Take integers $K\\uparrow\\infty$: monotone convergence gives $E[X_1\\wedge K]\\uparrow\\infty$, and countably many null sets have null union. Thus $\\bar X_n\\to\\infty$ almost surely. Nonnegativity matters; symmetric Cauchy averages do not diverge to $+\\infty$.",
+    "overlapReview": "The Cauchy-average item has an undefined mean and a stable law; this one has a nonnegative variable with infinite mean and a definite almost sure limit.",
+    "objectiveReview": "Directly assesses: lo-probability-laws-of-large-numbers. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. References: thm-strong-law, thm-monotone-convergence; the full derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3b-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "It converges almost surely to a finite random limit.",
+        "accepted": false,
+        "review": "Every truncated mean is an almost sure lower bound, so no finite limit is possible."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "It tends to $\\infty$ almost surely.",
+        "accepted": true,
+        "review": "The lower bounds E[X∧K] increase to infinity."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "It stays bounded in $n$ with positive probability.",
+        "accepted": false,
+        "review": "Divergence has probability one, so boundedness has probability zero."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "It converges in probability to a finite constant.",
+        "accepted": false,
+        "review": "Almost sure divergence to infinity excludes a finite limit in probability."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Finite and numerical checks support the recorded argument; they do not prove limit theorems or statements over all laws.",
+    "sources": [
+      "Explicit derivation in this record; executable checks in scripts/verify-stage3b-code.ts"
+    ],
+    "assumptionsChecked": "Independence, identical law and nonnegativity; truncation levels run through the integers.",
+    "objectiveIds": [
+      "lo-probability-laws-of-large-numbers"
+    ],
+    "familyId": "s3b-prob-infinite-mean-average",
+    "knowledgeIds": [
+      "thm-strong-law",
+      "thm-monotone-convergence"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "s3b-prob-fluctuation-scales",
+    "difficultyRationale": "Requires comparing fluctuation and linear scales as well as standardising.",
+    "verificationBasis": "The standard deviation of $S_n$ is $2\\sqrt n$, so the CLT gives $P(S_n>2\\sqrt n)\\to1-\\Phi(1)=0.1587$. The second threshold is $0.005\\sqrt n$ standard deviations, which grows without bound; equivalently, $P(S_n/n>0.01)\\to0$ by the weak law. Using the variance 4 in place of the standard deviation 2 gives the incorrect $0.3085$.",
+    "overlapReview": "The binomial approximation item standardises one finite count; this one contrasts CLT and law-of-large-numbers scales.",
+    "objectiveReview": "Directly assesses: lo-probability-central-limit-theorem. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. References: thm-iid-clt, thm-weak-law-finite-variance; the full derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3b-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "$0.3085$ and $0$",
+        "accepted": false,
+        "review": "Divides by the variance 4 instead of the standard deviation 2."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "$0.1587$ and $0.1587$",
+        "accepted": false,
+        "review": "A threshold linear in n is not a fixed number of standard deviations."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "$0.1587$ and $0$",
+        "accepted": true,
+        "review": "1-Φ(1), and a vanishing linear-scale deviation."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "$0$ and $0$",
+        "accepted": false,
+        "review": "The first threshold is one standard deviation, which has a positive limiting tail."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Finite and numerical checks support the recorded argument; they do not prove limit theorems or statements over all laws.",
+    "sources": [
+      "Explicit derivation in this record; executable checks in scripts/verify-stage3b-code.ts"
+    ],
+    "assumptionsChecked": "I.i.d. with finite positive variance; the limiting normal CDF is continuous.",
+    "objectiveIds": [
+      "lo-probability-central-limit-theorem"
+    ],
+    "familyId": "s3b-prob-fluctuation-scales",
+    "knowledgeIds": [
+      "thm-iid-clt",
+      "thm-weak-law-finite-variance"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "s3b-prob-rare-event-row-sums",
+    "difficultyRationale": "Combines a transform limit with diagnosing why a normal theorem fails.",
+    "verificationBasis": "The PGF of $\\sum_kB_{n,k}$ is $(1+\\frac{s-1}n)^n\\to e^{s-1}$, the Poisson$(1)$ PGF, so $T_n\\Rightarrow N-1$. Lindeberg’s condition fails: with $s_n^2=1-1/n$, for $0<\\varepsilon<1$ a single success contributes a jump near 1, which exceeds $\\varepsilon s_n$ for large $n$, and these jumps carry variance tending to one. Failure excludes this normal theorem, not every limit law.",
+    "overlapReview": "prob-025 recalls the Lindeberg condition; this item gives an array where it fails and identifies the actual limit.",
+    "objectiveReview": "Directly assesses: lo-probability-central-limit-theorem, lo-probability-generating-functions. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. References: result-rare-event-poisson, thm-lindeberg-feller; the full derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3b-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "$N(0,1)$",
+        "accepted": false,
+        "review": "T_n+1 is integer-valued, so its limit cannot be continuous."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "The law of $N-1$ with $N\\sim\\operatorname{Poisson}(1)$",
+        "accepted": true,
+        "review": "Binomial(n,1/n) converges to Poisson(1), shifted by the mean 1."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "The point mass at $0$",
+        "accepted": false,
+        "review": "The probability of no success tends to 1/e, so the law does not collapse at zero."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "No limiting law exists, since Lindeberg’s condition fails",
+        "accepted": false,
+        "review": "Lindeberg failure does not preclude a different limit."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Finite and numerical checks support the recorded argument; they do not prove limit theorems or statements over all laws.",
+    "sources": [
+      "Explicit derivation in this record; executable checks in scripts/verify-stage3b-code.ts"
+    ],
+    "assumptionsChecked": "Rowwise independence; success probability 1/n; unit jumps.",
+    "objectiveIds": [
+      "lo-probability-central-limit-theorem",
+      "lo-probability-generating-functions"
+    ],
+    "familyId": "s3b-prob-rare-event-row-sums",
+    "knowledgeIds": [
+      "result-rare-event-poisson",
+      "thm-lindeberg-feller"
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "s3b-prob-clt-not-in-probability",
+    "difficultyRationale": "Requires a block decomposition with shared terms and interpretation of the mode of convergence.",
+    "verificationBasis": "Write $Z_{2n}=\\frac1{\\sqrt2}(Z_n+Z_n')$, where $Z_n'$ is the normalised sum of the second block of $n$ variables, independent of $Z_n$. Then $Z_{2n}-Z_n=(\\frac1{\\sqrt2}-1)Z_n+\\frac1{\\sqrt2}Z_n'$. The limiting variance is $(1-\\frac1{\\sqrt2})^2+\\frac12=2-\\sqrt2>0$. Convergence of $Z_n$ in probability would force this difference to tend to zero, so $Z_n$ converges in law but not in probability.",
+    "overlapReview": "The equal-laws item uses independent copies; this one shows failure of convergence in probability for CLT sums on their own space.",
+    "objectiveReview": "Directly assesses: lo-probability-central-limit-theorem, lo-probability-modes-of-convergence. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. References: thm-iid-clt, def-convergence-probability; the full derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3b-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "The point mass at $0$",
+        "accepted": false,
+        "review": "Would hold if Z_n converged in probability, but the variance is 2-√2 for every n."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "$N(0,2)$",
+        "accepted": false,
+        "review": "Treats Z_2n and Z_n as independent."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "$N(0,1/2)$",
+        "accepted": false,
+        "review": "Drops the shared first-block coefficient."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "$N(0,2-\\sqrt2)$",
+        "accepted": true,
+        "review": "(1-1/√2)²+1/2=2-√2."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Finite and numerical checks support the recorded argument; they do not prove limit theorems or statements over all laws.",
+    "sources": [
+      "Explicit derivation in this record; executable checks in scripts/verify-stage3b-code.ts"
+    ],
+    "assumptionsChecked": "Finite unit variance; the two blocks are disjoint and hence independent.",
+    "objectiveIds": [
+      "lo-probability-central-limit-theorem",
+      "lo-probability-modes-of-convergence"
+    ],
+    "familyId": "s3b-prob-clt-not-in-probability",
+    "knowledgeIds": [
+      "thm-iid-clt",
+      "def-convergence-probability"
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "s3b-prob-markov-needs-nonnegative",
+    "difficultyRationale": "A two-point example directly tests a missing hypothesis.",
+    "verificationBasis": "For any $0<p<1$, let $X=10$ with probability $p$ and $X=\\frac{1-10p}{1-p}$ otherwise. Then $E[X]=1$ and $P(X\\ge10)\\ge p$, with $p$ arbitrarily close to one. Therefore no $c<1$ works, while $c=1$ is trivial. Markov’s bound $1/10$ requires $X\\ge0$; here a rare, very negative value can balance the mean.",
+    "overlapReview": "Existing items recall Chebyshev and Hoeffding; none tests the nonnegativity assumption behind Markov’s inequality.",
+    "objectiveReview": "Directly assesses: lo-probability-concentration-inequalities. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. References: result-markov-type-bounds; the full derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3b-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "$1$",
+        "accepted": true,
+        "review": "Two-point laws make the probability arbitrarily close to one."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "$1/10$",
+        "accepted": false,
+        "review": "Markov’s inequality needs nonnegativity."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "$9/10$",
+        "accepted": false,
+        "review": "The two-point law with p=0.95 exceeds this."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "$1/2$",
+        "accepted": false,
+        "review": "The two-point law with p=0.6 exceeds this."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Finite and numerical checks support the recorded argument; they do not prove limit theorems or statements over all laws.",
+    "sources": [
+      "Explicit derivation in this record; executable checks in scripts/verify-stage3b-code.ts"
+    ],
+    "assumptionsChecked": "X is integrable with mean 1; no sign or variance restriction.",
+    "objectiveIds": [
+      "lo-probability-concentration-inequalities"
+    ],
+    "familyId": "s3b-prob-markov-needs-nonnegative",
+    "knowledgeIds": [
+      "result-markov-type-bounds"
+    ],
+    "difficulty": "easy"
+  },
+  {
+    "id": "s3b-prob-poisson-chernoff",
+    "difficultyRationale": "Requires a one-variable optimisation after applying an exponential bound.",
+    "verificationBasis": "The exponent $4(e^\\lambda-1)-8\\lambda$ is convex, with derivative $4e^\\lambda-8$ equal to zero at $\\lambda=\\log2>0$. Substitution gives $\\exp(4-8\\log2)=e^4/2^8\\approx0.213$. Markov’s inequality gives $1/2$, Chebyshev’s gives $4/16=1/4$, and the unoptimised choice $\\lambda=1$ gives $e^{4e-12}$. All are valid bounds, but only $e^4/256$ is the requested minimum.",
+    "overlapReview": "Hoeffding items use a finished bound; this one derives an exponential bound for an unbounded count.",
+    "objectiveReview": "Directly assesses: lo-tail-bound-derivation. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. References: result-markov-type-bounds; the full derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3b-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "$1/2$",
+        "accepted": false,
+        "review": "Markov’s bound E[X]/8, not the exponential minimum."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "$1/4$",
+        "accepted": false,
+        "review": "Chebyshev’s bound with variance 4 and deviation 4."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "$e^{4e-12}\\approx0.324$",
+        "accepted": false,
+        "review": "The value at λ=1, which is not the minimiser."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "$e^4/256\\approx0.213$",
+        "accepted": true,
+        "review": "The value at λ=log 2, the unique minimiser."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Finite and numerical checks support the recorded argument; they do not prove limit theorems or statements over all laws.",
+    "sources": [
+      "Explicit derivation in this record; executable checks in scripts/verify-stage3b-code.ts"
+    ],
+    "assumptionsChecked": "Poisson mean 4; the threshold 8 exceeds the mean, so the minimiser is positive.",
+    "objectiveIds": [
+      "lo-tail-bound-derivation"
+    ],
+    "familyId": "s3b-prob-poisson-chernoff",
+    "knowledgeIds": [
+      "result-markov-type-bounds"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "s3b-prob-sharp-one-sided-bound",
+    "difficultyRationale": "Needs an optimised shifted bound and a matching extremal law.",
+    "verificationBasis": "For $b\\ge0$, the event $X\\ge2$ implies $(X+b)^2\\ge(2+b)^2$, so $P(X\\ge2)\\le\\frac{1+b^2}{(2+b)^2}$. At $b=1/2$ this equals $\\frac{5/4}{25/4}=\\frac15$. The bound is attained by $X=2$ with probability $1/5$ and $X=-1/2$ with probability $4/5$, which has mean 0 and variance $\\frac45+\\frac15=1$. Chebyshev’s $1/4$ bounds both tails together and is not sharp for one tail.",
+    "overlapReview": "prob-019 recalls two-sided Chebyshev; this item derives the sharp one-sided constant.",
+    "objectiveReview": "Directly assesses: lo-tail-bound-derivation. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. References: result-markov-type-bounds; the full derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3b-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "1/4",
+        "accepted": false,
+        "review": "Valid but not attainable for a single upper tail."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "1/8",
+        "accepted": false,
+        "review": "Halving Chebyshev assumes symmetry; the two-point law attains 1/5>1/8."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "1/5",
+        "accepted": true,
+        "review": "Upper bound at b=1/2, attained by a two-point law."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "1/2",
+        "accepted": false,
+        "review": "Exceeds the proven upper bound 1/5."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Finite and numerical checks support the recorded argument; they do not prove limit theorems or statements over all laws.",
+    "sources": [
+      "Explicit derivation in this record; executable checks in scripts/verify-stage3b-code.ts"
+    ],
+    "assumptionsChecked": "Exactly mean 0 and variance 1; no symmetry is assumed.",
+    "objectiveIds": [
+      "lo-tail-bound-derivation"
+    ],
+    "familyId": "s3b-prob-sharp-one-sided-bound",
+    "knowledgeIds": [
+      "result-markov-type-bounds"
+    ],
+    "difficulty": "hard"
+  }
+]
