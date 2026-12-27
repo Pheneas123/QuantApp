@@ -96,5 +96,149 @@ export default [
     "tags": [
       "stage-3b"
     ]
+  },
+  {
+    "id": "result-method-of-moments",
+    "name": "Method of moments and support constraints",
+    "type": "key_result",
+    "category": "Statistics",
+    "subcategory": "Estimation",
+    "statement": "The method of moments sets population moments, written as functions of the parameters, equal to sample moments and solves for the parameters. For a uniform law on $(0,\\theta)$, $E[X]=\\theta/2$ gives $\\hat\\theta=2\\bar X$. This estimator is unbiased and consistent, but it can be smaller than the largest observation, in which case the fitted model assigns the data zero likelihood.",
+    "assumptions": "The matched moments exist and the moment equations identify the parameters. Matching moments does not enforce parameter-dependent support.",
+    "tags": [
+      "stage-3b"
+    ]
+  },
+  {
+    "id": "result-inverse-variance-weights",
+    "name": "Inverse-variance weighting",
+    "type": "key_result",
+    "category": "Statistics",
+    "subcategory": "Estimation",
+    "statement": "For independent unbiased estimators $T_i$ of a common θ with variances $v_i>0$, the minimum-variance combination $\\sum_iw_iT_i$ with $\\sum_iw_i=1$ has $w_i=v_i^{-1}/\\sum_jv_j^{-1}$ and variance $1/\\sum_jv_j^{-1}$. This is below every individual variance when at least two estimators are combined.",
+    "assumptions": "Independent (or at least uncorrelated) estimators with known finite positive variances. Correlation changes the optimal weights.",
+    "tags": [
+      "stage-3b"
+    ]
+  },
+  {
+    "id": "result-censored-exponential",
+    "name": "Exponential likelihood with right censoring",
+    "type": "key_result",
+    "category": "Statistics",
+    "subcategory": "Maximum likelihood",
+    "statement": "For independent exponential lifetimes of rate λ, an observed failure at time t contributes $\\lambda e^{-\\lambda t}$ and a unit still working at a fixed time c contributes $P(X>c)=e^{-\\lambda c}$. With d failures and total observed time T, including the censored units, the likelihood is $\\lambda^de^{-\\lambda T}$ and, for $d\\ge1$, its maximiser is $d/T$.",
+    "assumptions": "Independent units, and censoring that carries no information about λ beyond survival to the censoring time. With d=0 the supremum is approached as λ tends to zero and is not attained for λ>0.",
+    "tags": [
+      "stage-3b"
+    ]
+  },
+  {
+    "id": "result-simultaneous-inference",
+    "name": "Simultaneous coverage and family-wise error",
+    "type": "key_result",
+    "category": "Statistics",
+    "subcategory": "Hypothesis testing",
+    "statement": "If m procedures have individual error probabilities at most $\\alpha_i$, the probability of at least one error is at most $\\sum_i\\alpha_i$ under any dependence. Using $\\alpha/m$ for each therefore guarantees simultaneous error at most α, for tests with true nulls and for confidence intervals. If the procedures are independent with exact error α each, the probability of at least one error is $1-(1-\\alpha)^m$.",
+    "assumptions": "The union bound needs no independence. Exact formulas require the stated joint assumptions.",
+    "tags": [
+      "stage-3b"
+    ]
+  },
+  {
+    "id": "result-normal-sample-size",
+    "name": "Sample size for a normal mean",
+    "type": "key_result",
+    "category": "Statistics",
+    "subcategory": "Confidence intervals",
+    "statement": "With known standard deviation σ, the half-width $z_{1-\\alpha/2}\\sigma/\\sqrt n$ is at most h when $n\\ge(z_{1-\\alpha/2}\\sigma/h)^2$. For a one-sided level-α test of $\\mu=0$ rejecting when $\\sqrt n\\bar X/\\sigma>z_{1-\\alpha}$, the power at $\\mu=\\delta>0$ is $\\Phi(\\delta\\sqrt n/\\sigma-z_{1-\\alpha})$, so power at least $1-\\beta$ requires $n\\ge((z_{1-\\alpha}+z_{1-\\beta})\\sigma/\\delta)^2$. Round up in both cases.",
+    "assumptions": "I.i.d. normal observations with known σ>0. Here z_p is the standard normal p-quantile. Estimating σ requires a different calculation.",
+    "tags": [
+      "stage-3b"
+    ]
+  },
+  {
+    "id": "result-regression-prediction-variance",
+    "name": "Fitted-mean and prediction variance",
+    "type": "key_result",
+    "category": "Statistics",
+    "subcategory": "Regression",
+    "statement": "For simple linear regression with intercept and $S_{xx}=\\sum_i(x_i-\\bar x)^2>0$, the fitted mean at $x_0$ has variance $\\sigma^2[1/n+(x_0-\\bar x)^2/S_{xx}]$. The error in predicting an independent new response at $x_0$ has variance $\\sigma^2[1+1/n+(x_0-\\bar x)^2/S_{xx}]$. More data can remove the estimation part but not the leading σ².",
+    "assumptions": "Correct linear mean, fixed design, uncorrelated errors with common variance σ², and a new error uncorrelated with the sample.",
+    "tags": [
+      "stage-3b"
+    ]
+  },
+  {
+    "id": "result-measurement-error",
+    "name": "Attenuation from a noisy predictor",
+    "type": "key_result",
+    "category": "Statistics",
+    "subcategory": "Regression",
+    "statement": "If $Y=\\alpha+\\beta X+\\varepsilon$ and only $W=X+U$ is observed, the population least-squares slope of Y on W is $\\beta\\operatorname{Var}(X)/(\\operatorname{Var}(X)+\\operatorname{Var}(U))$. For β nonzero and $\\operatorname{Var}(U)>0$ this is closer to zero than β, and increasing the sample size does not remove the bias.",
+    "assumptions": "Var(X)>0, finite variances, and U uncorrelated with X and with ε, and ε uncorrelated with X. Other error structures can bias the slope in either direction.",
+    "tags": [
+      "stage-3b"
+    ]
+  },
+  {
+    "id": "result-rank-deficient-least-squares",
+    "name": "Least squares without full column rank",
+    "type": "key_result",
+    "category": "Statistics",
+    "subcategory": "Regression",
+    "statement": "The least-squares fitted vector is the orthogonal projection of y onto the column space of X, so it exists and is unique for every real design matrix. The coefficient vector is unique exactly when X has full column rank; otherwise any null vector of X can be added without changing the fit. An intercept together with indicators for every group is rank deficient, because the indicators sum to the intercept column.",
+    "assumptions": "Finite-dimensional real design and ordinary squared-error loss with no penalty. A penalty or an added constraint can select one coefficient vector.",
+    "tags": [
+      "stage-3b"
+    ]
+  },
+  {
+    "id": "result-bayes-quantile-loss",
+    "name": "Asymmetric linear loss and posterior quantiles",
+    "type": "key_result",
+    "category": "Statistics",
+    "subcategory": "Bayesian inference",
+    "statement": "For loss $c_u(\\theta-a)$ when $\\theta>a$ and $c_o(a-\\theta)$ when $\\theta\\le a$, with $c_u,c_o>0$, a posterior quantile of order $c_u/(c_u+c_o)$ minimises posterior expected loss. Equal costs give a posterior median.",
+    "assumptions": "The posterior has a finite mean. For a continuous strictly increasing posterior CDF the minimiser is unique.",
+    "tags": [
+      "stage-3b"
+    ]
+  },
+  {
+    "id": "result-improper-prior",
+    "name": "Improper priors and posterior propriety",
+    "type": "key_result",
+    "category": "Statistics",
+    "subcategory": "Bayesian inference",
+    "statement": "An improper prior density π, with infinite total mass, may be used formally only if $\\int\\pi(\\theta)f_\\theta(x)\\,d\\theta$ is finite and positive for the observed x. For Bernoulli data with $\\pi(p)=p^{-1}(1-p)^{-1}$, s successes in n trials give a kernel $p^{s-1}(1-p)^{n-s-1}$, which is integrable exactly when $0<s<n$; the posterior is then Beta$(s,n-s)$.",
+    "assumptions": "Propriety must be checked for the observed data. A proper prior always gives a proper posterior for almost every observation under its marginal law.",
+    "tags": [
+      "stage-3b"
+    ]
+  },
+  {
+    "id": "result-sample-median",
+    "name": "Limiting law of the sample median",
+    "type": "key_result",
+    "category": "Statistics",
+    "subcategory": "Asymptotic statistics",
+    "statement": "If i.i.d. observations have a unique median m and a density f that is continuous and positive at m, then $\\sqrt n(\\operatorname{med}_n-m)\\Rightarrow N(0,1/(4f(m)^2))$. For normal data with variance σ² the limiting variance is $\\pi\\sigma^2/2$, larger than σ² for the mean. For the density $\\frac12e^{-|x-\\theta|}$ it is 1, smaller than 2 for the mean.",
+    "assumptions": "The density is continuous and positive at the median. No finite variance is needed for the median; the comparison with the mean requires one.",
+    "tags": [
+      "stage-3b"
+    ]
+  },
+  {
+    "id": "result-wilks",
+    "name": "Likelihood-ratio limit for nested regular models",
+    "type": "key_result",
+    "category": "Statistics",
+    "subcategory": "Asymptotic statistics",
+    "statement": "For nested regular parametric models with k and r free parameters, $r<k$, twice the log-likelihood ratio $2[\\ell(\\hat\\theta)-\\ell(\\hat\\theta_0)]$ converges under the null to $\\chi^2_{k-r}$. The degrees of freedom count the independent constraints imposed by the null.",
+    "assumptions": "Regular identifiable models, true null parameter in the interior, and increasing information for every parameter. Boundary parameters can give mixture limits.",
+    "tags": [
+      "stage-3b"
+    ]
   }
 ] satisfies KnowledgeObject[];

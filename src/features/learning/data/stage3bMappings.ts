@@ -123,5 +123,129 @@ export const stage3bMappings: Record<string, ItemMapping> = {
       "lo-tail-bound-derivation"
     ],
     "familyId": "s3b-prob-sharp-one-sided-bound"
+  },
+  "s3b-stat-moments-outside-support": {
+    "objectiveIds": [
+      "lo-statistics-estimation"
+    ],
+    "familyId": "s3b-stat-moments-outside-support"
+  },
+  "s3b-stat-inverse-variance-weights": {
+    "objectiveIds": [
+      "lo-statistics-estimation"
+    ],
+    "familyId": "s3b-stat-inverse-variance-weights"
+  },
+  "s3b-stat-constant-versus-mean": {
+    "objectiveIds": [
+      "lo-statistics-bias-variance-and-mse"
+    ],
+    "familyId": "s3b-stat-constant-versus-mean"
+  },
+  "s3b-stat-unbiased-squared-mean": {
+    "objectiveIds": [
+      "lo-statistics-bias-variance-and-mse",
+      "lo-statistics-estimation"
+    ],
+    "familyId": "s3b-stat-unbiased-squared-mean"
+  },
+  "s3b-stat-standard-deviation-bias": {
+    "objectiveIds": [
+      "lo-statistics-bias-variance-and-mse"
+    ],
+    "familyId": "s3b-stat-standard-deviation-bias"
+  },
+  "s3b-stat-incomplete-minimal-statistic": {
+    "objectiveIds": [
+      "lo-statistics-sufficiency"
+    ],
+    "familyId": "s3b-stat-incomplete-minimal-statistic"
+  },
+  "s3b-stat-censored-exponential": {
+    "objectiveIds": [
+      "lo-statistics-maximum-likelihood"
+    ],
+    "familyId": "s3b-stat-censored-exponential"
+  },
+  "s3b-stat-simultaneous-coverage": {
+    "objectiveIds": [
+      "lo-multiple-inference"
+    ],
+    "familyId": "s3b-stat-simultaneous-coverage"
+  },
+  "s3b-stat-margin-sample-size": {
+    "objectiveIds": [
+      "lo-sample-size-planning"
+    ],
+    "familyId": "s3b-stat-margin-sample-size"
+  },
+  "s3b-stat-squared-interval-image": {
+    "objectiveIds": [
+      "lo-statistics-confidence-intervals"
+    ],
+    "familyId": "s3b-stat-squared-interval-image"
+  },
+  "s3b-stat-familywise-false-rejection": {
+    "objectiveIds": [
+      "lo-multiple-inference"
+    ],
+    "familyId": "s3b-stat-familywise-false-rejection"
+  },
+  "s3b-stat-power-sample-size": {
+    "objectiveIds": [
+      "lo-sample-size-planning",
+      "lo-statistics-hypothesis-testing"
+    ],
+    "familyId": "s3b-stat-power-sample-size"
+  },
+  "s3b-stat-prediction-versus-mean": {
+    "objectiveIds": [
+      "lo-regression-uncertainty-identification"
+    ],
+    "familyId": "s3b-stat-prediction-versus-mean"
+  },
+  "s3b-stat-noisy-predictor-slope": {
+    "objectiveIds": [
+      "lo-regression-uncertainty-identification",
+      "lo-statistics-regression"
+    ],
+    "familyId": "s3b-stat-noisy-predictor-slope"
+  },
+  "s3b-stat-redundant-group-indicators": {
+    "objectiveIds": [
+      "lo-regression-uncertainty-identification"
+    ],
+    "familyId": "s3b-stat-redundant-group-indicators"
+  },
+  "s3b-stat-asymmetric-loss-quantile": {
+    "objectiveIds": [
+      "lo-statistics-bayesian-inference"
+    ],
+    "familyId": "s3b-stat-asymmetric-loss-quantile"
+  },
+  "s3b-stat-improper-posterior": {
+    "objectiveIds": [
+      "lo-statistics-bayesian-inference"
+    ],
+    "familyId": "s3b-stat-improper-posterior"
+  },
+  "s3b-stat-median-beats-mean": {
+    "objectiveIds": [
+      "lo-asymptotic-comparison"
+    ],
+    "familyId": "s3b-stat-median-beats-mean"
+  },
+  "s3b-stat-thresholded-mean": {
+    "objectiveIds": [
+      "lo-asymptotic-comparison"
+    ],
+    "familyId": "s3b-stat-thresholded-mean"
+  },
+  "s3b-stat-likelihood-ratio-dimension": {
+    "objectiveIds": [
+      "lo-asymptotic-comparison",
+      "lo-statistics-hypothesis-testing"
+    ],
+    "familyId": "s3b-stat-likelihood-ratio-dimension"
   }
 };
