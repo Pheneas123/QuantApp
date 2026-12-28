@@ -105,5 +105,80 @@ const law=[[2,1/5],[-1/2,4/5]];close(sum(law.map(([x,p])=>x*p)),0);close(sum(law
 close(Math.min(...range(5000).map(i=>{const b=i/1000;return (1+b*b)/(2+b)**2;})),1/5);
 answer('prob-sharp-one-sided-bound','1/5');
 
+// Statistics.
+const obs=[1,1,7],moment=2*sum(obs)/3;close(moment,6);assert.ok(moment<Math.max(...obs));answer('stat-moments-outside-support','6; no');
+
+const combined=(a:number)=>a*a+4*(1-a)**2,grid=range(2001).map(i=>i/1000-.5);
+close(grid.reduce((a,b)=>combined(b)<combined(a)?b:a),4/5);close(combined(4/5),4/5);close(combined(2/3),8/9);
+answer('stat-inverse-variance-weights','$4/5$ and $4/5$');
+
+// Enumerate all 16 Bernoulli samples for both risks.
+const samples=range(16).map(m=>size(m));
+const risks=(p:number)=>[sum(samples.map(s=>p**s*(1-p)**(4-s)*(s/4-p)**2)),(.5-p)**2];
+close(risks(.6)[0],.06);close(risks(.9)[0],.0225);assert.ok(risks(.6)[1]<risks(.6)[0]&&risks(.9)[0]<risks(.9)[1]);
+answer('stat-constant-versus-mean','$C$ and $T$');
+
+// Exact enumeration for a skewed three-point law, n=3: only one candidate has mean μ².
+{const law=[[0,.5],[1,.3],[5,.2]],mu=sum(law.map(([x,p])=>x*p)),means=[0,0,0,0];
+ for(const a of law)for(const b of law)for(const c of law){const xs=[a[0],b[0],c[0]],p=a[1]*b[1]*c[1],m=sum(xs)/3,s2=sum(xs.map(x=>(x-m)**2))/2;[m*m,m*m-s2,m*m+s2/3,m*m-s2/3].forEach((v,i)=>means[i]+=p*v);}
+ assert.deepEqual(means.map(v=>Math.abs(v-mu*mu)<1e-10),[false,false,false,true]);}
+answer('stat-unbiased-squared-mean','$\\bar X^2-S^2/n$');
+
+// E[S]/σ from the chi density: ratio of radial Gaussian integrals for ν=n-1.
+for(const nu of [1,2,5,20]){const radial=(k:number)=>integrate(r=>r**k*Math.exp(-r*r/2),0,20,20000);const ratio=radial(nu)/radial(nu-1)/Math.sqrt(nu);assert.ok(ratio<1&&ratio>.79);}
+answer('stat-standard-deviation-bias','$E[S]<\\sigma$ for every $n\\ge2$.');
+
+// Mean range of n uniforms by integrating P(max>x)-P(min>x).
+for(const n of [2,3,10])close(integrate(x=>1-x**n-(1-x)**n,0,1,20000),(n-1)/(n+1),1e-7);
+answer('stat-incomplete-minimal-statistic','No, because the range $\\max_iX_i-\\min_iX_i$ has a law free of $\\theta$.');
+
+const lifetimes=(l:number)=>l*Math.exp(-l/2)*l*Math.exp(-1.5*l)*Math.exp(-2*l);
+close(range(3000,1).map(i=>i/1000).reduce((a,b)=>lifetimes(b)>lifetimes(a)?b:a),.5);answer('stat-censored-exponential','$1/2$');
+
+// One hundred equal cells: ten disjoint one-cell misses attain the bound.
+{const misses=range(10).map(i=>new Set([i]));assert.ok(misses.every(m=>m.size===1));close(range(100).filter(c=>!misses.some(m=>m.has(c))).length/100,.9);}
+answer('stat-simultaneous-coverage','$0.90$');
+
+assert.equal(range(1000,1).find(n=>19.6/Math.sqrt(n)<=1),385);answer('stat-margin-sample-size','385');
+
+// X̄±1.96 with X~N(μ,1): the event for the image is |μ| in the set of absolute values.
+const Phi=(z:number)=>.5+Math.sign(z)*integrate(normal,0,Math.abs(z),4000);
+{const c=1.96,direct=Phi(c)-Phi(-c);for(const mu of [0,.5,1,3]){const image=mu<=c?Phi(c)-Phi(-c-2*mu):direct+Phi(-2*mu+c)-Phi(-2*mu-c);assert.ok(image>=direct-1e-9);if(mu===0)close(image,direct,1e-7);if(mu===1)assert.ok(image>direct+.02);}}
+answer('stat-squared-interval-image','It is at least 95%, but may exceed 95%.');
+
+close(1-.95**20,.642,5e-4);answer('stat-familywise-false-rejection','0.642');
+assert.equal(range(200,1).find(n=>Phi(.5*Math.sqrt(n)-1.645)>=.8),25);answer('stat-power-sample-size','25');
+
+// Prediction at 3 as an explicit linear combination of the three responses.
+{const x=[0,1,2],w=x.map(xi=>1/3+(3-1)*(xi-1)/2);close(sum(w),1);close(sum(w.map((wi,i)=>wi*x[i])),3);const v=sum(w.map(a=>a*a));close(v,7/3);close(v+1,10/3);}
+answer('stat-prediction-versus-mean','$7/3$ and $10/3$');
+
+// Discrete independent X=±√3, U=±1 with the required variances.
+{const pts=[-1,1].flatMap(a=>[-1,1].map(u=>({x:a*Math.sqrt(3),w:a*Math.sqrt(3)+u})));close(sum(pts.map(p=>2*p.x*p.w))/sum(pts.map(p=>p.w**2)),1.5);}
+answer('stat-noisy-predictor-slope','$3/2$');
+
+// Two groups: the null direction changes coefficients, not fits; the group-mean fit has orthogonal residuals.
+{const rows=[[1,1,0],[1,1,0],[1,0,1]],y=[1,3,7],fit=(b:number[])=>rows.map(r=>sum(r.map((v,i)=>v*b[i])));const one=fit([0,2,7]),two=fit([4,-2,3]);assert.deepEqual(one,two);for(let j=0;j<3;j++)close(sum(rows.map((r,i)=>r[j]*(y[i]-one[i]))),0);}
+answer('stat-redundant-group-indicators','The coefficients are not unique, but the fitted values are.');
+
+const linearLoss=(a:number)=>integrate(t=>t>a?3*(t-a):a-t,0,1,2000);
+close(range(101).map(i=>i/100).reduce((a,b)=>linearLoss(b)<linearLoss(a)?b:a),.75);answer('stat-asymmetric-loss-quantile','$3/4$');
+
+// Near one, each tenfold smaller cutoff adds about log 10 (exact for n=1), so the mass diverges.
+for(const n of [1,2,5]){const mass=(e:number)=>-Math.log(e)-sum(range(n-1,1).map(k=>(1-e)**k/k));close(mass(1e-9)-mass(1e-8),Math.log(10),1e-6);}
+answer('stat-improper-posterior','It cannot be normalised to a probability law.');
+
+close(integrate(x=>x*x*Math.exp(-x),0,60),2,1e-6);close(1/(4*.5**2),1);
+// Exact median variance for odd n from its Beta order-statistic density approaches 1.
+{const n=2001,m=1000,c=Math.log(n)+logChoose(n-1,m);const v=n*2*integrate(x=>{const F=1-.5*Math.exp(-x);return x*x*Math.exp(c+m*Math.log(F*(1-F)))*.5*Math.exp(-x);},0,1);assert.ok(Math.abs(v-1)<.05);}
+answer('stat-median-beats-mean','$2$ and $1$');
+
+for(const n of [1e4,1e8]){const cut=n**.25;assert.ok(2*(1-Phi(Math.min(cut,8)))<1e-9);assert.ok(Math.sqrt(n)*(1-n**-.25)>=90);}
+answer('stat-thresholded-mean','The point mass at $0$ and $N(0,1)$');
+
+// Quadratic form after projection off the common-rate direction: trace of I-11ᵀ/3.
+{const P=range(3).map(i=>range(3).map(j=>(i===j?1:0)-1/3));for(let i=0;i<3;i++)for(let j=0;j<3;j++)close(sum(range(3).map(k=>P[i][k]*P[k][j])),P[i][j]);close(sum(range(3).map(i=>P[i][i])),2);}
+answer('stat-likelihood-ratio-dimension','$\\chi^2_2$');
+
 assert.equal(checked.size,stage3bQuestions.length);
 console.log(`PASS: ${checked.size}/${stage3bQuestions.length} Stage 3B keys cross-checked by enumeration, exact sums, quadrature or explicit laws. Limit theorems and statements over all laws rest on the derivations in the ledger; finite checks are supplementary.`);

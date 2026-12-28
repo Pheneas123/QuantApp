@@ -69,7 +69,7 @@ try {
   }
   await mode.getByRole('button', { name: 'Unseen Only', exact: true }).click();
   assert.equal(await start.isDisabled(), true);
-  await page.getByRole('button', { name: 'Statistics 55 questions', exact: true }).click();
+  await page.getByRole('button', { name: 'Statistics 75 questions', exact: true }).click();
   assert.equal(await topic.inputValue(), 'All');
   const saved = await history();
   assert.deepEqual(saved.slice(0, 1), legacy);

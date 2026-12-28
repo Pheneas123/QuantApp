@@ -985,5 +985,994 @@
       "result-markov-type-bounds"
     ],
     "difficulty": "hard"
+  },
+  {
+    "id": "s3b-stat-moments-outside-support",
+    "difficultyRationale": "Combines a moment equation with a separate check of model support.",
+    "verificationBasis": "The sample mean is 3, so the moment equation $\\theta/2=3$ gives $\\hat\\theta=6$. The observation 7 is impossible when $\\theta=6$, so the estimate contradicts the data. Moment matching uses only the mean and ignores the constraint $\\theta\\ge\\max_ix_i$, which the likelihood would enforce.",
+    "overlapReview": "The uniform-maximum item studies a limiting law and stat-018 the score; neither uses moment matching or an infeasible estimate.",
+    "objectiveReview": "Directly assesses: lo-statistics-estimation. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. References: result-method-of-moments; the full derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3b-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "6; yes",
+        "accepted": false,
+        "review": "The observation 7 exceeds the estimated upper endpoint 6."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "3; no",
+        "accepted": false,
+        "review": "The sample mean itself is not the solution of θ/2=3."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "6; no",
+        "accepted": true,
+        "review": "Estimate 6 is below the observed maximum 7."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "7; yes",
+        "accepted": false,
+        "review": "This is the sample maximum, not the moment estimate."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Finite and numerical checks support the recorded argument; they do not prove limit theorems or statements over all laws.",
+    "sources": [
+      "Explicit derivation in this record; executable checks in scripts/verify-stage3b-code.ts"
+    ],
+    "assumptionsChecked": "Uniform on (0,θ); the mean is θ/2; observations are exact.",
+    "objectiveIds": [
+      "lo-statistics-estimation"
+    ],
+    "familyId": "s3b-stat-moments-outside-support",
+    "knowledgeIds": [
+      "result-method-of-moments"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "s3b-stat-inverse-variance-weights",
+    "difficultyRationale": "Requires forming and minimising a constrained variance.",
+    "verificationBasis": "The variance is $a^2+4(1-a)^2$, whose derivative $2a-8(1-a)$ vanishes at $a=4/5$. The minimum is $\\frac{16}{25}+\\frac4{25}=\\frac45$. Weights are proportional to inverse variances. Even the less precise estimator helps: using $U$ alone gives variance 1, and equal weighting gives $5/4$, which is worse than discarding $V$.",
+    "overlapReview": "The shrinkage item scales one estimator and accepts bias; this one combines two estimators while preserving unbiasedness.",
+    "objectiveReview": "Directly assesses: lo-statistics-estimation. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. References: result-inverse-variance-weights; the full derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3b-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "$4/5$ and $4/5$",
+        "accepted": true,
+        "review": "Vertex of the variance quadratic; value 16/25+4/25."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "$1/2$ and $5/4$",
+        "accepted": false,
+        "review": "Equal weights give 1/4+1=5/4, which is not minimal."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "$1$ and $1$",
+        "accepted": false,
+        "review": "Discarding V gives variance 1, above 4/5."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "$2/3$ and $8/9$",
+        "accepted": false,
+        "review": "Weights by inverse standard deviation give 4/9+4/9=8/9, above 4/5."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Finite and numerical checks support the recorded argument; they do not prove limit theorems or statements over all laws.",
+    "sources": [
+      "Explicit derivation in this record; executable checks in scripts/verify-stage3b-code.ts"
+    ],
+    "assumptionsChecked": "Independence, finite known variances and weights summing to one.",
+    "objectiveIds": [
+      "lo-statistics-estimation"
+    ],
+    "familyId": "s3b-stat-inverse-variance-weights",
+    "knowledgeIds": [
+      "result-inverse-variance-weights"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "s3b-stat-constant-versus-mean",
+    "difficultyRationale": "Requires two risk functions and shows that their ordering depends on the parameter.",
+    "verificationBasis": "The MSE of $T$ is its variance $p(1-p)/4$, while that of $C$ is its squared bias $(p-1/2)^2$. At $p=0.6$ these are 0.06 and 0.01, so $C$ is better. At $p=0.9$ they are 0.0225 and 0.16, so $T$ is better. Neither dominates: ignoring the data wins only near the guessed value.",
+    "overlapReview": "The shrinkage item optimises at one parameter value; this one compares risk functions across parameter values.",
+    "objectiveReview": "Directly assesses: lo-statistics-bias-variance-and-mse. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. References: result-bias-variance; the full derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3b-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "$T$ and $T$",
+        "accepted": false,
+        "review": "At p=0.6, T has MSE 0.06, above 0.01."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "$C$ and $T$",
+        "accepted": true,
+        "review": "0.01<0.06 at 0.6 and 0.0225<0.16 at 0.9."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "$C$ and $C$",
+        "accepted": false,
+        "review": "At p=0.9, C has MSE 0.16, above 0.0225."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "$T$ and $C$",
+        "accepted": false,
+        "review": "Reverses both comparisons."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Finite and numerical checks support the recorded argument; they do not prove limit theorems or statements over all laws.",
+    "sources": [
+      "Explicit derivation in this record; executable checks in scripts/verify-stage3b-code.ts"
+    ],
+    "assumptionsChecked": "Four independent observations; squared-error loss; parameters 0.6 and 0.9.",
+    "objectiveIds": [
+      "lo-statistics-bias-variance-and-mse"
+    ],
+    "familyId": "s3b-stat-constant-versus-mean",
+    "knowledgeIds": [
+      "result-bias-variance"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "s3b-stat-unbiased-squared-mean",
+    "difficultyRationale": "Requires identifying the bias from a nonlinear transformation and correcting it.",
+    "verificationBasis": "Since $E[\\bar X^2]=\\operatorname{Var}(\\bar X)+\\mu^2=\\mu^2+\\sigma^2/n$, squaring the unbiased estimator $\\bar X$ introduces bias $\\sigma^2/n$. Because $E[S^2]=\\sigma^2$, subtracting $S^2/n$ removes it exactly. The corrected estimator can be negative even though $\\mu^2$ cannot, so unbiasedness does not guarantee sensible values.",
+    "overlapReview": "The sample-variance item finds the bias of a variance estimator; the Cramér–Rao item bounds estimators of μ² without constructing one.",
+    "objectiveReview": "Directly assesses: lo-statistics-bias-variance-and-mse, lo-statistics-estimation. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. References: result-sample-variance; the full derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3b-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "$\\bar X^2$",
+        "accepted": false,
+        "review": "Expectation is μ²+σ²/n."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "$\\bar X^2-S^2$",
+        "accepted": false,
+        "review": "Expectation is μ²+σ²/n-σ², which overcorrects."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "$\\bar X^2+S^2/n$",
+        "accepted": false,
+        "review": "Doubles the bias instead of removing it."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "$\\bar X^2-S^2/n$",
+        "accepted": true,
+        "review": "Expectation is μ²+σ²/n-σ²/n=μ²."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Finite and numerical checks support the recorded argument; they do not prove limit theorems or statements over all laws.",
+    "sources": [
+      "Explicit derivation in this record; executable checks in scripts/verify-stage3b-code.ts"
+    ],
+    "assumptionsChecked": "I.i.d. observations, finite variance, n≥2 and the n-1 divisor.",
+    "objectiveIds": [
+      "lo-statistics-bias-variance-and-mse",
+      "lo-statistics-estimation"
+    ],
+    "familyId": "s3b-stat-unbiased-squared-mean",
+    "knowledgeIds": [
+      "result-sample-variance"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "s3b-stat-standard-deviation-bias",
+    "difficultyRationale": "Uses a strict variance inequality after a nonlinear transformation.",
+    "verificationBasis": "Here $E[S^2]=\\sigma^2$, and $\\operatorname{Var}(S)=E[S^2]-(E[S])^2>0$ because $S$ is not almost surely constant. Hence $(E[S])^2<\\sigma^2$ and $E[S]<\\sigma$. Unbiasedness is not preserved by a nonlinear transformation. Shifting all observations leaves $S$ unchanged, so $\\mu$ plays no role.",
+    "overlapReview": "The empirical-variance item concerns the divisor n; here the variance estimator is unbiased and the square root creates the bias.",
+    "objectiveReview": "Directly assesses: lo-statistics-bias-variance-and-mse. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. References: result-sample-variance; the full derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3b-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "It is unbiased, because $S^2$ is unbiased.",
+        "accepted": false,
+        "review": "Unbiasedness of a square does not transfer to its root."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "$E[S]>\\sigma$ for every $n\\ge2$.",
+        "accepted": false,
+        "review": "Would require negative variance of S."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "$E[S]<\\sigma$ for every $n\\ge2$.",
+        "accepted": true,
+        "review": "Strict positivity of Var(S) gives this inequality."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "The sign of its bias depends on $\\mu$.",
+        "accepted": false,
+        "review": "S is invariant under a common shift."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Finite and numerical checks support the recorded argument; they do not prove limit theorems or statements over all laws.",
+    "sources": [
+      "Explicit derivation in this record; executable checks in scripts/verify-stage3b-code.ts"
+    ],
+    "assumptionsChecked": "Normal observations make S nondegenerate for σ>0; divisor n-1.",
+    "objectiveIds": [
+      "lo-statistics-bias-variance-and-mse"
+    ],
+    "familyId": "s3b-stat-standard-deviation-bias",
+    "knowledgeIds": [
+      "result-sample-variance"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "s3b-stat-incomplete-minimal-statistic",
+    "difficultyRationale": "Requires constructing an unbiased estimator of zero from an ancillary function.",
+    "verificationBasis": "Writing $X_i=\\theta+U_i$ with $U_i$ uniform on $(0,1)$, the range is $\\max_iU_i-\\min_iU_i$, with mean $\\frac n{n+1}-\\frac1{n+1}=\\frac{n-1}{n+1}$ for every $\\theta$. Therefore $h(T)=\\max_iX_i-\\min_iX_i-\\frac{n-1}{n+1}$ has mean zero for every $\\theta$ but is not almost surely zero. This violates completeness. A dimension mismatch is a warning sign, not a proof.",
+    "overlapReview": "Existing items recall completeness in Basu and Lehmann–Scheffé; none exhibits a minimal sufficient statistic that is not complete.",
+    "objectiveReview": "Directly assesses: lo-statistics-sufficiency. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. References: def-complete-statistic, def-ancillary-statistic; the full derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3b-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "Yes, because every minimal sufficient statistic is complete.",
+        "accepted": false,
+        "review": "Minimal sufficiency does not imply completeness; this model is a counterexample."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "No, because the range $\\max_iX_i-\\min_iX_i$ has a law free of $\\theta$.",
+        "accepted": true,
+        "review": "The centred range is a nonzero function of T with mean zero at every θ."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "No, because $T$ has two components and $\\theta$ has one.",
+        "accepted": false,
+        "review": "A dimension count alone does not disprove completeness."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "Yes, because the support depends on $\\theta$.",
+        "accepted": false,
+        "review": "Parameter-dependent support does not imply completeness."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Finite and numerical checks support the recorded argument; they do not prove limit theorems or statements over all laws.",
+    "sources": [
+      "Explicit derivation in this record; executable checks in scripts/verify-stage3b-code.ts"
+    ],
+    "assumptionsChecked": "n≥2 so the range is nondegenerate; θ ranges over all reals; minimal sufficiency is supplied.",
+    "objectiveIds": [
+      "lo-statistics-sufficiency"
+    ],
+    "familyId": "s3b-stat-incomplete-minimal-statistic",
+    "knowledgeIds": [
+      "def-complete-statistic",
+      "def-ancillary-statistic"
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "s3b-stat-censored-exponential",
+    "difficultyRationale": "Requires different likelihood contributions for exact and censored observations.",
+    "verificationBasis": "Failures contribute densities $\\lambda e^{-\\lambda t}$ and the survivor contributes $P(X>2)=e^{-2\\lambda}$. The likelihood is $\\lambda^2e^{-\\lambda(1/2+3/2+2)}=\\lambda^2e^{-4\\lambda}$, maximised at $\\lambda=2/4=1/2$: failures divided by total time observed. Dropping the survivor gives 1, and treating it as a failure at time 2 gives $3/4$.",
+    "overlapReview": "stat-009 uses fully observed exponential data; no existing item has censoring.",
+    "objectiveReview": "Directly assesses: lo-statistics-maximum-likelihood. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. References: result-censored-exponential; the full derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3b-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "$1/2$",
+        "accepted": true,
+        "review": "Two failures over total exposure 4."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "$1$",
+        "accepted": false,
+        "review": "Drops the survivor and its exposure."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "$3/4$",
+        "accepted": false,
+        "review": "Counts the survivor as an observed failure."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "$2/3$",
+        "accepted": false,
+        "review": "Equals 2/3, the share of components failing, not a rate per unit time."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Finite and numerical checks support the recorded argument; they do not prove limit theorems or statements over all laws.",
+    "sources": [
+      "Explicit derivation in this record; executable checks in scripts/verify-stage3b-code.ts"
+    ],
+    "assumptionsChecked": "Independent lifetimes, a fixed stopping time of 2 and no other cause of removal.",
+    "objectiveIds": [
+      "lo-statistics-maximum-likelihood"
+    ],
+    "familyId": "s3b-stat-censored-exponential",
+    "knowledgeIds": [
+      "result-censored-exponential"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "s3b-stat-simultaneous-coverage",
+    "difficultyRationale": "Requires a union bound, its worst case and rejection of an unstated independence assumption.",
+    "verificationBasis": "Each interval misses with probability 0.01, so the union bound gives $P(\\text{some miss})\\le10(0.01)=0.10$, and simultaneous coverage is at least 0.90. If the misses are disjoint events, equality holds, so the bound cannot be improved without further information. The value $0.99^{10}$ requires independence.",
+    "overlapReview": "Existing interval items concern one parameter; the Probability intersection item has three events and no inference setting.",
+    "objectiveReview": "Directly assesses: lo-multiple-inference. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. References: result-simultaneous-inference; the full derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3b-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "$0.99$",
+        "accepted": false,
+        "review": "Holds only if all misses coincide."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "$0.99^{10}\\approx0.904$",
+        "accepted": false,
+        "review": "Requires independence, which is not given."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "$0$",
+        "accepted": false,
+        "review": "The union bound guarantees much more than zero."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "$0.90$",
+        "accepted": true,
+        "review": "1-10(0.01), attained when misses are disjoint."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Finite and numerical checks support the recorded argument; they do not prove limit theorems or statements over all laws.",
+    "sources": [
+      "Explicit derivation in this record; executable checks in scripts/verify-stage3b-code.ts"
+    ],
+    "assumptionsChecked": "Exact 99% marginal coverage; arbitrary dependence; the worst case uses disjoint miss events of probability 0.01.",
+    "objectiveIds": [
+      "lo-multiple-inference"
+    ],
+    "familyId": "s3b-stat-simultaneous-coverage",
+    "knowledgeIds": [
+      "result-simultaneous-inference"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "s3b-stat-margin-sample-size",
+    "difficultyRationale": "One supplied formula is rearranged, with correct rounding.",
+    "verificationBasis": "The condition $19.6/\\sqrt n\\le1$ gives $n\\ge19.6^2=384.16$, so the smallest integer is 385. Rounding down to 384 leaves the half-width slightly above 1. Precision improves with $\\sqrt n$, so halving the half-width requires about four times as many observations.",
+    "overlapReview": "The known-variance interval item computes an interval at fixed n; this one solves for n.",
+    "objectiveReview": "Directly assesses: lo-sample-size-planning. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. References: result-normal-sample-size; the full derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3b-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "20",
+        "accepted": false,
+        "review": "Uses 19.6 without squaring."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "385",
+        "accepted": true,
+        "review": "First integer above 384.16."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "97",
+        "accepted": false,
+        "review": "Gives a half-width of about 1.99, twice the limit."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "384",
+        "accepted": false,
+        "review": "Half-width is about 1.0002, above 1."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Finite and numerical checks support the recorded argument; they do not prove limit theorems or statements over all laws.",
+    "sources": [
+      "Explicit derivation in this record; executable checks in scripts/verify-stage3b-code.ts"
+    ],
+    "assumptionsChecked": "Known standard deviation, half-width rather than full width, and integer n.",
+    "objectiveIds": [
+      "lo-sample-size-planning"
+    ],
+    "familyId": "s3b-stat-margin-sample-size",
+    "knowledgeIds": [
+      "result-normal-sample-size"
+    ],
+    "difficulty": "easy"
+  },
+  {
+    "id": "s3b-stat-squared-interval-image",
+    "difficultyRationale": "Requires comparing coverage events under a non-injective transformation.",
+    "verificationBasis": "If $\\mu\\in C$, then $\\mu^2\\in D$, so coverage is at least 95%. The reverse can fail: when $C$ contains $-\\mu$ but not $\\mu$, $D$ still contains $\\mu^2$. For an injective transformation the two events coincide and coverage stays exactly 95%. Squaring is not injective on $\\mathbb R$, so extra coverage is possible.",
+    "overlapReview": "Existing items define coverage and invert tests; none transforms an interval.",
+    "objectiveReview": "Directly assesses: lo-statistics-confidence-intervals. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. References: def-confidence-interval; the full derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3b-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "It is at least 95%, but may exceed 95%.",
+        "accepted": true,
+        "review": "One event contains the other, sometimes strictly."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "It is exactly 95%.",
+        "accepted": false,
+        "review": "Requires an injective transformation."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "It is at most 95%, but may be lower.",
+        "accepted": false,
+        "review": "The event that C covers μ is contained in the event that D covers μ²."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "It is $(0.95)^2$.",
+        "accepted": false,
+        "review": "Coverage probabilities are not transformed by squaring."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Finite and numerical checks support the recorded argument; they do not prove limit theorems or statements over all laws.",
+    "sources": [
+      "Explicit derivation in this record; executable checks in scripts/verify-stage3b-code.ts"
+    ],
+    "assumptionsChecked": "Coverage of C is exact at every real μ; D is the full image of C.",
+    "objectiveIds": [
+      "lo-statistics-confidence-intervals"
+    ],
+    "familyId": "s3b-stat-squared-interval-image",
+    "knowledgeIds": [
+      "def-confidence-interval"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "s3b-stat-familywise-false-rejection",
+    "difficultyRationale": "A single complement calculation with the needed power supplied.",
+    "verificationBasis": "No test rejects with probability $0.95^{20}\\approx0.358$ by independence, so at least one rejects with probability about 0.642. Individual size control does not control the family-wise error rate. The union bound $20(0.05)=1$ is valid here but is not the exact probability; testing each at $0.05/20$ would guarantee at most 0.05.",
+    "overlapReview": "Existing testing items treat one test; none addresses multiplicity.",
+    "objectiveReview": "Directly assesses: lo-multiple-inference. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. References: result-simultaneous-inference; the full derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3b-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "0.050",
+        "accepted": false,
+        "review": "Size of one test only."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "0.358",
+        "accepted": false,
+        "review": "Probability of no rejection."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "0.642",
+        "accepted": true,
+        "review": "1-0.358."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "1.000",
+        "accepted": false,
+        "review": "Union bound, not the exact probability."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Finite and numerical checks support the recorded argument; they do not prove limit theorems or statements over all laws.",
+    "sources": [
+      "Explicit derivation in this record; executable checks in scripts/verify-stage3b-code.ts"
+    ],
+    "assumptionsChecked": "All nulls true, exact size 0.05 and independent tests.",
+    "objectiveIds": [
+      "lo-multiple-inference"
+    ],
+    "familyId": "s3b-stat-familywise-false-rejection",
+    "knowledgeIds": [
+      "result-simultaneous-inference"
+    ],
+    "difficulty": "easy"
+  },
+  {
+    "id": "s3b-stat-power-sample-size",
+    "difficultyRationale": "Combines the alternative distribution, a power inequality and integer rounding.",
+    "verificationBasis": "At $\\mu=0.5$, $\\sqrt n\\bar X\\sim N(0.5\\sqrt n,1)$, so the power is $\\Phi(0.5\\sqrt n-1.645)$. It is at least 0.80 when $0.5\\sqrt n\\ge1.645+0.842=2.487$, giving $n\\ge(4.974)^2\\approx24.74$ and hence 25. Using only the critical value gives 11, which places the mean at the rejection boundary and yields power near one half.",
+    "overlapReview": "The binomial-error item evaluates power at fixed n; this one designs n for a target power.",
+    "objectiveReview": "Directly assesses: lo-sample-size-planning, lo-statistics-hypothesis-testing. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. References: result-normal-sample-size, def-test-power; the full derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3b-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "11",
+        "accepted": false,
+        "review": "Uses only the critical value; power is about 0.5."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "25",
+        "accepted": true,
+        "review": "First integer above 24.74."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "32",
+        "accepted": false,
+        "review": "Uses the two-sided critical value 1.96: (2.802/0.5)² is about 31.4."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "7",
+        "accepted": false,
+        "review": "Omits division by the effect size: 2.487² is about 6.2."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Finite and numerical checks support the recorded argument; they do not prove limit theorems or statements over all laws.",
+    "sources": [
+      "Explicit derivation in this record; executable checks in scripts/verify-stage3b-code.ts"
+    ],
+    "assumptionsChecked": "Known unit variance, a one-sided test and the supplied normal quantiles.",
+    "objectiveIds": [
+      "lo-sample-size-planning",
+      "lo-statistics-hypothesis-testing"
+    ],
+    "familyId": "s3b-stat-power-sample-size",
+    "knowledgeIds": [
+      "result-normal-sample-size",
+      "def-test-power"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "s3b-stat-prediction-versus-mean",
+    "difficultyRationale": "Requires leverage at an extrapolated point and separating estimation from prediction error.",
+    "verificationBasis": "With $\\bar x=1$ and $\\sum_i(x_i-\\bar x)^2=2$, the fitted mean has variance $\\frac13+\\frac{(3-1)^2}2=\\frac73$. A new response has its own independent error, which adds 1 and gives $\\frac{10}3$. Using $\\frac13$ ignores uncertainty in the slope, which grows away from the centre of the design.",
+    "overlapReview": "Existing regression items fit a line or find a slope variance; none treats prediction variance.",
+    "objectiveReview": "Directly assesses: lo-regression-uncertainty-identification. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. References: result-regression-prediction-variance; the full derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3b-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "$1/3$ and $4/3$",
+        "accepted": false,
+        "review": "Variance at the design centre only."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "$7/3$ and $7/3$",
+        "accepted": false,
+        "review": "Omits the new response error."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "$2$ and $3$",
+        "accepted": false,
+        "review": "Omits the 1/3 from estimating the centre."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "$7/3$ and $10/3$",
+        "accepted": true,
+        "review": "1/3+4/2, then plus 1."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Finite and numerical checks support the recorded argument; they do not prove limit theorems or statements over all laws.",
+    "sources": [
+      "Explicit derivation in this record; executable checks in scripts/verify-stage3b-code.ts"
+    ],
+    "assumptionsChecked": "Correct linear mean, fixed design, unit error variance and a new independent error.",
+    "objectiveIds": [
+      "lo-regression-uncertainty-identification"
+    ],
+    "familyId": "s3b-stat-prediction-versus-mean",
+    "knowledgeIds": [
+      "result-regression-prediction-variance"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "s3b-stat-noisy-predictor-slope",
+    "difficultyRationale": "Requires recomputing both moments after a predictor is measured with error.",
+    "verificationBasis": "$\\operatorname{Cov}(W,Y)=2\\operatorname{Var}(X)=6$ and $\\operatorname{Var}(W)=3+1=4$, so the slope is $6/4=3/2$. Independent noise in the predictor inflates its variance without adding covariance with $Y$, which pulls the slope towards zero. More data of the same kind estimate $3/2$ more precisely; they do not recover 2.",
+    "overlapReview": "The omitted-variable item has a missing regressor; this one has a noisy regressor and attenuation.",
+    "objectiveReview": "Directly assesses: lo-regression-uncertainty-identification, lo-statistics-regression. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. References: result-measurement-error, result-linear-regression; the full derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3b-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "$3/2$",
+        "accepted": true,
+        "review": "6/4 after noise inflates the predictor variance."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "$2$",
+        "accepted": false,
+        "review": "Slope on the unobserved X."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "$8/3$",
+        "accepted": false,
+        "review": "Multiplies by 4/3 instead of 3/4."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "$1/2$",
+        "accepted": false,
+        "review": "Uses ratio 1/4 of noise to total variance, times 2."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Finite and numerical checks support the recorded argument; they do not prove limit theorems or statements over all laws.",
+    "sources": [
+      "Explicit derivation in this record; executable checks in scripts/verify-stage3b-code.ts"
+    ],
+    "assumptionsChecked": "Classical additive measurement error, independent of X and of the outcome error.",
+    "objectiveIds": [
+      "lo-regression-uncertainty-identification",
+      "lo-statistics-regression"
+    ],
+    "familyId": "s3b-stat-noisy-predictor-slope",
+    "knowledgeIds": [
+      "result-measurement-error",
+      "result-linear-regression"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "s3b-stat-redundant-group-indicators",
+    "difficultyRationale": "Separates coefficient identifiability from uniqueness of a projection.",
+    "verificationBasis": "The indicators sum to the intercept column, so adding $c$ to the intercept and subtracting $c$ from both group coefficients changes nothing in the fit. The coefficients are therefore not unique. The fitted vector is the orthogonal projection of $y$ onto the column space, which always exists and is unique; here it consists of the two group means. Dropping one column restores unique coefficients.",
+    "overlapReview": "Existing regression items assume full column rank; none examines what survives without it.",
+    "objectiveReview": "Directly assesses: lo-regression-uncertainty-identification. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. References: result-rank-deficient-least-squares; the full derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3b-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "The coefficients and fitted values are both unique.",
+        "accepted": false,
+        "review": "A nonzero null vector (1,-1,-1) shifts the coefficients."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "Neither the coefficients nor the fitted values are unique.",
+        "accepted": false,
+        "review": "Projection onto a fixed subspace is unique."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "The coefficients are not unique, but the fitted values are.",
+        "accepted": true,
+        "review": "Rank is two for three columns, but the projection is unique."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "No least-squares solution exists.",
+        "accepted": false,
+        "review": "A finite-dimensional projection always exists."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Finite and numerical checks support the recorded argument; they do not prove limit theorems or statements over all laws.",
+    "sources": [
+      "Explicit derivation in this record; executable checks in scripts/verify-stage3b-code.ts"
+    ],
+    "assumptionsChecked": "Both groups are nonempty; no penalty or additional coefficient constraint.",
+    "objectiveIds": [
+      "lo-regression-uncertainty-identification"
+    ],
+    "familyId": "s3b-stat-redundant-group-indicators",
+    "knowledgeIds": [
+      "result-rank-deficient-least-squares"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "s3b-stat-asymmetric-loss-quantile",
+    "difficultyRationale": "Requires minimising a piecewise expected loss.",
+    "verificationBasis": "For $0\\le a\\le1$ the expected loss is $\\frac32(1-a)^2+\\frac12a^2$, with derivative $-3(1-a)+a$. It vanishes at $a=\\frac34$, and the second derivative is 4. In general the condition is $P(\\theta\\le a\\mid X)=\\frac3{3+1}$, a posterior quantile. Costlier underestimation pushes the report above the median $1/2$.",
+    "overlapReview": "stat-015 uses squared loss and an ML item uses symmetric absolute loss; neither has asymmetric costs.",
+    "objectiveReview": "Directly assesses: lo-statistics-bayesian-inference. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. References: result-bayes-quantile-loss; the full derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3b-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "$1/2$",
+        "accepted": false,
+        "review": "Optimal for symmetric absolute or squared loss."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "$1/4$",
+        "accepted": false,
+        "review": "Reverses the two costs."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "$2/3$",
+        "accepted": false,
+        "review": "Uses odds 2:1 rather than 3:1."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "$3/4$",
+        "accepted": true,
+        "review": "Posterior CDF equals 3/(3+1)."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Finite and numerical checks support the recorded argument; they do not prove limit theorems or statements over all laws.",
+    "sources": [
+      "Explicit derivation in this record; executable checks in scripts/verify-stage3b-code.ts"
+    ],
+    "assumptionsChecked": "Uniform posterior; actions outside (0,1) are no better by monotonicity.",
+    "objectiveIds": [
+      "lo-statistics-bayesian-inference"
+    ],
+    "familyId": "s3b-stat-asymmetric-loss-quantile",
+    "knowledgeIds": [
+      "result-bayes-quantile-loss"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "s3b-stat-improper-posterior",
+    "difficultyRationale": "Requires testing integrability instead of applying a conjugate rule.",
+    "verificationBasis": "Prior times likelihood is $p^{n-1}(1-p)^{-1}$. Near $p=1$ it behaves like $(1-p)^{-1}$, whose integral diverges, so no posterior probability law results. At least one success and one failure are needed for a proper $\\operatorname{Beta}(s,n-s)$ posterior. An improper prior is not automatically repaired by data, so propriety must be checked.",
+    "overlapReview": "Existing Bayesian items use proper conjugate priors; none examines posterior propriety.",
+    "objectiveReview": "Directly assesses: lo-statistics-bayesian-inference. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. References: result-improper-prior; the full derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3b-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "It is $\\operatorname{Beta}(n,1)$.",
+        "accepted": false,
+        "review": "Its density is proportional to p^(n-1), without the factor 1/(1-p)."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "It cannot be normalised to a probability law.",
+        "accepted": true,
+        "review": "The integral diverges logarithmically at p=1."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "It is $\\operatorname{Beta}(n+1,1)$.",
+        "accepted": false,
+        "review": "This follows from a uniform prior."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "It is a point mass at $p=1$.",
+        "accepted": false,
+        "review": "A non-integrable density is not a point mass."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Finite and numerical checks support the recorded argument; they do not prove limit theorems or statements over all laws.",
+    "sources": [
+      "Explicit derivation in this record; executable checks in scripts/verify-stage3b-code.ts"
+    ],
+    "assumptionsChecked": "Only successes are observed; p ranges over the open interval (0,1).",
+    "objectiveIds": [
+      "lo-statistics-bayesian-inference"
+    ],
+    "familyId": "s3b-stat-improper-posterior",
+    "knowledgeIds": [
+      "result-improper-prior"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "s3b-stat-median-beats-mean",
+    "difficultyRationale": "Requires a moment integral and a density-based variance before comparison.",
+    "verificationBasis": "The variance of one observation is $\\int_{-\\infty}^{\\infty}\\frac{x^2}2e^{-|x|}dx=\\int_0^\\infty x^2e^{-x}dx=2$, so the CLT gives limiting variance 2 for the mean. At the centre $f(\\theta)=\\frac12$, so the median has $\\frac1{4(1/4)}=1$. The median is asymptotically more efficient here, whereas for normal data the mean is.",
+    "overlapReview": "Existing asymptotic items transform one mean; none compares two estimators or uses a quantile limit.",
+    "objectiveReview": "Directly assesses: lo-asymptotic-comparison. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. References: result-sample-median, thm-iid-clt; the full derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3b-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "$2$ and $1$",
+        "accepted": true,
+        "review": "Var(X)=2 and 1/(4·1/4)=1."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "$1$ and $2$",
+        "accepted": false,
+        "review": "Reverses the estimators."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "$1$ and $\\pi/2$",
+        "accepted": false,
+        "review": "These are the values for unit-variance normal data."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "$2$ and $4$",
+        "accepted": false,
+        "review": "Uses 1/f² without the factor 4."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Finite and numerical checks support the recorded argument; they do not prove limit theorems or statements over all laws.",
+    "sources": [
+      "Explicit derivation in this record; executable checks in scripts/verify-stage3b-code.ts"
+    ],
+    "assumptionsChecked": "Continuous positive density at a unique median; finite variance for the mean.",
+    "objectiveIds": [
+      "lo-asymptotic-comparison"
+    ],
+    "familyId": "s3b-stat-median-beats-mean",
+    "knowledgeIds": [
+      "result-sample-median",
+      "thm-iid-clt"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "s3b-stat-thresholded-mean",
+    "difficultyRationale": "Requires comparing two rates and distinguishing pointwise from uniform behaviour.",
+    "verificationBasis": "At $\\theta=0$, $P(|\\bar X_n|>n^{-1/4})=P(|Z|>n^{1/4})\\to0$ for standard normal $Z$, so $T_n=0$ with probability tending to one and the limit is the point mass at 0. At $\\theta=1$, $\\bar X_n\\to1$ in probability while the threshold tends to 0, so $T_n=\\bar X_n$ with probability tending to one and the limit is $N(0,1)$. The pointwise gain at 0 is not uniform near 0, so it does not make $T_n$ a better estimator overall.",
+    "overlapReview": "Existing asymptotic items have regular normal or squared limits; none has a pointwise improvement through thresholding.",
+    "objectiveReview": "Directly assesses: lo-asymptotic-comparison. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. References: thm-iid-clt, def-convergence-distribution; the full derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3b-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "$N(0,1)$ and $N(0,1)$",
+        "accepted": false,
+        "review": "Ignores that the threshold removes the noise at θ=0."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "The point mass at $0$ in both cases",
+        "accepted": false,
+        "review": "At θ=1 the threshold is eventually irrelevant."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "The point mass at $0$ and $N(0,1)$",
+        "accepted": true,
+        "review": "Zero branch at θ=0; sample-mean branch at θ=1."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "$N(0,1)$ and the point mass at $0$",
+        "accepted": false,
+        "review": "Reverses the two parameter values."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Finite and numerical checks support the recorded argument; they do not prove limit theorems or statements over all laws.",
+    "sources": [
+      "Explicit derivation in this record; executable checks in scripts/verify-stage3b-code.ts"
+    ],
+    "assumptionsChecked": "Unit normal data; threshold n^(-1/4) lies between the n^(-1/2) noise scale and a constant.",
+    "objectiveIds": [
+      "lo-asymptotic-comparison"
+    ],
+    "familyId": "s3b-stat-thresholded-mean",
+    "knowledgeIds": [
+      "thm-iid-clt",
+      "def-convergence-distribution"
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "s3b-stat-likelihood-ratio-dimension",
+    "difficultyRationale": "A direct parameter count once the standard theorem is identified.",
+    "verificationBasis": "The unrestricted model has three free parameters and the null has one common rate. The degrees of freedom are the difference, $3-1=2$. The null rate is an interior point of the parameter space, so the boundary mixture $\\frac12\\delta_0+\\frac12\\chi^2_1$ does not arise. Counting parameters under the null alone would give 1, and under the full model 3.",
+    "overlapReview": "stat-020 treats a boundary null with a mixture limit; this one treats a regular interior null with two constraints.",
+    "objectiveReview": "Directly assesses: lo-asymptotic-comparison, lo-statistics-hypothesis-testing. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. References: result-wilks; the full derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3b-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "$\\chi^2_1$",
+        "accepted": false,
+        "review": "Counts the parameters left under the null."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "$\\chi^2_2$",
+        "accepted": true,
+        "review": "Difference 3-1."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "$\\chi^2_3$",
+        "accepted": false,
+        "review": "Counts all parameters of the full model."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "$\\frac12\\delta_0+\\frac12\\chi^2_1$",
+        "accepted": false,
+        "review": "Requires a one-sided boundary null."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Finite and numerical checks support the recorded argument; they do not prove limit theorems or statements over all laws.",
+    "sources": [
+      "Explicit derivation in this record; executable checks in scripts/verify-stage3b-code.ts"
+    ],
+    "assumptionsChecked": "All group sizes tend to infinity in fixed positive proportions; rates are interior; regularity is supplied.",
+    "objectiveIds": [
+      "lo-asymptotic-comparison",
+      "lo-statistics-hypothesis-testing"
+    ],
+    "familyId": "s3b-stat-likelihood-ratio-dimension",
+    "knowledgeIds": [
+      "result-wilks"
+    ],
+    "difficulty": "easy"
   }
 ]

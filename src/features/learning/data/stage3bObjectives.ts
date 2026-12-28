@@ -26,5 +26,58 @@ export const stage3bObjectives = [
       "result-markov-type-bounds"
     ],
     "prerequisiteIds": []
+  },
+  {
+    "id": "lo-multiple-inference",
+    "category": "Statistics",
+    "subcategories": [
+      "Confidence intervals",
+      "Hypothesis testing"
+    ],
+    "description": "Bound or compute the probability of any error across several tests or intervals.",
+    "knowledgeIds": [
+      "result-simultaneous-inference"
+    ],
+    "prerequisiteIds": []
+  },
+  {
+    "id": "lo-sample-size-planning",
+    "category": "Statistics",
+    "subcategories": [
+      "Confidence intervals",
+      "Hypothesis testing"
+    ],
+    "description": "Choose a sample size meeting a precision or power requirement for a normal mean.",
+    "knowledgeIds": [
+      "result-normal-sample-size"
+    ],
+    "prerequisiteIds": []
+  },
+  {
+    "id": "lo-regression-uncertainty-identification",
+    "category": "Statistics",
+    "subcategories": [
+      "Regression"
+    ],
+    "description": "Quantify prediction uncertainty and diagnose noisy or linearly dependent predictors.",
+    "knowledgeIds": [
+      "result-regression-prediction-variance",
+      "result-measurement-error",
+      "result-rank-deficient-least-squares"
+    ],
+    "prerequisiteIds": []
+  },
+  {
+    "id": "lo-asymptotic-comparison",
+    "category": "Statistics",
+    "subcategories": [
+      "Asymptotic statistics"
+    ],
+    "description": "Compare estimators and nested models through their limiting laws.",
+    "knowledgeIds": [
+      "result-sample-median",
+      "result-wilks"
+    ],
+    "prerequisiteIds": []
   }
 ] satisfies LearningObjective[];
