@@ -247,5 +247,127 @@ export const stage3bMappings: Record<string, ItemMapping> = {
       "lo-statistics-hypothesis-testing"
     ],
     "familyId": "s3b-stat-likelihood-ratio-dimension"
+  },
+  "s3b-measure-singleton-generated": {
+    "objectiveIds": [
+      "lo-measure-theory-sigma-algebras"
+    ],
+    "familyId": "s3b-measure-singleton-generated"
+  },
+  "s3b-measure-increasing-union-sigma": {
+    "objectiveIds": [
+      "lo-measure-theory-sigma-algebras"
+    ],
+    "familyId": "s3b-measure-increasing-union-sigma"
+  },
+  "s3b-measure-measurable-absolute-value": {
+    "objectiveIds": [
+      "lo-measure-theory-measurable-functions"
+    ],
+    "familyId": "s3b-measure-measurable-absolute-value"
+  },
+  "s3b-measure-convergence-set": {
+    "objectiveIds": [
+      "lo-measure-theory-measurable-functions"
+    ],
+    "familyId": "s3b-measure-convergence-set"
+  },
+  "s3b-measure-information-in-square": {
+    "objectiveIds": [
+      "lo-measure-theory-measurable-functions"
+    ],
+    "familyId": "s3b-measure-information-in-square"
+  },
+  "s3b-measure-positive-length-cantor": {
+    "objectiveIds": [
+      "lo-lebesgue-length-computation"
+    ],
+    "familyId": "s3b-measure-positive-length-cantor"
+  },
+  "s3b-measure-affine-image-length": {
+    "objectiveIds": [
+      "lo-lebesgue-length-computation"
+    ],
+    "familyId": "s3b-measure-affine-image-length"
+  },
+  "s3b-measure-rational-modification": {
+    "objectiveIds": [
+      "lo-measure-theory-lebesgue-integration"
+    ],
+    "familyId": "s3b-measure-rational-modification"
+  },
+  "s3b-measure-worst-small-set": {
+    "objectiveIds": [
+      "lo-measure-theory-lebesgue-integration"
+    ],
+    "familyId": "s3b-measure-worst-small-set"
+  },
+  "s3b-measure-exponential-series-integral": {
+    "objectiveIds": [
+      "lo-measure-theory-convergence-theorems"
+    ],
+    "familyId": "s3b-measure-exponential-series-integral"
+  },
+  "s3b-measure-product-region-area": {
+    "objectiveIds": [
+      "lo-measure-theory-product-measures"
+    ],
+    "familyId": "s3b-measure-product-region-area"
+  },
+  "s3b-measure-split-off-singular-part": {
+    "objectiveIds": [
+      "lo-measure-theory-radon-nikodym-theorem",
+      "lo-law-decomposition"
+    ],
+    "familyId": "s3b-measure-split-off-singular-part"
+  },
+  "s3b-measure-sliding-intervals": {
+    "objectiveIds": [
+      "lo-convergence-in-measure"
+    ],
+    "familyId": "s3b-measure-sliding-intervals"
+  },
+  "s3b-measure-continuity-versus-equality": {
+    "objectiveIds": [
+      "lo-measure-theory-almost-sure-almost-everywhere-concepts"
+    ],
+    "familyId": "s3b-measure-continuity-versus-equality"
+  },
+  "s3b-measure-continuous-equal-everywhere": {
+    "objectiveIds": [
+      "lo-measure-theory-almost-sure-almost-everywhere-concepts"
+    ],
+    "familyId": "s3b-measure-continuous-equal-everywhere"
+  },
+  "s3b-measure-summable-exceptional-sets": {
+    "objectiveIds": [
+      "lo-convergence-in-measure"
+    ],
+    "familyId": "s3b-measure-summable-exceptional-sets"
+  },
+  "s3b-measure-generator-without-intersections": {
+    "objectiveIds": [
+      "lo-measure-theory-probability-measures"
+    ],
+    "familyId": "s3b-measure-generator-without-intersections"
+  },
+  "s3b-measure-distribution-function-jumps": {
+    "objectiveIds": [
+      "lo-law-decomposition"
+    ],
+    "familyId": "s3b-measure-distribution-function-jumps"
+  },
+  "s3b-measure-singular-continuous-law": {
+    "objectiveIds": [
+      "lo-law-decomposition"
+    ],
+    "familyId": "s3b-measure-singular-continuous-law"
+  },
+  "s3b-measure-diagonal-joint-law": {
+    "objectiveIds": [
+      "lo-law-decomposition",
+      "lo-measure-theory-product-measures"
+    ],
+    "familyId": "s3b-measure-diagonal-joint-law"
   }
 };

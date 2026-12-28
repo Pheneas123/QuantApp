@@ -79,5 +79,45 @@ export const stage3bObjectives = [
       "result-wilks"
     ],
     "prerequisiteIds": []
+  },
+  {
+    "id": "lo-lebesgue-length-computation",
+    "category": "Measure Theory",
+    "subcategories": [
+      "Measures"
+    ],
+    "description": "Compute Lebesgue measure using countable additivity, translation and scaling.",
+    "knowledgeIds": [
+      "result-positive-length-cantor",
+      "result-lebesgue-affine"
+    ],
+    "prerequisiteIds": []
+  },
+  {
+    "id": "lo-convergence-in-measure",
+    "category": "Measure Theory",
+    "subcategories": [
+      "Almost sure / almost everywhere concepts"
+    ],
+    "description": "Relate convergence in measure, almost everywhere convergence and summable exceptional sets.",
+    "knowledgeIds": [
+      "result-convergence-in-measure"
+    ],
+    "prerequisiteIds": []
+  },
+  {
+    "id": "lo-law-decomposition",
+    "category": "Measure Theory",
+    "subcategories": [
+      "Probability measures",
+      "Radon-Nikodym theorem"
+    ],
+    "description": "Separate atomic, absolutely continuous and singular parts of a measure.",
+    "knowledgeIds": [
+      "result-lebesgue-decomposition",
+      "result-distribution-function-law",
+      "result-singular-continuous-law"
+    ],
+    "prerequisiteIds": []
   }
 ] satisfies LearningObjective[];
