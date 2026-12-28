@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { chromium } from 'playwright';
 import { preview } from 'vite';
 import { questions } from '../src/features/quick-practice/data/questions.ts';
+import { guidedProblems } from '../src/features/learning/data/index.ts';
 import { availableSubcategories } from '../src/features/quick-practice/sessionSetup.ts';
 const total = questions.length;
 const count = category => questions.filter(q => q.category === category).length;
@@ -139,8 +140,40 @@ try {
   assert.equal((await readHistory()).length, 1);
   await page.reload();
   assert.equal((await readHistory()).length, 1);
+
+  // The main action must be visible and tappable on a phone without scrolling, not hidden by the navigation.
+  const pinned = async name => {
+    const button = page.getByRole('button', { name, exact: true });
+    await button.waitFor();
+    const reachable = await button.evaluate(element => {
+      scrollTo(0, 0);
+      const { left, right, top, bottom } = element.getBoundingClientRect(), x = (left + right) / 2;
+      return top >= 0 && bottom <= innerHeight && [top + 2, bottom - 2].every(y => element.contains(document.elementFromPoint(x, y)));
+    });
+    assert.ok(reachable, `${name} must stay pinned in view at ${page.viewportSize().width}px`);
+    return button;
+  };
+  for (const viewport of [{ width: 390, height: 844 }, { width: 320, height: 640 }]) {
+    await page.setViewportSize(viewport);
+    await page.reload();
+    await (await pinned(/^Start \d+ questions$/)).click();
+    await pinned('Not sure');
+    await page.locator('.answer').first().click();
+    await (await pinned('Submit')).click();
+    await pinned('Next');
+    await page.getByRole('button', { name: 'End session' }).click();
+    await page.getByRole('button', { name: 'Guided Problems', exact: true }).click();
+    await page.getByRole('button', { name: guidedProblems[0].title }).click();
+    const begin = page.getByRole('button', { name: /^(Start problem|Try again)$/ });
+    if (await begin.count()) await begin.click();
+    if (await page.getByRole('button', { name: 'Submit', exact: true }).count()) {
+      await page.locator('.answer').first().click();
+      await (await pinned('Submit')).click();
+    }
+    await pinned('Next part');
+  }
   assert.deepEqual(errors, []);
-  console.log('PASS: mobile setup, populated subcategories/reset, modes, sizes/caps, empty states, sampled session completion/repeat, stable answers, and legacy progress preservation.');
+  console.log('PASS: mobile setup, pinned Start/Submit/Next, populated subcategories/reset, modes, sizes/caps, empty states, sampled session completion/repeat, stable answers, and legacy progress preservation.');
 } finally {
   await browser?.close();
   server.httpServer.closeAllConnections();
