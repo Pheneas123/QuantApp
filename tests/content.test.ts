@@ -26,14 +26,14 @@ test('current bank has explanations and does not reuse the retired numeric varia
 });
 
 test('numeric probabilities and conditional mean agree with elementary calculations', () => {
-  check('prob-001', Object.fromEntries(question('prob-001').answers.map(a => [a, Number(a)])), 0.4*0.5);
+  check('prob-001', Object.fromEntries(question('prob-001').answers.map(a => [plain(a), Number(plain(a))])), 0.4*0.5);
   const evens = [1,2,3,4,5,6].filter(n => n%2===0);
   const fractions = Object.fromEntries(question('prob-002').answers.map(a => {
     const [n,d] = plain(a).split('/').map(Number);
     return [plain(a),n/d];
   }));
   check('prob-002', fractions, evens.filter(n=>n>3).length/evens.length);
-  check('calc-004', Object.fromEntries(question('calc-004').answers.map(a => [a,Number(a)])), 1.3+0);
+  check('calc-004', Object.fromEntries(question('calc-004').answers.map(a => [plain(a),Number(plain(a))])), 1.3+0);
 });
 
 test('sample mean expectation and variance checked by enumerating a Bernoulli sample', () => {

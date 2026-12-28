@@ -33,7 +33,7 @@ const example = {
   id: 'prob-constant-expectation-example', category: 'Probability',
   subcategory: 'Expectation', difficulty: 'easy', questionType: 'short_calculation',
   prompt: m`If $X=2$ almost surely, what is $E[X]$?`,
-  answers: ['0', '1', '2', '4'], correctAnswer: 2,
+  answers: ['$0$', '$1$', '$2$', '$4$'], correctAnswer: 2,
   explanation: 'The expectation of a constant equals that constant.',
   hints: ['Use the definition of expectation for a deterministic value.'],
   objectiveIds: ['lo-probability-expectation'],
@@ -58,21 +58,21 @@ const problem = {
   parts: [
     { id: 'fair-dice-even-space', order: 1,
       prompt: 'How many equally likely outcomes remain after conditioning on even?',
-      answers: ['1', '2', '3', '6'], correctAnswer: 2,
+      answers: ['$1$', '$2$', '$3$', '$6$'], correctAnswer: 2,
       explanation: 'The remaining outcomes are 2, 4 and 6.',
       hints: ['List the even faces.'] },
     { id: 'fair-dice-favourable', order: 2,
       prompt: 'How many remaining outcomes exceed three?',
-      answers: ['1', '2', '3', '4'], correctAnswer: 1,
+      answers: ['$1$', '$2$', '$3$', '$4$'], correctAnswer: 1,
       explanation: 'Of the even faces, 4 and 6 exceed three.',
       hints: ['Apply the second event inside the conditioned sample space.'] },
     { id: 'fair-dice-ratio', order: 3,
       prompt: 'What is the conditional probability?',
-      answers: ['1/6', '1/3', '1/2', '2/3'], correctAnswer: 3,
+      answers: ['$1/6$', '$1/3$', '$1/2$', '$2/3$'], correctAnswer: 3,
       explanation: 'Two of the three equally likely conditional outcomes are favourable.',
       hints: ['Divide favourable count by the size of the conditional sample space.'] },
   ],
-  solution: 'Conditioning removes odd faces. The conditional sample space is {2,4,6}; all three have equal conditional probability. The event of exceeding three is {4,6}, so the probability is 2/3. Dividing by six would ignore the conditioning.',
+  solution: 'Conditioning removes odd faces. The conditional sample space is $\\{2,4,6\\}$; all three have equal conditional probability. The event of exceeding three is $\\{4,6\\}$, so the probability is $2/3$. Dividing by six would ignore the conditioning.',
 } satisfies GuidedProblem;
 ```
 
@@ -88,8 +88,8 @@ const problem = {
   title: 'Derive variance of a sum', category: 'Probability',
   subcategory: 'Expectation', difficulty: 'medium',
   objectiveIds: ['lo-variance-sum'],
-  statement: 'Derive Var(X+Y) in terms of individual variances and covariance. Explain the independent case.',
-  assumptions: 'X and Y have finite second moments on the same probability space.',
+  statement: String.raw`Derive $\operatorname{Var}(X+Y)$ in terms of individual variances and covariance. Explain the independent case.`,
+  assumptions: '$X$ and $Y$ have finite second moments on the same probability space.',
   subparts: ['Expand the centred square.', 'State what independence implies.'],
   hints: ['Centre both variables before expanding.', 'Identify the cross-product expectation.'],
   solution: String.raw`Write $A=X-EX$, $B=Y-EY$. Then $E[(A+B)^2]=E[A^2]+E[B^2]+2E[AB]$, giving $\operatorname{Var}(X+Y)=\operatorname{Var}(X)+\operatorname{Var}(Y)+2\operatorname{Cov}(X,Y)$. Independence makes the covariance zero because the centred cross expectation factors. Zero covariance alone does not imply independence.`,
@@ -101,7 +101,16 @@ Drafts save on every edit, including answer text, hint count and reveal state. R
 
 ## Prose, equations, tables and code
 
-Text fields accept plain text and `$...$`, `$$...$$`, `\(...\)` and `\[...\]`. Use `String.raw` for LaTeX. Long solutions can use newlines; no HTML is executed. Markdown pipe tables with a header separator are supported for compact comparisons. They are deliberately a small subset of Markdown; general inline Markdown formatting is not a contract.
+Text fields accept plain text, maths in `$...$`, `$$...$$`, `\(...\)` or `\[...\]`, and literal inline code in single backticks. Use `String.raw` for LaTeX, or an ordinary quoted string when the text contains backticks.
+
+House style for questions, checked by `scripts/question-format.ts`:
+
+- Set every variable, expression, relation and dimensionless number used as an answer in LaTeX: `$X_t$`, `$n\ge2$`, `$3/4$`. Never use Unicode maths such as `σ²` or `≤`. Currency amounts and percentages in Finance stay as plain text, with a proper minus sign (`−£3`, `−20%`). Write currency codes instead of dollar signs, which delimit maths.
+- Put a thin space before differentials (`\,dt`), name operators with `\operatorname` and use script letters for collections of sets (`\mathcal F`).
+- Set identifiers, header names, literals, code expressions and program output in inline code. Output or answers with several lines need a fenced `text` block, because single newlines collapse on screen.
+- Write prompts as full sentences that introduce every symbol and state the assumptions before the question.
+
+ Long solutions can use newlines; no HTML is executed. Markdown pipe tables with a header separator are supported for compact comparisons. They are deliberately a small subset of Markdown; other inline Markdown is not supported.
 
 Fences must open and close on their own lines. Supported language aliases: `python`/`py`, `cpp`/`c++`, `js`/`javascript`, `ts`/`typescript`. Unknown or omitted languages remain escaped literal code. Indentation and characters are preserved; long lines scroll inside the code block. Four highlight.js grammars are imported selectively into one local lazy chunk; the service worker precaches it. Highlighting never sends code to a network service or runs it. No full editor or code executor is included.
 
@@ -115,11 +124,26 @@ For each MCQ check every distractor, not just the key. Recompute numeric results
 
 Programming prompts must specify language/version and execution context, distinguish output from exceptions/compilation failure/undefined behaviour, and state shape/dtype/device assumptions where relevant. Add bounded, reviewed snippets to `scripts/verify-code.ts` or `scripts/verify-learning-code.ts`; never execute arbitrary user answers. Keep undefined-behaviour examples syntax-only. Document frameworks unavailable for actual execution.
 
+## Validation record
+
+`content/question-validation.json` records which questions have been validated: a fingerprint of the reviewed text and answer key, the date and the reviewer. Editing the wording, notation, choices, answer key, explanation, hints or solution of a question makes its record out of date. Changing its topic, difficulty, objectives or Reference links does not. `npm test` fails while any question is unvalidated or badly formatted.
+
+A validation pass covers only what is new or changed:
+
+```sh
+npm run review:questions                 # how many are validated, and which need review
+npm run review:questions -- --show       # the same, with the full text of each pending question
+npm run review:questions -- --approve prob-001 stat-004 --reviewer "Your name"
+```
+
+Approve a question only after checking its answer key independently, every distractor, the assumptions, the wording and the display. Formatting problems block approval. `--all-pending` approves everything that is pending, so use it only after reviewing all of it. To force a fresh review of a question, delete its line from the file.
+
 ## Commands and review workflow
 
 ```sh
 npm run validate:bank
 npm run validate:learning
+npm run review:questions
 npm run coverage:learning
 npm run audit:bank
 npm test

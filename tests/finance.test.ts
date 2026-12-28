@@ -138,7 +138,7 @@ test('Finance numerical options contain exactly one independently calculated ans
   for (const [id, expected, tolerance = 1e-8] of calculations) {
     const q = question(id);
     const matches = q.answers.flatMap((answer, i) => {
-      const numeric = answer.replaceAll('−', '-').replace(/[£%,]| bp/g, '').trim();
+      const numeric = answer.replaceAll('−', '-').replace(/[£%,$]| bp/g, '').trim();
       assert.match(numeric, /^-?\d+(\.\d+)?$/, id + ': unexpected numeric format');
       return Math.abs(Number(numeric) - expected) <= tolerance ? [i] : [];
     });

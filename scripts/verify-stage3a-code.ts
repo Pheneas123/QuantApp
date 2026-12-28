@@ -6,9 +6,10 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { stage3aQuestions } from '../src/features/quick-practice/data/bank/stage3a';
 import { textSegments } from '../src/components/textSegments';
+import { plainAnswer } from './answer-text';
 const checked=new Set<string>();
 const q=(id:string)=>{const item=stage3aQuestions.find(q=>q.id==='s3a-'+id);assert.ok(item,id);return item;};
-function answer(id:string,expected:string){const item=q(id);assert.deepEqual(item.answers.flatMap((a,i)=>a===expected?[i]:[]),[item.correctAnswer],id);checked.add(item.id);}
+function answer(id:string,expected:string){const item=q(id);assert.deepEqual(item.answers.flatMap((a,i)=>plainAnswer(a)===plainAnswer(expected)?[i]:[]),[item.correctAnswer],id);checked.add(item.id);}
 const close=(a:number,b:number,tol=1e-10)=>assert.ok(Math.abs(a-b)<tol,`${a} != ${b}`);
 // Probability: finite additivity obstruction for arbitrary positive candidate masses.
 for(const c of [1,.5,.01,.0001])assert.ok((Math.floor(1/c)+1)*c>1);

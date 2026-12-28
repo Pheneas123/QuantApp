@@ -7,12 +7,12 @@ export default [
     "subcategory": "General definitions",
     "difficulty": "medium",
     "questionType": "implication",
-    "prompt": "Let $W$ be standard Brownian motion and $Z\\sim N(0,1)$. Define $Y_t=\\sqrt t\\,Z$ for $t\\ge0$. Which comparison of W and Y is correct?",
+    "prompt": "Let $W$ be standard Brownian motion and $Z\\sim N(0,1)$. Define $Y_t=\\sqrt t\\,Z$ for $t\\ge0$. Which comparison of $W$ and $Y$ is correct?",
     "answers": [
       "They have the same one-time laws, but different finite-dimensional laws.",
       "They have identical finite-dimensional laws because both are Gaussian.",
-      "Y is a modification of W for every coupling.",
-      "Y has independent increments."
+      "$Y$ is a modification of $W$ for every coupling.",
+      "$Y$ has independent increments."
     ],
     "correctAnswer": 0,
     "explanation": "Both have marginal law $N(0,t)$. But $\\operatorname{Cov}(W_1,W_4)=1$, whereas $\\operatorname{Cov}(Y_1,Y_4)=2$. The two-time Gaussian laws therefore differ. Also $Y_2-Y_1=(\\sqrt2-1)Z$ and $Y_1=Z$ have nonzero covariance, so those disjoint increments are dependent. Being Gaussian does not make covariance information redundant.",
@@ -42,7 +42,7 @@ export default [
       "$1/8$."
     ],
     "correctAnswer": 3,
-    "explanation": "There are sixteen equally likely four-step paths. Six end at zero, but four of these already return at time two. Only ++−− and −−++ first return at four, so the probability is 2/16=1/8. A return at the specified time is different from a first return.",
+    "explanation": "There are sixteen equally likely four-step paths. Six end at zero, but four of these already return at time two. Only $++--$ and $--++$ first return at four, so the probability is $2/16=1/8$. A return at the specified time is different from a first return.",
     "objectiveIds": [
       "lo-random-walk-first-return"
     ],
@@ -61,7 +61,7 @@ export default [
     "subcategory": "Gaussian processes",
     "difficulty": "medium",
     "questionType": "counterexample_recognition",
-    "prompt": "For three distinct times, propose a centred Gaussian vector with variance 1 in each coordinate and covariance $-3/4$ between every distinct pair. Each proposed two-coordinate covariance matrix is positive definite. Can a jointly Gaussian vector have the full proposed covariance?",
+    "prompt": "For three distinct times, propose a centred Gaussian vector with variance $1$ in each coordinate and covariance $-3/4$ between every distinct pair. Each proposed two-coordinate covariance matrix is positive definite. Can a jointly Gaussian vector have the full proposed covariance?",
     "answers": [
       "Yes: valid pairwise covariance matrices suffice.",
       "No: the proposed variance of the sum of all three coordinates is negative.",
@@ -69,7 +69,7 @@ export default [
       "No: Gaussian coordinates must have nonnegative pairwise covariance."
     ],
     "correctAnswer": 1,
-    "explanation": "The proposed variance of the sum is $3+2(3)(-3/4)=-3/2$. Every covariance matrix must be positive semidefinite on all coefficient vectors, not just pairs. Here each 2×2 block has eigenvalues 1/4 and 7/4, but the full matrix fails on (1,1,1). Negative pairwise covariance is allowed; the obstruction is joint inconsistency.",
+    "explanation": "The proposed variance of the sum is $3+2(3)(-3/4)=-3/2$. Every covariance matrix must be positive semidefinite on all coefficient vectors, not just pairs. Here each $2\\times2$ block has eigenvalues $1/4$ and $7/4$, but the full matrix fails on $(1,1,1)$. Negative pairwise covariance is allowed; the obstruction is joint inconsistency.",
     "objectiveIds": [
       "lo-stochastic-processes-gaussian-processes"
     ],
@@ -104,7 +104,7 @@ export default [
       "result-birth-death-balance"
     ],
     "hints": [
-      "Use balance between states n and n+1.",
+      "Use balance between states $n$ and $n+1$.",
       "Iterate the mass ratio before normalising."
     ],
     "familyId": "s3a-process-immigration-death"
@@ -115,7 +115,7 @@ export default [
     "subcategory": "Levy processes",
     "difficulty": "medium",
     "questionType": "implication",
-    "prompt": "Let N be a rate-1 Poisson process and put $X_t=N_{t^2}$ for $t\\ge0$. Which property prevents X from being a Lévy process?",
+    "prompt": "Let $N$ be a Poisson process of rate $1$ and put $X_t=N_{t^2}$ for $t\\ge0$. Which property prevents $X$ from being a Lévy process?",
     "answers": [
       "Its increments are not stationary, although they are independent.",
       "Its increments are not independent, although they are stationary.",
@@ -123,7 +123,7 @@ export default [
       "It is not stochastically continuous."
     ],
     "correctAnswer": 0,
-    "explanation": "Disjoint time intervals remain disjoint after the deterministic increasing clock change, so increments are independent. But $X_{s+h}-X_s$ is Poisson with mean $(s+h)^2-s^2=2sh+h^2$, which depends on s. The process retains càdlàg paths and stochastic continuity; the missing Lévy property is stationarity of increments.",
+    "explanation": "Disjoint time intervals remain disjoint after the deterministic increasing clock change, so increments are independent. But $X_{s+h}-X_s$ is Poisson with mean $(s+h)^2-s^2=2sh+h^2$, which depends on $s$. The process retains càdlàg paths and stochastic continuity; the missing Lévy property is stationarity of increments.",
     "objectiveIds": [
       "lo-stochastic-processes-levy-processes"
     ],
@@ -131,7 +131,7 @@ export default [
       "def-poisson-process"
     ],
     "hints": [
-      "Find the Poisson parameter for an interval starting at s.",
+      "Find the Poisson parameter for an interval starting at $s$.",
       "Compare equal durations with different start times."
     ],
     "familyId": "s3a-process-nonlinear-clock"

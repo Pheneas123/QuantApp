@@ -5,10 +5,11 @@ import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { textSegments } from '../src/components/textSegments';
+import { plainAnswer } from './answer-text';
 import { stage3bQuestions } from '../src/features/quick-practice/data/bank/stage3b';
 const checked=new Set<string>();
 const q=(id:string)=>{const item=stage3bQuestions.find(q=>q.id==='s3b-'+id);assert.ok(item,id);return item;};
-function answer(id:string,expected:string){const item=q(id);assert.deepEqual(item.answers.flatMap((a,i)=>a===expected?[i]:[]),[item.correctAnswer],id);checked.add(item.id);}
+function answer(id:string,expected:string){const item=q(id);assert.deepEqual(item.answers.flatMap((a,i)=>plainAnswer(a)===plainAnswer(expected)?[i]:[]),[item.correctAnswer],id);checked.add(item.id);}
 const close=(a:number,b:number,tol=1e-10)=>assert.ok(Math.abs(a-b)<tol,`${a} != ${b}`);
 const sum=(xs:number[])=>xs.reduce((a,b)=>a+b,0);
 const range=(n:number,from=0)=>Array.from({length:n},(_,i)=>i+from);
@@ -149,7 +150,7 @@ assert.equal(range(1000,1).find(n=>19.6/Math.sqrt(n)<=1),385);answer('stat-margi
 // X̄±1.96 with X~N(μ,1): the event for the image is |μ| in the set of absolute values.
 const Phi=(z:number)=>.5+Math.sign(z)*integrate(normal,0,Math.abs(z),4000);
 {const c=1.96,direct=Phi(c)-Phi(-c);for(const mu of [0,.5,1,3]){const image=mu<=c?Phi(c)-Phi(-c-2*mu):direct+Phi(-2*mu+c)-Phi(-2*mu-c);assert.ok(image>=direct-1e-9);if(mu===0)close(image,direct,1e-7);if(mu===1)assert.ok(image>direct+.02);}}
-answer('stat-squared-interval-image','It is at least 95%, but may exceed 95%.');
+answer('stat-squared-interval-image','It is at least $95\\%$, but may exceed $95\\%$.');
 
 close(1-.95**20,.642,5e-4);answer('stat-familywise-false-rejection','0.642');
 assert.equal(range(200,1).find(n=>Phi(.5*Math.sqrt(n)-1.645)>=.8),25);answer('stat-power-sample-size','25');
@@ -356,7 +357,7 @@ try{
  const python=(code:string,ok=true)=>run('python3',['-I','-c',code],ok);
  for(const id of ['prog-for-else-no-break','prog-equal-numeric-keys','prog-repeated-row-alias','prog-elementwise-versus-matmul','prog-uint8-array-wraparound','prog-remove-during-iteration'])answer(id,python(codeOf(id)));
  assert.match(python(codeOf('prog-unbound-local'),false),/print\(x\)[\s\S]*UnboundLocalError|UnboundLocalError/);answer('prog-unbound-local','It raises UnboundLocalError at print(x).');
- const forms=q('prog-one-minus-cosine').answers;
+ const forms=q('prog-one-minus-cosine').answers.map(plainAnswer);
  assert.deepEqual(JSON.parse(python(`import math, json\nx = 1e-9\nprint(json.dumps([abs(v - 0.5) < 1e-12 for v in [${forms.join(', ')}]]))`)),[false,false,false,true]);answer('prog-one-minus-cosine',forms[3]);
 }finally{rmSync(scratch,{recursive:true,force:true});}
 {const T=(n:number):number=>n===1?1:2*T(n/2)+n*n;for(const n of [64,1024,65536]){close(T(n)/n**2,2-1/n,1e-9);}}answer('prog-quadratic-merge-recurrence','$\\Theta(n^2)$');

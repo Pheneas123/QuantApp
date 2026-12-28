@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { plainAnswer } from '../scripts/answer-text.ts';
 import katex from 'katex';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
@@ -130,7 +131,7 @@ test('syntax highlighting uses four grammars, preserves characters and escapes m
 });
 test('new independently calculated numeric guided answers are unique',()=>{
  const expected:Record<string,string>={'bayes-joint':(.01*.9).toFixed(3),'bayes-total':(.01*.9+.99*.05).toFixed(4),'bayes-posterior':`${(.009/.0585*100).toFixed(2)}%`,'gbm-log-drift':(.08-.5*.2**2).toFixed(2),'gbm-mean':(100*Math.exp(.08)).toFixed(2),'square-derivatives':'2','square-variance':String(2**2/2),'bond-price':'£100.00','bond-macaulay':((5/1.05+2*105/1.05**2)/100).toFixed(4),'bond-modified':((5/1.05+2*105/1.05**2)/100/1.05).toFixed(4),'gradient-first':String(1-.1*2*(1-3)),'gradient-second':(1.4-.1*2*(1.4-3)).toFixed(2)};
- for(const [id,value] of Object.entries(expected)){const part=guidedProblems.flatMap(p=>p.parts).find(p=>p.id===id)!;assert.deepEqual(part.answers.flatMap((answer,i)=>answer===value?[i]:[]),[part.correctAnswer],id);}
+ for(const [id,value] of Object.entries(expected)){const part=guidedProblems.flatMap(p=>p.parts).find(p=>p.id===id)!;assert.deepEqual(part.answers.flatMap((answer,i)=>plainAnswer(answer)===value?[i]:[]),[part.correctAnswer],id);}
  assert.ok(Math.abs(120*(-.5)+1.05*(60/1.05))<1e-10);assert.equal(80*(-.5)+1.05*(60/1.05),20);
  const p=.5,y=1,x=[2,-1];assert.deepEqual(x.map(v=>(p-y)*v),[-1,.5]);assert.equal(Math.max(0,0)-y*0+Math.log1p(Math.exp(-Math.abs(0))),Math.log(2));
 });

@@ -30,7 +30,7 @@ export default [
       m`$\sqrt t$`,
     ],
     correctAnswer: 1,
-    explanation: m`Squared increments accumulate to elapsed time in the quadratic-variation limit. The random square Wₜ² is not itself the quadratic variation.`,
+    explanation: m`Squared increments accumulate to elapsed time in the quadratic-variation limit. The random square $W_t^2$ is not itself the quadratic variation.`,
   },
   {
     id: "calc-003", category: "Stochastic Calculus",
@@ -38,27 +38,27 @@ export default [
     knowledgeIds: ['thm-ito-formula'],
     subcategory: "Ito's lemma", difficulty: "medium",
     questionType: "short_calculation",
-    prompt: m`By Itô's formula, which expression equals $d(W_t^2)$ for standard Brownian motion?`,
+    prompt: m`By Itô’s formula, which expression equals $d(W_t^2)$ for standard Brownian motion?`,
     answers: [
       m`$2W_t\,dW_t$`,
       m`$W_t\,dt+2\,dW_t$`,
       m`$2W_t\,dW_t+dt$`,
-      m`$2W_t\,dW_t+2dt$`,
+      m`$2W_t\,dW_t+2\,dt$`,
     ],
     correctAnswer: 2,
-    explanation: m`The first derivative of x² gives 2Wₜ dWₜ and half the second derivative times d[W]ₜ contributes dt.`,
+    explanation: m`The first derivative of $x^2$ gives $2W_t\,dW_t$ and half the second derivative times $d[W]_t$ contributes $dt$.`,
   },
   {
     id: "calc-004", category: "Stochastic Calculus",
     knowledgeIds: ['def-brownian-motion', 'def-martingale'],
     subcategory: "Brownian motion properties", difficulty: "easy",
     questionType: "short_calculation",
-    prompt: m`For standard Brownian motion in its natural filtration, what is $E[W_5\mid\mathcal F_2]$ when the observed value of $W_2$ is 1.3?`,
+    prompt: m`For standard Brownian motion in its natural filtration, what is $E[W_5\mid\mathcal F_2]$ when the observed value of $W_2$ is $1.3$?`,
     answers: [
-      m`0`,
-      m`1.3`,
-      m`3`,
-      m`3.25`,
+      m`$0$`,
+      m`$1.3$`,
+      m`$3$`,
+      m`$3.25$`,
     ],
     correctAnswer: 1,
     explanation: m`The future increment has conditional mean zero, so the best conditional mean is the current value. The elapsed time determines the conditional variance, not a drift.`,
@@ -68,7 +68,7 @@ export default [
     knowledgeIds: ['cor-nonnegative-local-martingale', 'def-local-martingale'],
     subcategory: "Local martingales", difficulty: "hard",
     questionType: "implication",
-    prompt: m`A nonnegative local martingale with integrable initial value is necessarily which of the following?`,
+    prompt: m`What must a nonnegative local martingale with integrable initial value be?`,
     answers: [
       m`A uniformly integrable martingale.`,
       m`A supermartingale.`,
@@ -91,7 +91,7 @@ export default [
       m`$\xi((t\wedge b)-(t\wedge a))$`,
     ],
     correctAnswer: 0,
-    explanation: m`The stochastic integral multiplies the known coefficient by the Brownian increment across the part of (a,b] already traversed. It is zero before a and stops changing after b.`,
+    explanation: m`The stochastic integral multiplies the known coefficient by the Brownian increment across the part of $(a,b]$ already traversed. It is zero before $a$ and stops changing after $b$.`,
   },
   {
     "id": "calc-008",
@@ -145,7 +145,7 @@ export default [
       m`$(f_t+b_tf_x+\tfrac12\sigma_t^2f_{xx})\,dt$`,
     ],
     correctAnswer: 3,
-    explanation: m`The quadratic-variation contribution is one half of the second spatial derivative times σₜ²dt. All derivatives are evaluated at (t,Xₜ).`,
+    explanation: m`The quadratic-variation contribution is one half of the second spatial derivative times $\sigma_t^2\,dt$. All derivatives are evaluated at $(t,X_t)$.`,
   },
   {
     id: "calc-011", category: "Stochastic Calculus",
@@ -160,7 +160,7 @@ export default [
       m`$d(XY)=X\,dY+Y\,dX+\tfrac12d[X,Y]$.`,
     ],
     correctAnswer: 0,
-    explanation: m`The cross-increment terms converge to covariation. Unlike the second derivative term in Itô's formula for a single function, the product correction has coefficient one.`,
+    explanation: m`The cross-increment terms converge to covariation. Unlike the second derivative term in Itô’s formula for a single function, the product correction has coefficient one.`,
   },
   {
     id: "calc-012", category: "Stochastic Calculus",
@@ -169,10 +169,10 @@ export default [
     questionType: "definition_recognition",
     prompt: m`Which decomposition characterises a continuous semimartingale $X$ relative to its filtration?`,
     answers: [
-      m`X=M+A with M a continuous martingale and A a deterministic smooth function.`,
-      m`X=M+A with M a continuous local martingale and A continuous adapted of locally finite variation.`,
-      m`X=M+A with M a continuous adapted process and A continuous of zero quadratic variation.`,
-      m`X=M+A with M a continuous local martingale and A an arbitrary continuous adapted process.`,
+      m`$X=M+A$ with $M$ a continuous martingale and $A$ a deterministic smooth function.`,
+      m`$X=M+A$ with $M$ a continuous local martingale and $A$ continuous adapted of locally finite variation.`,
+      m`$X=M+A$ with $M$ a continuous adapted process and $A$ continuous of zero quadratic variation.`,
+      m`$X=M+A$ with $M$ a continuous local martingale and $A$ an arbitrary continuous adapted process.`,
     ],
     correctAnswer: 1,
     explanation: m`The finite-variation part may be random, and the martingale part need only be local. Zero quadratic variation is not in general the same as finite variation.`,
@@ -184,10 +184,10 @@ export default [
     questionType: "implication",
     prompt: m`A continuous local martingale $M$ starts at zero and has locally finite-variation paths almost surely. What must hold?`,
     answers: [
-      m`M can have deterministic nonzero linear drift.`,
-      m`M can be any compensated Poisson process.`,
-      m`M is indistinguishable from the zero process.`,
-      m`M need only have mean zero at every fixed time.`,
+      m`$M$ can have deterministic nonzero linear drift.`,
+      m`$M$ can be any compensated Poisson process.`,
+      m`$M$ is indistinguishable from the zero process.`,
+      m`$M$ need only have mean zero at every fixed time.`,
     ],
     correctAnswer: 2,
     explanation: m`A continuous finite-variation process has zero quadratic variation. A continuous local martingale with zero quadratic variation is constant, hence zero here.`,
@@ -197,7 +197,7 @@ export default [
     knowledgeIds: ['thm-ito-formula'],
     subcategory: "Stochastic differential equations", difficulty: "medium",
     questionType: "short_calculation",
-    prompt: m`For $dX_t=\mu X_t\,dt+\sigma X_t\,dW_t$, constants $\mu,\sigma$ and $X_0=x>0$, which is the solution?`,
+    prompt: m`For $dX_t=\mu X_t\,dt+\sigma X_t\,dW_t$, where $\mu$ and $\sigma$ are constants and $X_0=x>0$, what is the solution?`,
     answers: [
       m`$X_t=x\exp(\mu t+\sigma W_t)$`,
       m`$X_t=x\exp((\mu+\tfrac12\sigma^2)t+\sigma W_t)$`,
@@ -205,7 +205,7 @@ export default [
       m`$X_t=x\exp((\mu-\tfrac12\sigma^2)t+\sigma W_t)$`,
     ],
     correctAnswer: 3,
-    explanation: m`Apply Itô's formula to log X. Its drift is μ−σ²/2, which is the correction absent from ordinary differential calculus.`,
+    explanation: m`Apply Itô’s formula to $\log X$. Its drift is $\mu-\sigma^2/2$, which is the correction absent from ordinary differential calculus.`,
   },
   {
     id: "calc-015", category: "Stochastic Calculus",
@@ -219,7 +219,7 @@ export default [
       m`$xe^{-\kappa t}$`,
     ],
     correctAnswer: 0,
-    explanation: m`Taking expectation yields m′=κ(θ−m), m(0)=x. The mean tends to θ at exponential rate κ.`,
+    explanation: m`Taking expectation yields $m'=\kappa(\theta-m)$, $m(0)=x$. The mean tends to $\theta$ at exponential rate $\kappa$.`,
   },
   {
     "id": "calc-016",
@@ -253,10 +253,10 @@ export default [
     "questionType": "theorem_conditions",
     "prompt": "For $dX_t=b(X_t)\\,dt+\\sigma(X_t)\\,dW_t$ on $\\mathbb R$, which standard coefficient hypothesis ensures a unique global strong solution for square-integrable initial data independent of future Brownian increments?",
     "answers": [
-      "b and σ are continuous, with no growth bound.",
-      "b and σ are locally Lipschitz, with no growth bound.",
-      "b and σ are globally Lipschitz.",
-      "b and σ are bounded and Borel measurable."
+      "$b$ and $\\sigma$ are continuous, with no growth bound.",
+      "$b$ and $\\sigma$ are locally Lipschitz, with no growth bound.",
+      "$b$ and $\\sigma$ are globally Lipschitz.",
+      "$b$ and $\\sigma$ are bounded and Borel measurable."
     ],
     "correctAnswer": 2,
     "explanation": "Global Lipschitz continuity gives linear growth and the usual Picard existence and pathwise uniqueness theorem. Local Lipschitz alone allows explosion, and bounded measurable coefficients alone do not ensure pathwise uniqueness."
@@ -270,7 +270,7 @@ export default [
     "subcategory": "Girsanov theorem",
     "difficulty": "hard",
     "questionType": "theorem_recall",
-    "prompt": "Let $W$ be standard Brownian motion relative to $(\\mathcal F_t)$ under $P$, with the usual conditions; predictability is relative to this filtration. On $[0,T]$, let predictable $\\theta$ satisfy Novikov's condition and set $Z_T=\\exp(-\\int_0^T\\theta_s\\,dW_s-\\frac12\\int_0^T\\theta_s^2\\,ds)$. Under $dQ=Z_T\\,dP$, which process is Brownian?",
+    "prompt": "Let $W$ be standard Brownian motion relative to $(\\mathcal F_t)$ under $P$, with the usual conditions; predictability is relative to this filtration. On $[0,T]$, let predictable $\\theta$ satisfy Novikov’s condition and set $Z_T=\\exp(-\\int_0^T\\theta_s\\,dW_s-\\frac12\\int_0^T\\theta_s^2\\,ds)$. Under $dQ=Z_T\\,dP$, which process is Brownian?",
     "answers": [
       "$W_t-\\int_0^t\\theta_s\\,ds$",
       "$W_t+\\int_0^t\\theta_s\\,dW_s$",
@@ -278,7 +278,7 @@ export default [
       "$W_t+\\int_0^t\\theta_s\\,ds$"
     ],
     "correctAnswer": 3,
-    "explanation": "The negative stochastic-integral sign in the density corresponds to adding the integrated θ to W under Q. The direction of measure change fixes the drift sign."
+    "explanation": "The negative stochastic-integral sign in the density corresponds to adding the integrated $\\theta$ to $W$ under $Q$. The direction of measure change fixes the drift sign."
   },
   {
     "id": "calc-019",
@@ -289,7 +289,7 @@ export default [
     "subcategory": "Girsanov theorem",
     "difficulty": "hard",
     "questionType": "theorem_conditions",
-    "prompt": "Let $W$ be standard Brownian motion relative to $(\\mathcal F_t)$ under $P$, with the usual conditions; predictability is relative to this filtration. For predictable $\\theta$ on $[0,T]$, which is Novikov's sufficient condition for the stochastic exponential of $\\int\\theta\\,dW$ to be a true martingale?",
+    "prompt": "Let $W$ be standard Brownian motion relative to $(\\mathcal F_t)$ under $P$, with the usual conditions; predictability is relative to this filtration. For predictable $\\theta$ on $[0,T]$, which is Novikov’s sufficient condition for the stochastic exponential of $\\int\\theta\\,dW$ to be a true martingale?",
     "answers": [
       "$E\\exp(\\tfrac12\\int_0^T\\theta_s^2\\,ds)<\\infty$.",
       "$\\exp(\\tfrac12 E\\int_0^T\\theta_s^2\\,ds)<\\infty$.",
@@ -306,13 +306,13 @@ export default [
     questionType: "theorem_conditions",
     prompt: m`For $W$ on $[0,T]$, which filtration assumption gives the Brownian representation $M_t=M_0+\int_0^tH_s\,dW_s$ for every square-integrable martingale in that filtration?`,
     answers: [
-      m`Any filtration containing W's past, even with independent new noise.`,
-      m`The completed, right-continuous natural filtration of W.`,
-      m`Any filtration with respect to which W is adapted.`,
-      m`Any filtration making Wₜ normal with variance t.`,
+      m`Any filtration containing $W$'s past, even with independent new noise.`,
+      m`The completed, right-continuous natural filtration of $W$.`,
+      m`Any filtration with respect to which $W$ is adapted.`,
+      m`Any filtration making $W_t$ normal with variance $t$.`,
     ],
     correctAnswer: 1,
-    explanation: m`The Brownian filtration contains no extra martingale noise beyond W. An enlarged filtration with an independent Brownian motion supplies martingales that cannot all be represented using W alone.`,
+    explanation: m`The Brownian filtration contains no extra martingale noise beyond $W$. An enlarged filtration with an independent Brownian motion supplies martingales that cannot all be represented using $W$ alone.`,
   },
   {
     id: "calc-021", category: "Stochastic Calculus",
@@ -327,7 +327,7 @@ export default [
       m`$Lf=-bf'+\tfrac12\sigma^2f''$`,
     ],
     correctAnswer: 2,
-    explanation: m`The generator is the drift of f(Xₜ) in Itô's formula. The diffusion contributes half the squared volatility times the second derivative.`,
+    explanation: m`The generator is the drift of $f(X_t)$ in Itô’s formula. The diffusion contributes half the squared volatility times the second derivative.`,
   },
   {
     id: "calc-022", category: "Stochastic Calculus",
@@ -342,7 +342,7 @@ export default [
       m`$\partial_t p=L_y^*p$`,
     ],
     correctAnswer: 3,
-    explanation: m`The forward equation evolves the density in the terminal variable y using the adjoint. The backward equation acts with L on the starting variable x.`,
+    explanation: m`The forward equation evolves the density in the terminal variable $y$ using the adjoint. The backward equation acts with $L$ on the starting variable $x$.`,
   },
   {
     id: "calc-023", category: "Stochastic Calculus",
@@ -357,7 +357,7 @@ export default [
       m`$u_t+Lu-ru=g,\quad u(T,x)=0$.`,
     ],
     correctAnswer: 0,
-    explanation: m`Applying Itô to the discounted u(s,Xₛ) makes its drift proportional to uₜ+Lu−ru. The payoff is imposed at the terminal time.`,
+    explanation: m`Applying Itô to the discounted $u(s,X_s)$ makes its drift proportional to $u_t+Lu-ru$. The payoff is imposed at the terminal time.`,
   },
   {
     "id": "calc-024",

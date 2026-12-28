@@ -7,15 +7,15 @@ export default [
     "subcategory": "Estimation",
     "difficulty": "medium",
     "questionType": "short_calculation",
-    "prompt": "Three independent observations from the uniform law on $(0,\\theta)$, $\\theta>0$, are 1, 1 and 7. The method of moments matches the sample mean to $\\theta/2$. What estimate results, and could that value of $\\theta$ have produced these data?",
+    "prompt": "Three independent observations from the uniform law on $(0,\\theta)$, $\\theta>0$, are $1$, $1$ and $7$. The method of moments matches the sample mean to $\\theta/2$. What estimate results, and could that value of $\\theta$ have produced these data?",
     "answers": [
-      "6; yes",
-      "3; no",
-      "6; no",
-      "7; yes"
+      "$6$; yes",
+      "$3$; no",
+      "$6$; no",
+      "$7$; yes"
     ],
     "correctAnswer": 2,
-    "explanation": "The sample mean is 3, so the moment equation $\\theta/2=3$ gives $\\hat\\theta=6$. The observation 7 is impossible when $\\theta=6$, so the estimate contradicts the data. Moment matching uses only the mean and ignores the constraint $\\theta\\ge\\max_ix_i$, which the likelihood would enforce.",
+    "explanation": "The sample mean is $3$, so the moment equation $\\theta/2=3$ gives $\\hat\\theta=6$. The observation $7$ is impossible when $\\theta=6$, so the estimate contradicts the data. Moment matching uses only the mean and ignores the constraint $\\theta\\ge\\max_ix_i$, which the likelihood would enforce.",
     "objectiveIds": [
       "lo-statistics-estimation"
     ],
@@ -34,7 +34,7 @@ export default [
     "subcategory": "Estimation",
     "difficulty": "medium",
     "questionType": "short_calculation",
-    "prompt": "Independent unbiased estimators $U$ and $V$ of $\\theta$ have variances 1 and 4. Among unbiased combinations $aU+(1-a)V$ with real $a$, what are the minimising $a$ and the minimum variance?",
+    "prompt": "Independent unbiased estimators $U$ and $V$ of $\\theta$ have variances $1$ and $4$. Among unbiased combinations $aU+(1-a)V$ with real $a$, what are the minimising $a$ and the minimum variance?",
     "answers": [
       "$4/5$ and $4/5$",
       "$1/2$ and $5/4$",
@@ -42,7 +42,7 @@ export default [
       "$2/3$ and $8/9$"
     ],
     "correctAnswer": 0,
-    "explanation": "The variance is $a^2+4(1-a)^2$, whose derivative $2a-8(1-a)$ vanishes at $a=4/5$. The minimum is $\\frac{16}{25}+\\frac4{25}=\\frac45$. Weights are proportional to inverse variances. Even the less precise estimator helps: using $U$ alone gives variance 1, and equal weighting gives $5/4$, which is worse than discarding $V$.",
+    "explanation": "The variance is $a^2+4(1-a)^2$, whose derivative $2a-8(1-a)$ vanishes at $a=4/5$. The minimum is $\\frac{16}{25}+\\frac4{25}=\\frac45$. Weights are proportional to inverse variances. Even the less precise estimator helps: using $U$ alone gives variance $1$, and equal weighting gives $5/4$, which is worse than discarding $V$.",
     "objectiveIds": [
       "lo-statistics-estimation"
     ],
@@ -50,7 +50,7 @@ export default [
       "result-inverse-variance-weights"
     ],
     "hints": [
-      "Write the variance as a quadratic in a.",
+      "Write the variance as a quadratic in $a$.",
       "Independence removes the cross term before you differentiate."
     ],
     "familyId": "s3b-stat-inverse-variance-weights"
@@ -69,7 +69,7 @@ export default [
       "$T$ and $C$"
     ],
     "correctAnswer": 1,
-    "explanation": "The MSE of $T$ is its variance $p(1-p)/4$, while that of $C$ is its squared bias $(p-1/2)^2$. At $p=0.6$ these are 0.06 and 0.01, so $C$ is better. At $p=0.9$ they are 0.0225 and 0.16, so $T$ is better. Neither dominates: ignoring the data wins only near the guessed value.",
+    "explanation": "The MSE of $T$ is its variance $p(1-p)/4$, while that of $C$ is its squared bias $(p-1/2)^2$. At $p=0.6$ these are $0.06$ and $0.01$, so $C$ is better. At $p=0.9$ they are $0.0225$ and $0.16$, so $T$ is better. Neither dominates: ignoring the data wins only near the guessed value.",
     "objectiveIds": [
       "lo-statistics-bias-variance-and-mse"
     ],
@@ -132,8 +132,8 @@ export default [
       "result-sample-variance"
     ],
     "hints": [
-      "Compare the squared mean of S with the mean of its square.",
-      "When is the variance of S strictly positive?"
+      "Compare the squared mean of $S$ with the mean of its square.",
+      "When is the variance of $S$ strictly positive?"
     ],
     "familyId": "s3b-stat-standard-deviation-bias"
   },
@@ -160,8 +160,8 @@ export default [
       "def-ancillary-statistic"
     ],
     "hints": [
-      "Remove the location parameter by subtracting θ from each observation.",
-      "Look for a nonzero function of T whose mean is zero at every θ."
+      "Remove the location parameter by subtracting $\\theta$ from each observation.",
+      "Look for a nonzero function of $T$ whose mean is zero at every $\\theta$."
     ],
     "familyId": "s3b-stat-incomplete-minimal-statistic"
   },
@@ -171,7 +171,7 @@ export default [
     "subcategory": "Maximum likelihood",
     "difficulty": "medium",
     "questionType": "short_calculation",
-    "prompt": "Three components have independent exponential lifetimes with rate $\\lambda>0$. Observation stops at time 2. Two fail, at times $1/2$ and $3/2$, and the third is still working. What is the maximum likelihood estimate of $\\lambda$?",
+    "prompt": "Three components have independent exponential lifetimes with rate $\\lambda>0$. Observation stops at time $2$. Two fail, at times $1/2$ and $3/2$, and the third is still working. What is the maximum likelihood estimate of $\\lambda$?",
     "answers": [
       "$1/2$",
       "$1$",
@@ -179,7 +179,7 @@ export default [
       "$2/3$"
     ],
     "correctAnswer": 0,
-    "explanation": "Failures contribute densities $\\lambda e^{-\\lambda t}$ and the survivor contributes $P(X>2)=e^{-2\\lambda}$. The likelihood is $\\lambda^2e^{-\\lambda(1/2+3/2+2)}=\\lambda^2e^{-4\\lambda}$, maximised at $\\lambda=2/4=1/2$: failures divided by total time observed. Dropping the survivor gives 1, and treating it as a failure at time 2 gives $3/4$.",
+    "explanation": "Failures contribute densities $\\lambda e^{-\\lambda t}$ and the survivor contributes $P(X>2)=e^{-2\\lambda}$. The likelihood is $\\lambda^2e^{-\\lambda(1/2+3/2+2)}=\\lambda^2e^{-4\\lambda}$, maximised at $\\lambda=2/4=1/2$: failures divided by total time observed. Dropping the survivor gives $1$, and treating it as a failure at time $2$ gives $3/4$.",
     "objectiveIds": [
       "lo-statistics-maximum-likelihood"
     ],
@@ -198,7 +198,7 @@ export default [
     "subcategory": "Confidence intervals",
     "difficulty": "medium",
     "questionType": "implication",
-    "prompt": "Ten confidence intervals for ten parameters each have coverage exactly 99%. Their dependence is unknown. What is the best guaranteed lower bound on the probability that all ten cover simultaneously?",
+    "prompt": "Ten confidence intervals for ten parameters each have coverage exactly $99\\%$. Their dependence is unknown. What is the best guaranteed lower bound on the probability that all ten cover simultaneously?",
     "answers": [
       "$0.99$",
       "$0.99^{10}\\approx0.904$",
@@ -206,7 +206,7 @@ export default [
       "$0.90$"
     ],
     "correctAnswer": 3,
-    "explanation": "Each interval misses with probability 0.01, so the union bound gives $P(\\text{some miss})\\le10(0.01)=0.10$, and simultaneous coverage is at least 0.90. If the misses are disjoint events, equality holds, so the bound cannot be improved without further information. The value $0.99^{10}$ requires independence.",
+    "explanation": "Each interval misses with probability $0.01$, so the union bound gives $P(\\text{some miss})\\le10(0.01)=0.10$, and simultaneous coverage is at least $0.90$. If the misses are disjoint events, equality holds, so the bound cannot be improved without further information. The value $0.99^{10}$ requires independence.",
     "objectiveIds": [
       "lo-multiple-inference"
     ],
@@ -225,15 +225,15 @@ export default [
     "subcategory": "Confidence intervals",
     "difficulty": "easy",
     "questionType": "short_calculation",
-    "prompt": "Observations are i.i.d. normal with known standard deviation 10. What is the smallest sample size for which the 95% interval $\\bar X\\pm1.96\\cdot10/\\sqrt n$ has half-width at most 1?",
+    "prompt": "Observations are i.i.d. normal with known standard deviation $10$. What is the smallest sample size for which the $95\\%$ interval $\\bar X\\pm1.96\\cdot10/\\sqrt n$ has half-width at most $1$?",
     "answers": [
-      "20",
-      "385",
-      "97",
-      "384"
+      "$20$",
+      "$385$",
+      "$97$",
+      "$384$"
     ],
     "correctAnswer": 1,
-    "explanation": "The condition $19.6/\\sqrt n\\le1$ gives $n\\ge19.6^2=384.16$, so the smallest integer is 385. Rounding down to 384 leaves the half-width slightly above 1. Precision improves with $\\sqrt n$, so halving the half-width requires about four times as many observations.",
+    "explanation": "The condition $19.6/\\sqrt n\\le1$ gives $n\\ge19.6^2=384.16$, so the smallest integer is $385$. Rounding down to $384$ leaves the half-width slightly above $1$. Precision improves with $\\sqrt n$, so halving the half-width requires about four times as many observations.",
     "objectiveIds": [
       "lo-sample-size-planning"
     ],
@@ -241,7 +241,7 @@ export default [
       "result-normal-sample-size"
     ],
     "hints": [
-      "Isolate the square root of n before squaring.",
+      "Isolate the square root of $n$ before squaring.",
       "Check which way to round for an upper limit on the half-width."
     ],
     "familyId": "s3b-stat-margin-sample-size"
@@ -252,15 +252,15 @@ export default [
     "subcategory": "Confidence intervals",
     "difficulty": "medium",
     "questionType": "implication",
-    "prompt": "A random interval $C$ has exact 95% coverage for $\\mu\\in\\mathbb R$. Define $D=\\{m^2:m\\in C\\}$. Which statement about the coverage of $D$ for $\\mu^2$ is guaranteed at every $\\mu$?",
+    "prompt": "A random interval $C$ has exact $95\\%$ coverage for $\\mu\\in\\mathbb R$. Define $D=\\{m^2:m\\in C\\}$. Which statement about the coverage of $D$ for $\\mu^2$ is guaranteed at every $\\mu$?",
     "answers": [
-      "It is at least 95%, but may exceed 95%.",
-      "It is exactly 95%.",
-      "It is at most 95%, but may be lower.",
+      "It is at least $95\\%$, but may exceed $95\\%$.",
+      "It is exactly $95\\%$.",
+      "It is at most $95\\%$, but may be lower.",
       "It is $(0.95)^2$."
     ],
     "correctAnswer": 0,
-    "explanation": "If $\\mu\\in C$, then $\\mu^2\\in D$, so coverage is at least 95%. The reverse can fail: when $C$ contains $-\\mu$ but not $\\mu$, $D$ still contains $\\mu^2$. For an injective transformation the two events coincide and coverage stays exactly 95%. Squaring is not injective on $\\mathbb R$, so extra coverage is possible.",
+    "explanation": "If $\\mu\\in C$, then $\\mu^2\\in D$, so coverage is at least $95\\%$. The reverse can fail: when $C$ contains $-\\mu$ but not $\\mu$, $D$ still contains $\\mu^2$. For an injective transformation the two events coincide and coverage stays exactly $95\\%$. Squaring is not injective on $\\mathbb R$, so extra coverage is possible.",
     "objectiveIds": [
       "lo-statistics-confidence-intervals"
     ],
@@ -268,8 +268,8 @@ export default [
       "def-confidence-interval"
     ],
     "hints": [
-      "Compare the events that C covers μ and that D covers its square.",
-      "Can two different values of m produce the same square?"
+      "Compare the events that $C$ covers $\\mu$ and that $D$ covers its square.",
+      "Can two different values of $m$ produce the same square?"
     ],
     "familyId": "s3b-stat-squared-interval-image"
   },
@@ -279,15 +279,15 @@ export default [
     "subcategory": "Hypothesis testing",
     "difficulty": "easy",
     "questionType": "short_calculation",
-    "prompt": "Twenty independent tests are carried out, each with exact size 0.05, and all twenty null hypotheses are true. What is the probability of at least one rejection? Use $0.95^{20}\\approx0.358$.",
+    "prompt": "Twenty independent tests are carried out, each with exact size $0.05$, and all twenty null hypotheses are true. What is the probability of at least one rejection? Use $0.95^{20}\\approx0.358$.",
     "answers": [
-      "0.050",
-      "0.358",
-      "0.642",
-      "1.000"
+      "$0.050$",
+      "$0.358$",
+      "$0.642$",
+      "$1.000$"
     ],
     "correctAnswer": 2,
-    "explanation": "No test rejects with probability $0.95^{20}\\approx0.358$ by independence, so at least one rejects with probability about 0.642. Individual size control does not control the family-wise error rate. The union bound $20(0.05)=1$ is valid here but is not the exact probability; testing each at $0.05/20$ would guarantee at most 0.05.",
+    "explanation": "No test rejects with probability $0.95^{20}\\approx0.358$ by independence, so at least one rejects with probability about $0.642$. Individual size control does not control the family-wise error rate. The union bound $20(0.05)=1$ is valid here but is not the exact probability; testing each at $0.05/20$ would guarantee at most $0.05$.",
     "objectiveIds": [
       "lo-multiple-inference"
     ],
@@ -306,15 +306,15 @@ export default [
     "subcategory": "Hypothesis testing",
     "difficulty": "medium",
     "questionType": "short_calculation",
-    "prompt": "Observations are i.i.d. $N(\\mu,1)$. A test of $\\mu=0$ against $\\mu>0$ rejects when $\\sqrt n\\bar X>1.645$. Using $\\Phi(0.842)=0.80$, what is the smallest $n$ giving power at least 0.80 at $\\mu=0.5$?",
+    "prompt": "Observations are i.i.d. $N(\\mu,1)$. A test of $\\mu=0$ against $\\mu>0$ rejects when $\\sqrt n\\bar X>1.645$. Using $\\Phi(0.842)=0.80$, what is the smallest $n$ giving power at least $0.80$ at $\\mu=0.5$?",
     "answers": [
-      "11",
-      "25",
-      "32",
-      "7"
+      "$11$",
+      "$25$",
+      "$32$",
+      "$7$"
     ],
     "correctAnswer": 1,
-    "explanation": "At $\\mu=0.5$, $\\sqrt n\\bar X\\sim N(0.5\\sqrt n,1)$, so the power is $\\Phi(0.5\\sqrt n-1.645)$. It is at least 0.80 when $0.5\\sqrt n\\ge1.645+0.842=2.487$, giving $n\\ge(4.974)^2\\approx24.74$ and hence 25. Using only the critical value gives 11, which places the mean at the rejection boundary and yields power near one half.",
+    "explanation": "At $\\mu=0.5$, $\\sqrt n\\bar X\\sim N(0.5\\sqrt n,1)$, so the power is $\\Phi(0.5\\sqrt n-1.645)$. It is at least $0.80$ when $0.5\\sqrt n\\ge1.645+0.842=2.487$, giving $n\\ge(4.974)^2\\approx24.74$ and hence $25$. Using only the critical value gives $11$, which places the mean at the rejection boundary and yields power near one half.",
     "objectiveIds": [
       "lo-sample-size-planning",
       "lo-statistics-hypothesis-testing"
@@ -324,7 +324,7 @@ export default [
       "def-test-power"
     ],
     "hints": [
-      "Find the law of the test statistic at μ=0.5.",
+      "Find the law of the test statistic at $\\mu=0.5$.",
       "The shifted mean must exceed the critical value by enough to reach the required power."
     ],
     "familyId": "s3b-stat-power-sample-size"
@@ -335,7 +335,7 @@ export default [
     "subcategory": "Regression",
     "difficulty": "medium",
     "questionType": "short_calculation",
-    "prompt": "A line with intercept is fitted by least squares at $x=(0,1,2)$. Errors are independent with mean 0 and variance 1. At $x_0=3$, what are the variances of the fitted mean and of the error in predicting an independent new response with the same error variance?",
+    "prompt": "A line with intercept is fitted by least squares at $x=(0,1,2)$. Errors are independent with mean $0$ and variance $1$. At $x_0=3$, what are the variances of the fitted mean and of the error in predicting an independent new response with the same error variance?",
     "answers": [
       "$1/3$ and $4/3$",
       "$7/3$ and $7/3$",
@@ -343,7 +343,7 @@ export default [
       "$7/3$ and $10/3$"
     ],
     "correctAnswer": 3,
-    "explanation": "With $\\bar x=1$ and $\\sum_i(x_i-\\bar x)^2=2$, the fitted mean has variance $\\frac13+\\frac{(3-1)^2}2=\\frac73$. A new response has its own independent error, which adds 1 and gives $\\frac{10}3$. Using $\\frac13$ ignores uncertainty in the slope, which grows away from the centre of the design.",
+    "explanation": "With $\\bar x=1$ and $\\sum_i(x_i-\\bar x)^2=2$, the fitted mean has variance $\\frac13+\\frac{(3-1)^2}2=\\frac73$. A new response has its own independent error, which adds $1$ and gives $\\frac{10}3$. Using $\\frac13$ ignores uncertainty in the slope, which grows away from the centre of the design.",
     "objectiveIds": [
       "lo-regression-uncertainty-identification"
     ],
@@ -370,7 +370,7 @@ export default [
       "$1/2$"
     ],
     "correctAnswer": 0,
-    "explanation": "$\\operatorname{Cov}(W,Y)=2\\operatorname{Var}(X)=6$ and $\\operatorname{Var}(W)=3+1=4$, so the slope is $6/4=3/2$. Independent noise in the predictor inflates its variance without adding covariance with $Y$, which pulls the slope towards zero. More data of the same kind estimate $3/2$ more precisely; they do not recover 2.",
+    "explanation": "$\\operatorname{Cov}(W,Y)=2\\operatorname{Var}(X)=6$ and $\\operatorname{Var}(W)=3+1=4$, so the slope is $6/4=3/2$. Independent noise in the predictor inflates its variance without adding covariance with $Y$, which pulls the slope towards zero. More data of the same kind estimate $3/2$ more precisely; they do not recover $2$.",
     "objectiveIds": [
       "lo-regression-uncertainty-identification",
       "lo-statistics-regression"
@@ -391,7 +391,7 @@ export default [
     "subcategory": "Regression",
     "difficulty": "medium",
     "questionType": "implication",
-    "prompt": "Every observation belongs to group A or group B, and both groups occur. A least-squares model includes an intercept and indicators for both A and B. Which statement is correct?",
+    "prompt": "Every observation belongs to group $A$ or group $B$, and both groups occur. A least-squares model includes an intercept and indicators for both $A$ and $B$. Which statement is correct?",
     "answers": [
       "The coefficients and fitted values are both unique.",
       "Neither the coefficients nor the fitted values are unique.",
@@ -426,7 +426,7 @@ export default [
       "$3/4$"
     ],
     "correctAnswer": 3,
-    "explanation": "For $0\\le a\\le1$ the expected loss is $\\frac32(1-a)^2+\\frac12a^2$, with derivative $-3(1-a)+a$. It vanishes at $a=\\frac34$, and the second derivative is 4. In general the condition is $P(\\theta\\le a\\mid X)=\\frac3{3+1}$, a posterior quantile. Costlier underestimation pushes the report above the median $1/2$.",
+    "explanation": "For $0\\le a\\le1$ the expected loss is $\\frac32(1-a)^2+\\frac12a^2$, with derivative $-3(1-a)+a$. It vanishes at $a=\\frac34$, and the second derivative is $4$. In general the condition is $P(\\theta\\le a\\mid X)=\\frac3{3+1}$, a posterior quantile. Costlier underestimation pushes the report above the median $1/2$.",
     "objectiveIds": [
       "lo-statistics-bayesian-inference"
     ],
@@ -435,7 +435,7 @@ export default [
     ],
     "hints": [
       "Integrate the two loss pieces separately.",
-      "Balance the marginal cost of moving a up or down."
+      "Balance the marginal cost of moving $a$ up or down."
     ],
     "familyId": "s3b-stat-asymmetric-loss-quantile"
   },
@@ -461,7 +461,7 @@ export default [
       "result-improper-prior"
     ],
     "hints": [
-      "Multiply the prior by the likelihood of n successes.",
+      "Multiply the prior by the likelihood of $n$ successes.",
       "Check integrability near each endpoint."
     ],
     "familyId": "s3b-stat-improper-posterior"
@@ -480,7 +480,7 @@ export default [
       "$2$ and $4$"
     ],
     "correctAnswer": 0,
-    "explanation": "The variance of one observation is $\\int_{-\\infty}^{\\infty}\\frac{x^2}2e^{-|x|}dx=\\int_0^\\infty x^2e^{-x}dx=2$, so the CLT gives limiting variance 2 for the mean. At the centre $f(\\theta)=\\frac12$, so the median has $\\frac1{4(1/4)}=1$. The median is asymptotically more efficient here, whereas for normal data the mean is.",
+    "explanation": "The variance of one observation is $\\int_{-\\infty}^{\\infty}\\frac{x^2}2e^{-|x|}\\,dx=\\int_0^\\infty x^2e^{-x}\\,dx=2$, so the CLT gives limiting variance $2$ for the mean. At the centre $f(\\theta)=\\frac12$, so the median has $\\frac1{4(1/4)}=1$. The median is asymptotically more efficient here, whereas for normal data the mean is.",
     "objectiveIds": [
       "lo-asymptotic-comparison"
     ],
@@ -508,7 +508,7 @@ export default [
       "$N(0,1)$ and the point mass at $0$"
     ],
     "correctAnswer": 2,
-    "explanation": "At $\\theta=0$, $P(|\\bar X_n|>n^{-1/4})=P(|Z|>n^{1/4})\\to0$ for standard normal $Z$, so $T_n=0$ with probability tending to one and the limit is the point mass at 0. At $\\theta=1$, $\\bar X_n\\to1$ in probability while the threshold tends to 0, so $T_n=\\bar X_n$ with probability tending to one and the limit is $N(0,1)$. The pointwise gain at 0 is not uniform near 0, so it does not make $T_n$ a better estimator overall.",
+    "explanation": "At $\\theta=0$, $P(|\\bar X_n|>n^{-1/4})=P(|Z|>n^{1/4})\\to0$ for standard normal $Z$, so $T_n=0$ with probability tending to one and the limit is the point mass at $0$. At $\\theta=1$, $\\bar X_n\\to1$ in probability while the threshold tends to $0$, so $T_n=\\bar X_n$ with probability tending to one and the limit is $N(0,1)$. The pointwise gain at $0$ is not uniform near $0$, so it does not make $T_n$ a better estimator overall.",
     "objectiveIds": [
       "lo-asymptotic-comparison"
     ],
@@ -517,7 +517,7 @@ export default [
       "def-convergence-distribution"
     ],
     "hints": [
-      "Compare the threshold with the typical size of the sample mean at each θ.",
+      "Compare the threshold with the typical size of the sample mean at each $\\theta$.",
       "Decide which branch is used with probability tending to one."
     ],
     "familyId": "s3b-stat-thresholded-mean"
@@ -536,7 +536,7 @@ export default [
       "$\\frac12\\delta_0+\\frac12\\chi^2_1$"
     ],
     "correctAnswer": 1,
-    "explanation": "The unrestricted model has three free parameters and the null has one common rate. The degrees of freedom are the difference, $3-1=2$. The null rate is an interior point of the parameter space, so the boundary mixture $\\frac12\\delta_0+\\frac12\\chi^2_1$ does not arise. Counting parameters under the null alone would give 1, and under the full model 3.",
+    "explanation": "The unrestricted model has three free parameters and the null has one common rate. The degrees of freedom are the difference, $3-1=2$. The null rate is an interior point of the parameter space, so the boundary mixture $\\frac12\\delta_0+\\frac12\\chi^2_1$ does not arise. Counting parameters under the null alone would give $1$, and under the full model $3$.",
     "objectiveIds": [
       "lo-asymptotic-comparison",
       "lo-statistics-hypothesis-testing"

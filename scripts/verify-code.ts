@@ -7,6 +7,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import programming from '../src/features/quick-practice/data/bank/programming';
 import { textSegments } from '../src/components/textSegments';
+import { plainAnswer } from './answer-text';
 
 const snippet = (id: string) => {
   const q = programming.find(q => q.id === id);
@@ -23,7 +24,7 @@ function run(command: string, args: string[]) {
 }
 function checkOutput(id: string, output: string) {
   const { q } = snippet(id);
-  assert.deepEqual(q.answers.flatMap((a, i) => a === output.trim() ? [i] : []), [q.correctAnswer], id);
+  assert.deepEqual(q.answers.flatMap((a, i) => plainAnswer(a) === output.trim() ? [i] : []), [q.correctAnswer], id);
 }
 
 const pythonOutputs = [

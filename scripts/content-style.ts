@@ -18,6 +18,7 @@ export const britishForms: Record<string, string> = {
 export function americanProseWords(text: string, preservedNames: readonly string[] = []): string[] {
   // Delimiters match MathText. Never change notation or TeX command names.
   let prose = textSegments(text).filter(s => s.kind === 'text').map(s => s.text).join(' ')
+    .replace(/`[^`\n]+`/g, ' ')
     .replace(/\$\$[\s\S]*?\$\$|\$[^$]*\$|\\\([\s\S]*?\\\)|\\\[[\s\S]*?\\\]/g, ' ');
   // Exact exemptions for proper names/source quotations must be documented by callers.
   for (const name of preservedNames) prose = prose.replaceAll(name, '');

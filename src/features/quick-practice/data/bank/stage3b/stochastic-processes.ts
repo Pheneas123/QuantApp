@@ -7,7 +7,7 @@ export default [
     "subcategory": "Random walks",
     "difficulty": "medium",
     "questionType": "short_calculation",
-    "prompt": "A walk starts at 1 and moves $+1$ with probability $2/3$ and $-1$ with probability $1/3$, independently at each step. It stops on reaching 0 or 3. What is the probability that it stops at 3?",
+    "prompt": "A walk starts at $1$ and moves $+1$ with probability $2/3$ and $-1$ with probability $1/3$, independently at each step. It stops on reaching $0$ or $3$. What is the probability that it stops at $3$?",
     "answers": [
       "$4/7$",
       "$1/3$",
@@ -34,7 +34,7 @@ export default [
     "subcategory": "Random walks",
     "difficulty": "easy",
     "questionType": "short_calculation",
-    "prompt": "A simple symmetric random walk starts at 2 and stops on first reaching 0 or 5. What is the expected number of steps?",
+    "prompt": "A simple symmetric random walk starts at $2$ and stops on first reaching $0$ or $5$. What is the expected number of steps?",
     "answers": [
       "$5$",
       "$6$",
@@ -69,7 +69,7 @@ export default [
       "$1/4$"
     ],
     "correctAnswer": 2,
-    "explanation": "Reflecting a path after its first visit to 2 pairs paths that end below 2 with paths that end above 2. Therefore the probability is $P(S_4\\ge2)+P(S_4>2)=\\frac5{16}+\\frac1{16}=\\frac38$. Doubling $P(S_4\\ge2)$ gives $5/8$ and counts paths ending exactly at 2 twice; unlike Brownian motion, the walk has positive probability of ending at the level.",
+    "explanation": "Reflecting a path after its first visit to $2$ pairs paths that end below $2$ with paths that end above $2$. Therefore the probability is $P(S_4\\ge2)+P(S_4>2)=\\frac5{16}+\\frac1{16}=\\frac38$. Doubling $P(S_4\\ge2)$ gives $5/8$ and counts paths ending exactly at $2$ twice; unlike Brownian motion, the walk has positive probability of ending at the level.",
     "objectiveIds": [
       "lo-random-walk-ruin-maximum"
     ],
@@ -77,8 +77,8 @@ export default [
       "result-walk-reflection"
     ],
     "hints": [
-      "Split paths that reach 2 according to where they end.",
-      "Paths ending exactly at 2 have no separate mirror image."
+      "Split paths that reach $2$ according to where they end.",
+      "Paths ending exactly at $2$ have no separate mirror image."
     ],
     "familyId": "s3b-process-discrete-walk-maximum"
   },
@@ -96,7 +96,7 @@ export default [
       "$T_a$ has the law of $a^2T_1$"
     ],
     "correctAnswer": 3,
-    "explanation": "The process $B_s=a^{-1}W_{a^2s}$ is again standard Brownian motion. It reaches 1 at time $s$ exactly when $W$ reaches $a$ at time $a^2s$, so $T_a=a^2T_1^B$, where $T_1^B$ has the law of $T_1$. Doubling the distance therefore multiplies typical hitting times by four, not by two.",
+    "explanation": "The process $B_s=a^{-1}W_{a^2s}$ is again standard Brownian motion. It reaches $1$ at time $s$ exactly when $W$ reaches $a$ at time $a^2s$, so $T_a=a^2T_1^B$, where $T_1^B$ has the law of $T_1$. Doubling the distance therefore multiplies typical hitting times by four, not by two.",
     "objectiveIds": [
       "lo-brownian-scaling-exit"
     ],
@@ -104,7 +104,7 @@ export default [
       "result-brownian-scaling"
     ],
     "hints": [
-      "Rescale space so that the level a becomes 1.",
+      "Rescale space so that the level a becomes $1$.",
       "Find the change of time that restores unit variance per unit time."
     ],
     "familyId": "s3b-process-hitting-time-scaling"
@@ -142,7 +142,7 @@ export default [
     "subcategory": "Brownian motion",
     "difficulty": "medium",
     "questionType": "short_calculation",
-    "prompt": "Let $\\tau$ be the first time standard Brownian motion from 0 leaves $(-1,2)$. What is $(P(W_\\tau=2),E[\\tau])$?",
+    "prompt": "Let $\\tau$ be the first time standard Brownian motion from $0$ leaves $(-1,2)$. What is $(P(W_\\tau=2),E[\\tau])$?",
     "answers": [
       "$(1/2,2)$",
       "$(1/3,2)$",
@@ -159,8 +159,8 @@ export default [
       "result-brownian-exit"
     ],
     "hints": [
-      "Use the martingale W first.",
-      "Then use W squared minus time."
+      "Use the martingale $W$ first.",
+      "Then use $W$ squared minus time."
     ],
     "familyId": "s3b-process-two-sided-exit"
   },
@@ -213,7 +213,7 @@ export default [
       "result-brownian-bridge"
     ],
     "hints": [
-      "Expand the variance with the covariance min(s,t).",
+      "Expand the variance with the covariance $\\min(s,t)$.",
       "For jointly Gaussian families, which computation decides independence?"
     ],
     "familyId": "s3b-process-bridge-independence"
@@ -224,7 +224,7 @@ export default [
     "subcategory": "Birth-death processes",
     "difficulty": "medium",
     "questionType": "short_calculation",
-    "prompt": "A birth–death chain on $\\mathbb N_0$ has birth rate 2 in every state and death rate 3 in every state $n\\ge1$. Under its stationary law $\\pi$, what are $\\pi_0$ and the mean state?",
+    "prompt": "A birth–death chain on $\\mathbb N_0$ has birth rate $2$ in every state and death rate $3$ in every state $n\\ge1$. Under its stationary law $\\pi$, what are $\\pi_0$ and the mean state?",
     "answers": [
       "$1/3$ and $2$",
       "$2/3$ and $2$",
@@ -232,7 +232,7 @@ export default [
       "$1/2$ and $1$"
     ],
     "correctAnswer": 0,
-    "explanation": "Local balance gives $2\\pi_n=3\\pi_{n+1}$, so $\\pi_n=\\pi_0(2/3)^n$. Normalising gives $\\pi_0=1-\\frac23=\\frac13$. The mean of this geometric law is $\\frac{2/3}{1-2/3}=2$. The utilisation $2/3$ is the probability of being above 0, not of being at 0, and not the mean.",
+    "explanation": "Local balance gives $2\\pi_n=3\\pi_{n+1}$, so $\\pi_n=\\pi_0(2/3)^n$. Normalising gives $\\pi_0=1-\\frac23=\\frac13$. The mean of this geometric law is $\\frac{2/3}{1-2/3}=2$. The utilisation $2/3$ is the probability of being above $0$, not of being at $0$, and not the mean.",
     "objectiveIds": [
       "lo-stochastic-processes-birth-death-processes"
     ],
@@ -251,7 +251,7 @@ export default [
     "subcategory": "Birth-death processes",
     "difficulty": "medium",
     "questionType": "short_calculation",
-    "prompt": "A birth–death chain has birth rate 1 in every state and death rate 3 in every state $n\\ge1$. Starting from 1, the expected time $h$ to first reach 0 is finite. What is $h$?",
+    "prompt": "A birth–death chain has birth rate $1$ in every state and death rate $3$ in every state $n\\ge1$. Starting from $1$, the expected time $h$ to first reach $0$ is finite. What is $h$?",
     "answers": [
       "$1/3$",
       "$1/4$",
@@ -259,7 +259,7 @@ export default [
       "$1$"
     ],
     "correctAnswer": 2,
-    "explanation": "From 1 the mean holding time is $\\frac1{1+3}=\\frac14$. With probability $\\frac14$ the chain moves to 2, and it must then descend one level twice, taking $2h$ on average because the rates do not depend on the level. Hence $h=\\frac14+\\frac14(2h)$, so $h=\\frac12$. This equals $\\frac1{3-1}$; the value $\\frac13$ ignores births.",
+    "explanation": "From $1$ the mean holding time is $\\frac1{1+3}=\\frac14$. With probability $\\frac14$ the chain moves to $2$, and it must then descend one level twice, taking $2h$ on average because the rates do not depend on the level. Hence $h=\\frac14+\\frac14(2h)$, so $h=\\frac12$. This equals $\\frac1{3-1}$; the value $\\frac13$ ignores births.",
     "objectiveIds": [
       "lo-birth-death-hitting"
     ],
@@ -267,8 +267,8 @@ export default [
       "result-birth-death-hitting"
     ],
     "hints": [
-      "Condition on the first jump out of state 1.",
-      "From 2, two successive one-level descents are needed."
+      "Condition on the first jump out of state $1$.",
+      "From $2$, two successive one-level descents are needed."
     ],
     "familyId": "s3b-process-time-to-empty"
   },
@@ -278,7 +278,7 @@ export default [
     "subcategory": "Birth-death processes",
     "difficulty": "medium",
     "questionType": "short_calculation",
-    "prompt": "In a population each individual independently gives birth at rate 2 and dies at rate 1. The population starts with 3 individuals. What is the probability that it eventually dies out?",
+    "prompt": "In a population each individual independently gives birth at rate $2$ and dies at rate $1$. The population starts with $3$ individuals. What is the probability that it eventually dies out?",
     "answers": [
       "$1/2$",
       "$1/8$",
@@ -286,7 +286,7 @@ export default [
       "$0$"
     ],
     "correctAnswer": 1,
-    "explanation": "With $n$ individuals the total rates are $2n$ and $n$, so each jump is up with probability $\\frac23$ and down with probability $\\frac13$, whatever $n\\ge1$ is. If $x$ is the extinction probability from one individual, then $x=\\frac13+\\frac23x^2$, with roots 1 and $\\frac12$. Upward drift selects the smaller root. Independent family lines give $x^3=\\frac18$.",
+    "explanation": "With $n$ individuals the total rates are $2n$ and $n$, so each jump is up with probability $\\frac23$ and down with probability $\\frac13$, whatever $n\\ge1$ is. If $x$ is the extinction probability from one individual, then $x=\\frac13+\\frac23x^2$, with roots $1$ and $\\frac12$. Upward drift selects the smaller root. Independent family lines give $x^3=\\frac18$.",
     "objectiveIds": [
       "lo-birth-death-hitting"
     ],
@@ -305,7 +305,7 @@ export default [
     "subcategory": "Levy processes",
     "difficulty": "easy",
     "questionType": "short_calculation",
-    "prompt": "Let $W$ be standard Brownian motion and $N$ an independent Poisson process of rate 4. For $X_t=2t+3W_t+N_t$, what are $E[X_t]$ and $\\operatorname{Var}(X_t)$?",
+    "prompt": "Let $W$ be standard Brownian motion and $N$ an independent Poisson process of rate $4$. For $X_t=2t+3W_t+N_t$, what are $E[X_t]$ and $\\operatorname{Var}(X_t)$?",
     "answers": [
       "$2t$ and $13t$",
       "$6t$ and $7t$",
@@ -335,8 +335,8 @@ export default [
     "prompt": "Can a Lévy process $X$ with $X_0=0$ have $X_1$ uniform on $[0,1]$?",
     "answers": [
       "Yes, by taking independent uniform increments.",
-      "No: a sum of $n$ bounded i.i.d. increments has variance tending to 0 as $n$ grows.",
-      "Yes, because every law is the law of some Lévy process at time 1.",
+      "No: a sum of $n$ bounded i.i.d. increments has variance tending to $0$ as $n$ grows.",
+      "Yes, because every law is the law of some Lévy process at time $1$.",
       "No, because $X_1$ must be normal or Poisson."
     ],
     "correctAnswer": 1,
@@ -348,7 +348,7 @@ export default [
       "result-infinite-divisibility"
     ],
     "hints": [
-      "Write X at time 1 as a sum of n i.i.d. increments.",
+      "Write $X$ at time $1$ as a sum of $n$ i.i.d. increments.",
       "What bound must each increment satisfy if the sum is bounded?"
     ],
     "familyId": "s3b-process-bounded-increment-law"
@@ -359,7 +359,7 @@ export default [
     "subcategory": "Levy processes",
     "difficulty": "medium",
     "questionType": "implication",
-    "prompt": "Let $W$ be standard Brownian motion and $N$ an independent Poisson process of rate 2. For $X_t=W_{N_t}$, which statement is correct?",
+    "prompt": "Let $W$ be standard Brownian motion and $N$ an independent Poisson process of rate $2$. For $X_t=W_{N_t}$, which statement is correct?",
     "answers": [
       "$X$ has continuous paths.",
       "$X_1\\sim N(0,2)$.",
@@ -367,7 +367,7 @@ export default [
       "$P(X_1=0)=0$."
     ],
     "correctAnswer": 2,
-    "explanation": "Between Poisson events $X$ is constant, and at each event it jumps by an independent $N(0,1)$ increment, so $X$ is a compound Poisson process. The event $X_1=0$ has probability $P(N_1=0)=e^{-2}$, because any positive number of normal jumps has a continuous sum. Although $\\operatorname{Var}(X_1)=E[N_1]=2$, the law is a mixture with an atom at 0, not $N(0,2)$.",
+    "explanation": "Between Poisson events $X$ is constant, and at each event it jumps by an independent $N(0,1)$ increment, so $X$ is a compound Poisson process. The event $X_1=0$ has probability $P(N_1=0)=e^{-2}$, because any positive number of normal jumps has a continuous sum. Although $\\operatorname{Var}(X_1)=E[N_1]=2$, the law is a mixture with an atom at $0$, not $N(0,2)$.",
     "objectiveIds": [
       "lo-stochastic-processes-levy-processes"
     ],
@@ -376,7 +376,7 @@ export default [
     ],
     "hints": [
       "Describe the path between consecutive Poisson events.",
-      "Condition on the number of events by time 1."
+      "Condition on the number of events by time $1$."
     ],
     "familyId": "s3b-process-brownian-at-poisson-times"
   },
@@ -386,7 +386,7 @@ export default [
     "subcategory": "Poisson processes",
     "difficulty": "medium",
     "questionType": "short_calculation",
-    "prompt": "Independent Poisson processes of type A and type B events have rates 2 and 3. What is the probability that exactly two type A events occur before the first type B event?",
+    "prompt": "Independent Poisson processes of type $A$ and type $B$ events have rates $2$ and $3$. What is the probability that exactly two type $A$ events occur before the first type $B$ event?",
     "answers": [
       "$12/125$",
       "$4/25$",
@@ -394,7 +394,7 @@ export default [
       "$36/125$"
     ],
     "correctAnswer": 0,
-    "explanation": "In the merged process of rate 5, each event is independently of type A with probability $\\frac25$ and of type B with probability $\\frac35$. The required order is A, A, B, with probability $(\\frac25)^2\\cdot\\frac35=\\frac{12}{125}$. The value $\\frac4{25}$ is the probability of at least two type A events before the first B.",
+    "explanation": "In the merged process of rate $5$, each event is independently of type $A$ with probability $\\frac25$ and of type $B$ with probability $\\frac35$. The required order is $A$, $A$, $B$, with probability $(\\frac25)^2\\cdot\\frac35=\\frac{12}{125}$. The value $\\frac4{25}$ is the probability of at least two type $A$ events before the first $B$.",
     "objectiveIds": [
       "lo-poisson-superposition-inspection"
     ],
@@ -413,7 +413,7 @@ export default [
     "subcategory": "Poisson processes",
     "difficulty": "hard",
     "questionType": "implication",
-    "prompt": "Events follow a rate-$\\lambda$ Poisson process. At a fixed time $t$, let $L_t$ be the length of the interval between the last event before $t$ (or time 0 if there is none) and the next event after $t$. What is $\\lim_{t\\to\\infty}E[L_t]$?",
+    "prompt": "Events follow a rate-$\\lambda$ Poisson process. At a fixed time $t$, let $L_t$ be the length of the interval between the last event before $t$ (or time $0$ if there is none) and the next event after $t$. What is $\\lim_{t\\to\\infty}E[L_t]$?",
     "answers": [
       "$1/\\lambda$",
       "$1/(2\\lambda)$",
@@ -421,7 +421,7 @@ export default [
       "$2/\\lambda$"
     ],
     "correctAnswer": 3,
-    "explanation": "By independent increments the time from $t$ to the next event is $\\operatorname{Exp}(\\lambda)$, with mean $1/\\lambda$. Looking back, the time since the last event exceeds $s<t$ exactly when there is no event in $(t-s,t]$, which has probability $e^{-\\lambda s}$, so its mean is $\\int_0^te^{-\\lambda s}ds=\\frac{1-e^{-\\lambda t}}\\lambda$. The sum tends to $\\frac2\\lambda$. A fixed time is more likely to fall in a long gap, so the covering gap is longer on average than a typical one.",
+    "explanation": "By independent increments the time from $t$ to the next event is $\\operatorname{Exp}(\\lambda)$, with mean $1/\\lambda$. Looking back, the time since the last event exceeds $s<t$ exactly when there is no event in $(t-s,t]$, which has probability $e^{-\\lambda s}$, so its mean is $\\int_0^te^{-\\lambda s}\\,ds=\\frac{1-e^{-\\lambda t}}\\lambda$. The sum tends to $\\frac2\\lambda$. A fixed time is more likely to fall in a long gap, so the covering gap is longer on average than a typical one.",
     "objectiveIds": [
       "lo-poisson-superposition-inspection"
     ],
@@ -429,7 +429,7 @@ export default [
       "result-poisson-inspection"
     ],
     "hints": [
-      "Split the interval at time t.",
+      "Split the interval at time $t$.",
       "Compute the backward part from the probability of no recent event."
     ],
     "familyId": "s3b-process-interval-around-inspection"
@@ -467,7 +467,7 @@ export default [
     "subcategory": "Filtrations",
     "difficulty": "medium",
     "questionType": "implication",
-    "prompt": "Let $S$ be a simple symmetric walk from 0 and $\\mathcal G_n=\\sigma(|S_1|,\\ldots,|S_n|)$. Which statement about $S$ and $\\mathcal G$ is correct for $n\\ge1$?",
+    "prompt": "Let $S$ be a simple symmetric walk from $0$ and $\\mathcal G_n=\\sigma(|S_1|,\\ldots,|S_n|)$. Which statement about $S$ and $\\mathcal G$ is correct for $n\\ge1$?",
     "answers": [
       "$S_n$ is $\\mathcal G_n$-measurable.",
       "$|S_n|$ is not $\\mathcal G_n$-measurable.",
@@ -475,7 +475,7 @@ export default [
       "$E[S_n\\mid\\mathcal G_n]=|S_n|$."
     ],
     "correctAnswer": 2,
-    "explanation": "The paths $S$ and $-S$ have the same law and produce the same absolute values. Hence $E[S_n\\mid\\mathcal G_n]=E[-S_n\\mid\\mathcal G_n]$, so the conditional mean is 0. If $S_n$ were $\\mathcal G_n$-measurable it would equal its conditional mean and vanish almost surely. That is false: $P(S_1=\\pm1)=1$, and $P(S_n\\ne0)>0$ for every $n\\ge1$. The smaller filtration records distance but never the sign.",
+    "explanation": "The paths $S$ and $-S$ have the same law and produce the same absolute values. Hence $E[S_n\\mid\\mathcal G_n]=E[-S_n\\mid\\mathcal G_n]$, so the conditional mean is $0$. If $S_n$ were $\\mathcal G_n$-measurable it would equal its conditional mean and vanish almost surely. That is false: $P(S_1=\\pm1)=1$, and $P(S_n\\ne0)>0$ for every $n\\ge1$. The smaller filtration records distance but never the sign.",
     "objectiveIds": [
       "lo-stochastic-processes-filtrations"
     ],
@@ -495,7 +495,7 @@ export default [
     "subcategory": "Markov chains",
     "difficulty": "medium",
     "questionType": "short_calculation",
-    "prompt": "Vertices A, B, C form a triangle and vertex D is joined only to A. A walker moves at each step to a uniformly chosen neighbour. Starting from D, what is the expected number of steps to first return to D?",
+    "prompt": "Vertices $A$, $B$, $C$ form a triangle and vertex $D$ is joined only to $A$. A walker moves at each step to a uniformly chosen neighbour. Starting from $D$, what is the expected number of steps to first return to $D$?",
     "answers": [
       "$4$",
       "$8$",
@@ -503,7 +503,7 @@ export default [
       "$2$"
     ],
     "correctAnswer": 1,
-    "explanation": "For a random walk on a connected graph, the stationary probability of a vertex is its degree divided by the sum of degrees. The degrees of A, B, C, D are 3, 2, 2, 1, with sum 8, so $\\pi_D=\\frac18$. For an irreducible finite chain the expected return time to a state is $1/\\pi$, giving 8. A uniform stationary law would give 4, but it is not stationary because the degrees differ.",
+    "explanation": "For a random walk on a connected graph, the stationary probability of a vertex is its degree divided by the sum of degrees. The degrees of $A$, $B$, $C$, $D$ are $3$, $2$, $2$, $1$, with sum $8$, so $\\pi_D=\\frac18$. For an irreducible finite chain the expected return time to a state is $1/\\pi$, giving $8$. A uniform stationary law would give $4$, but it is not stationary because the degrees differ.",
     "objectiveIds": [
       "lo-stochastic-processes-markov-chains"
     ],
@@ -522,7 +522,7 @@ export default [
     "subcategory": "Continuous-time Markov chains",
     "difficulty": "medium",
     "questionType": "implication",
-    "prompt": "A two-state chain leaves state 0 at rate 1 and state 1 at rate 4, always jumping to the other state. In the long run, what fraction of time and what fraction of visits belong to state 0?",
+    "prompt": "A two-state chain leaves state $0$ at rate $1$ and state $1$ at rate $4$, always jumping to the other state. In the long run, what fraction of time and what fraction of visits belong to state $0$?",
     "answers": [
       "$4/5$ of the time and $1/2$ of the visits",
       "$1/2$ of the time and $1/2$ of the visits",
@@ -530,7 +530,7 @@ export default [
       "$4/5$ of the time and $4/5$ of the visits"
     ],
     "correctAnswer": 0,
-    "explanation": "Visits alternate, so half of them are to state 0. The mean stay is 1 in state 0 and $\\frac14$ in state 1, so the fraction of time in state 0 is $\\frac1{1+1/4}=\\frac45$. The stationary law of the chain weights the visit frequencies by mean holding times. It differs from the stationary law of the jump chain whenever the exit rates differ.",
+    "explanation": "Visits alternate, so half of them are to state $0$. The mean stay is $1$ in state $0$ and $\\frac14$ in state $1$, so the fraction of time in state $0$ is $\\frac1{1+1/4}=\\frac45$. The stationary law of the chain weights the visit frequencies by mean holding times. It differs from the stationary law of the jump chain whenever the exit rates differ.",
     "objectiveIds": [
       "lo-stochastic-processes-continuous-time-markov-chains"
     ],

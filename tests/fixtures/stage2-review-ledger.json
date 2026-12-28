@@ -11,25 +11,25 @@
     "choices": [
       {
         "canonicalIndex": 0,
-        "answer": "1/5",
+        "answer": "$1/5$",
         "accepted": true,
         "review": "The likelihood of this ordered pair is $(4/5)(1/5)=4/25$ with the condition and $(1/5)(4/5)=4/25$ without it. Equal likelihoods leave the prior unchanged. Conditional independence justifies multiplying within each status; it does not make the tests independent marginally."
       },
       {
         "canonicalIndex": 1,
-        "answer": "1/2",
+        "answer": "$1/2$",
         "accepted": false,
         "review": "Equal likelihoods do not replace the prior by one half."
       },
       {
         "canonicalIndex": 2,
-        "answer": "4/5",
+        "answer": "$4/5$",
         "accepted": false,
         "review": "Sensitivity is not the posterior."
       },
       {
         "canonicalIndex": 3,
-        "answer": "1/17",
+        "answer": "$1/17$",
         "accepted": false,
         "review": "This is the one-negative-test posterior, omitting the positive signal."
       }
@@ -300,25 +300,25 @@
     "choices": [
       {
         "canonicalIndex": 0,
-        "answer": "9/25",
+        "answer": "$9/25$",
         "accepted": true,
         "review": "Conditioning independent Poisson counts on their total yields Binomial(2,2/5) for X. Thus both events being assigned to Y has probability (3/5)²=9/25. The rates determine a share; they are not the conditional count itself."
       },
       {
         "canonicalIndex": 1,
-        "answer": "3/5",
+        "answer": "$3/5$",
         "accepted": false,
         "review": "Gives a single allocation to Y rather than two allocations."
       },
       {
         "canonicalIndex": 2,
-        "answer": "4/25",
+        "answer": "$4/25$",
         "accepted": false,
         "review": "Gives the conditional all-X probability rather than zero-X probability."
       },
       {
         "canonicalIndex": 3,
-        "answer": "9/50",
+        "answer": "$9/50$",
         "accepted": false,
         "review": "Divides the correct conditional probability by an extra two."
       }
@@ -372,25 +372,25 @@
     "choices": [
       {
         "canonicalIndex": 1,
-        "answer": "1/12",
+        "answer": "$1/12$",
         "accepted": true,
         "review": "The conditional red probabilities are 5/10, 4/9 and 3/8; their product is 1/12. Using (1/2)³ incorrectly treats successive draws as independent. Equivalently, choose(5,3)/choose(10,3)=10/120."
       },
       {
         "canonicalIndex": 2,
-        "answer": "1/8",
+        "answer": "$1/8$",
         "accepted": false,
         "review": "Treats the three draws as independent with replacement."
       },
       {
         "canonicalIndex": 3,
-        "answer": "3/10",
+        "answer": "$3/10$",
         "accepted": false,
         "review": "Uses the sample-size fraction rather than a success-event probability."
       },
       {
         "canonicalIndex": 0,
-        "answer": "1/6",
+        "answer": "$1/6$",
         "accepted": false,
         "review": "Miscounts ordered samples or the changing denominators."
       }
@@ -444,25 +444,25 @@
     "choices": [
       {
         "canonicalIndex": 2,
-        "answer": "61/25",
+        "answer": "$61/25$",
         "accepted": true,
         "review": "Let I_j indicate that label j appears. Its absence probability is (4/5)³, so E[sum I_j]=5(1−(4/5)³)=61/25. The indicators are dependent, but linearity of expectation does not require their independence."
       },
       {
         "canonicalIndex": 3,
-        "answer": "3",
+        "answer": "$3$",
         "accepted": false,
         "review": "Counts all draws as distinct despite collisions."
       },
       {
         "canonicalIndex": 0,
-        "answer": "9/5",
+        "answer": "$9/5$",
         "accepted": false,
         "review": "Computes expected distinct labels after only two draws."
       },
       {
         "canonicalIndex": 1,
-        "answer": "64/25",
+        "answer": "$64/25$",
         "accepted": false,
         "review": "Counts expected missing labels instead of observed labels."
       }
@@ -745,13 +745,13 @@
       },
       {
         "canonicalIndex": 0,
-        "answer": "The average has variance 1/n and therefore tends to zero.",
+        "answer": "The average has variance $1/n$ and therefore tends to zero.",
         "accepted": false,
         "review": "Cauchy variance does not exist."
       },
       {
         "canonicalIndex": 1,
-        "answer": "The average is exactly normal for n≥2.",
+        "answer": "The average is exactly normal for $n\\ge2$.",
         "accepted": false,
         "review": "A finite independent Cauchy sum is not normal."
       }
@@ -806,25 +806,25 @@
     "choices": [
       {
         "canonicalIndex": 3,
-        "answer": "0.0228",
+        "answer": "$0.0228$",
         "accepted": true,
         "review": "The mean is 200 and standard deviation sqrt(400×1/2×1/2)=10. The threshold has z-score 2, giving upper tail 1−Φ(2)=0.0228. This is an approximation, not an exact binomial identity; the variance is not the standard deviation."
       },
       {
         "canonicalIndex": 0,
-        "answer": "0.9772",
+        "answer": "$0.9772$",
         "accepted": false,
         "review": "Uses the lower normal tail."
       },
       {
         "canonicalIndex": 1,
-        "answer": "0.1587",
+        "answer": "$0.1587$",
         "accepted": false,
         "review": "Uses the tail at z=1 rather than z=2."
       },
       {
         "canonicalIndex": 2,
-        "answer": "0.5",
+        "answer": "$0.5$",
         "accepted": false,
         "review": "Ignores how far the threshold is above the mean."
       }
@@ -878,25 +878,25 @@
     "choices": [
       {
         "canonicalIndex": 0,
-        "answer": "185",
+        "answer": "$185$",
         "accepted": true,
         "review": "We need exp(−0.02n)≤1/40, or n≥log(40)/0.02≈184.44395. Rounding up gives 185. Dropping the two-sided factor or rounding down fails the requested guarantee."
       },
       {
         "canonicalIndex": 1,
-        "answer": "184",
+        "answer": "$184$",
         "accepted": false,
         "review": "Rounding down fails the upper-bound guarantee."
       },
       {
         "canonicalIndex": 2,
-        "answer": "92",
+        "answer": "$92$",
         "accepted": false,
         "review": "Loses the factor in the exponent/sample-size calculation."
       },
       {
         "canonicalIndex": 3,
-        "answer": "370",
+        "answer": "$370$",
         "accepted": false,
         "review": "Adds an unnecessary extra factor of two."
       }
@@ -1024,25 +1024,25 @@
     "choices": [
       {
         "canonicalIndex": 2,
-        "answer": "4",
+        "answer": "$4$",
         "accepted": true,
         "review": "The sample information for μ is 36/9=4. For g(μ)=μ² the bound is [g′(μ)]²/I_n=(2μ)²/4, giving 4 at μ=2. The bound need not be attained; unbiasedness for μ² does not turn it into the mean-estimation bound 1/I_n."
       },
       {
         "canonicalIndex": 3,
-        "answer": "1/4",
+        "answer": "$1/4$",
         "accepted": false,
         "review": "Uses the mean-estimation bound without the derivative of μ²."
       },
       {
         "canonicalIndex": 0,
-        "answer": "1",
+        "answer": "$1$",
         "accepted": false,
         "review": "Loses the square of the estimand derivative."
       },
       {
         "canonicalIndex": 1,
-        "answer": "16",
+        "answer": "$16$",
         "accepted": false,
         "review": "Uses the derivative squared but omits sample information."
       }
@@ -1098,25 +1098,25 @@
     "choices": [
       {
         "canonicalIndex": 3,
-        "answer": "4/5",
+        "answer": "$4/5$",
         "accepted": true,
         "review": "MSE(aZ)=a²+4(a−1)²=5a²−8a+4. Its derivative vanishes at a=4/5 and its second derivative is positive. This is a pointwise oracle calculation, not a rule usable without knowing θ; unbiasedness is not a requirement here."
       },
       {
         "canonicalIndex": 0,
-        "answer": "1",
+        "answer": "$1$",
         "accepted": false,
         "review": "Restricts to unbiased estimators although bias is allowed."
       },
       {
         "canonicalIndex": 1,
-        "answer": "1/2",
+        "answer": "$1/2$",
         "accepted": false,
         "review": "Does not solve the derivative of this pointwise risk."
       },
       {
         "canonicalIndex": 2,
-        "answer": "2/5",
+        "answer": "$2/5$",
         "accepted": false,
         "review": "Reverses the relative variance and squared-signal weighting."
       }
@@ -1242,25 +1242,25 @@
     "choices": [
       {
         "canonicalIndex": 1,
-        "answer": "1",
+        "answer": "$1$",
         "accepted": true,
         "review": "Maximising the likelihood minimises (2−μ)²+(3−μ)². Its unconstrained minimiser is 2.5; on [0,1] the loss decreases up to the right boundary, so the constrained estimate is 1. A score root outside the parameter space is not an admissible MLE."
       },
       {
         "canonicalIndex": 2,
-        "answer": "2.5",
+        "answer": "$2.5$",
         "accepted": false,
         "review": "The unconstrained mean is outside the parameter space."
       },
       {
         "canonicalIndex": 3,
-        "answer": "0",
+        "answer": "$0$",
         "accepted": false,
         "review": "Chooses the wrong boundary for a decreasing loss."
       },
       {
         "canonicalIndex": 0,
-        "answer": "1.25",
+        "answer": "$1.25$",
         "accepted": false,
         "review": "The proposed estimate is outside the feasible interval."
       }
@@ -1460,25 +1460,25 @@
     "choices": [
       {
         "canonicalIndex": 0,
-        "answer": "4/9, independent of λ.",
+        "answer": "$4/9$, independent of $\\lambda$.",
         "accepted": true,
         "review": "Given the total, X₁ is Binomial(2,1/3), so the probability is (2/3)²=4/9. The common rate cancels from the joint mass divided by the total mass. T is sufficient by likelihood factorisation; the observations can also be viewed as unit-interval Poisson increments."
       },
       {
         "canonicalIndex": 1,
-        "answer": "e^(−λ), dependent on λ.",
+        "answer": "$e^{-\\lambda}$, dependent on $\\lambda$.",
         "accepted": false,
         "review": "Uses the unconditional zero-count probability."
       },
       {
         "canonicalIndex": 2,
-        "answer": "1/3, independent of λ.",
+        "answer": "$1/3$, independent of $\\lambda$.",
         "accepted": false,
         "review": "Uses a one-allocation probability rather than two allocations."
       },
       {
         "canonicalIndex": 3,
-        "answer": "1/2, dependent on λ.",
+        "answer": "$1/2$, dependent on $\\lambda$.",
         "accepted": false,
         "review": "Incorrectly treats two complementary groups as equally sized."
       }
@@ -1824,25 +1824,25 @@
     "choices": [
       {
         "canonicalIndex": 1,
-        "answer": "5/16",
+        "answer": "$5/16$",
         "accepted": true,
         "review": "It is P₀(S≥3)=choose(4,3)/16+choose(4,4)/16=5/16. The observed point probability 1/4 omits the more extreme all-success outcome. A discrete p-value need not be uniformly distributed under the null."
       },
       {
         "canonicalIndex": 2,
-        "answer": "1/4",
+        "answer": "$1/4$",
         "accepted": false,
         "review": "Omits the more extreme four-success event."
       },
       {
         "canonicalIndex": 3,
-        "answer": "1/16",
+        "answer": "$1/16$",
         "accepted": false,
         "review": "Includes only the most extreme event."
       },
       {
         "canonicalIndex": 0,
-        "answer": "11/16",
+        "answer": "$11/16$",
         "accepted": false,
         "review": "Uses the wrong tail/complement."
       }
@@ -1897,25 +1897,25 @@
     "choices": [
       {
         "canonicalIndex": 2,
-        "answer": "1/2",
+        "answer": "$1/2$",
         "accepted": true,
         "review": "The null masses are 1/4,1/2,1/4. Rejection probability is 1/4+r/2. Equating it to 1/2 gives r=1/2. Randomisation is conditional on a boundary outcome, rather than adding r directly to the overall size."
       },
       {
         "canonicalIndex": 3,
-        "answer": "1/4",
+        "answer": "$1/4$",
         "accepted": false,
         "review": "Does not attain the specified rejection probability after averaging."
       },
       {
         "canonicalIndex": 0,
-        "answer": "3/4",
+        "answer": "$3/4$",
         "accepted": false,
         "review": "Produces size five eighths rather than one half."
       },
       {
         "canonicalIndex": 1,
-        "answer": "1",
+        "answer": "$1$",
         "accepted": false,
         "review": "Rejecting at both positive counts gives size three quarters."
       }
@@ -2042,25 +2042,25 @@
     "choices": [
       {
         "canonicalIndex": 0,
-        "answer": "37/25",
+        "answer": "$37/25$",
         "accepted": true,
         "review": "β̂=(Y₁+2Y₂)/5. Its random part is (ε₁+2ε₂)/5, with variance (1+4×9)/25=37/25. OLS remains unbiased, but a homoskedastic σ²/(sum x_i²) formula is not licensed by these unequal variances."
       },
       {
         "canonicalIndex": 1,
-        "answer": "1/5",
+        "answer": "$1/5$",
         "accepted": false,
         "review": "Misapplies a common unit error-variance formula."
       },
       {
         "canonicalIndex": 2,
-        "answer": "10/25",
+        "answer": "$10/25$",
         "accepted": false,
         "review": "Fails to square the observation weights."
       },
       {
         "canonicalIndex": 3,
-        "answer": "9/5",
+        "answer": "$9/5$",
         "accepted": false,
         "review": "Ignores the first observation and the actual denominator."
       }
@@ -2122,7 +2122,7 @@
       },
       {
         "canonicalIndex": 2,
-        "answer": "$\\beta$ regardless of Z.",
+        "answer": "$\\beta$ regardless of $Z$.",
         "accepted": false,
         "review": "Zero error covariance does not remove association with the omitted variable."
       },
@@ -2333,25 +2333,25 @@
     "choices": [
       {
         "canonicalIndex": 0,
-        "answer": "3/5",
+        "answer": "$3/5$",
         "accepted": true,
         "review": "The posterior is Beta(3,1), and the joint predictive probability is E[p²|data]=3×4/(4×5)=3/5. Multiplying the two marginal predictive success probabilities gives (3/4)²=9/16, which ignores dependence induced by the shared uncertain p."
       },
       {
         "canonicalIndex": 1,
-        "answer": "9/16",
+        "answer": "$9/16$",
         "accepted": false,
         "review": "Squares the posterior mean and ignores shared-parameter dependence."
       },
       {
         "canonicalIndex": 2,
-        "answer": "3/4",
+        "answer": "$3/4$",
         "accepted": false,
         "review": "Gives one-trial rather than two-trial success probability."
       },
       {
         "canonicalIndex": 3,
-        "answer": "1/2",
+        "answer": "$1/2$",
         "accepted": false,
         "review": "Does not integrate the posterior second moment."
       }
@@ -2554,25 +2554,25 @@
     "choices": [
       {
         "canonicalIndex": 3,
-        "answer": "16",
+        "answer": "$16$",
         "accepted": true,
         "review": "The nonempty atoms are A∩B={2}, A∖B={1}, B∖A={3} and (A∪B)ᶜ={4,5}. Every measurable set is a union of these four atoms, giving 2⁴=16. Points 4 and 5 cannot be separated by the generated information."
       },
       {
         "canonicalIndex": 0,
-        "answer": "4",
+        "answer": "$4$",
         "accepted": false,
         "review": "Counts atoms rather than unions of atoms."
       },
       {
         "canonicalIndex": 1,
-        "answer": "8",
+        "answer": "$8$",
         "accepted": false,
         "review": "Misses one of the four membership signatures."
       },
       {
         "canonicalIndex": 2,
-        "answer": "32",
+        "answer": "$32$",
         "accepted": false,
         "review": "Assumes all five singleton points can be distinguished."
       }
@@ -2626,25 +2626,25 @@
     "choices": [
       {
         "canonicalIndex": 0,
-        "answer": "A∩B={1} is absent from F∪G.",
+        "answer": "$A\\cap B=\\{1\\}$ is absent from $\\mathcal F\\cup\\mathcal G$.",
         "accepted": true,
         "review": "F contains only ∅,Ω,A,Aᶜ, and G only ∅,Ω,B,Bᶜ. Their union contains A and B but not their intersection {1}. Each component is closed under complements, yet taking a union of two sigma-algebras need not preserve finite intersections or unions."
       },
       {
         "canonicalIndex": 1,
-        "answer": "Ω is absent from F∪G.",
+        "answer": "$\\Omega$ is absent from $\\mathcal F\\cup\\mathcal G$.",
         "accepted": false,
         "review": "Both generated sigma-algebras contain Ω."
       },
       {
         "canonicalIndex": 2,
-        "answer": "Complements of A and B are absent.",
+        "answer": "Complements of $A$ and $B$ are absent.",
         "accepted": false,
         "review": "Both contain the complements of their generators."
       },
       {
         "canonicalIndex": 3,
-        "answer": "F and G themselves are not sigma-algebras.",
+        "answer": "$\\mathcal F$ and $\\mathcal G$ themselves are not $\\sigma$-algebras.",
         "accepted": false,
         "review": "Each separate generated collection is a sigma-algebra."
       }
@@ -2698,25 +2698,25 @@
     "choices": [
       {
         "canonicalIndex": 1,
-        "answer": "(0,0,1,1)",
+        "answer": "$(0,0,1,1)$",
         "accepted": true,
         "review": "The atoms of F are {1,2} and {3,4}. A measurable real function must be constant on each atom; otherwise a Borel preimage separates indistinguishable points. Only (0,0,1,1) is constant on both atoms."
       },
       {
         "canonicalIndex": 2,
-        "answer": "(0,1,0,1)",
+        "answer": "$(0,1,0,1)$",
         "accepted": false,
         "review": "Separates points inside both atoms."
       },
       {
         "canonicalIndex": 3,
-        "answer": "(0,1,1,0)",
+        "answer": "$(0,1,1,0)$",
         "accepted": false,
         "review": "Separates points inside both atoms."
       },
       {
         "canonicalIndex": 0,
-        "answer": "(0,0,0,1)",
+        "answer": "$(0,0,0,1)$",
         "accepted": false,
         "review": "Separates points 3 and 4 inside one atom."
       }
@@ -2933,7 +2933,7 @@
       },
       {
         "canonicalIndex": 3,
-        "answer": "It is continuous because C has measure zero.",
+        "answer": "It is continuous because $C$ has measure zero.",
         "accepted": false,
         "review": "Nullness does not imply continuity of an arbitrary indicator."
       }
@@ -2988,25 +2988,25 @@
     "choices": [
       {
         "canonicalIndex": 1,
-        "answer": "9/4",
+        "answer": "$9/4$",
         "accepted": true,
         "review": "Linearity gives length([0,3/4])+2length([1/4,1])=3/4+3/2=9/4. The overlap is counted with value three, as required by the sum; it is not discarded. A disjoint atom representation gives the same answer."
       },
       {
         "canonicalIndex": 2,
-        "answer": "3/2",
+        "answer": "$3/2$",
         "accepted": false,
         "review": "Discards one overlapping contribution."
       },
       {
         "canonicalIndex": 3,
-        "answer": "2",
+        "answer": "$2$",
         "accepted": false,
         "review": "Does not integrate the coefficients on their full supports."
       },
       {
         "canonicalIndex": 0,
-        "answer": "3",
+        "answer": "$3$",
         "accepted": false,
         "review": "Counts the entire interval at the maximum function value."
       }
@@ -3204,25 +3204,25 @@
     "choices": [
       {
         "canonicalIndex": 0,
-        "answer": "1/2, by DCT with envelope x.",
+        "answer": "$1/2$, by DCT with envelope $x$.",
         "accepted": true,
         "review": "For fixed x, nlog(1+x/n)→x. The inequality 0≤log(1+u)≤u for u≥0 gives 0≤f_n(x)≤x, a single integrable envelope. DCT yields ∫₀¹x dx=1/2. A varying envelope n does not itself meet DCT, and the small logarithm must be considered with its prefactor."
       },
       {
         "canonicalIndex": 1,
-        "answer": "1, by DCT with envelope n.",
+        "answer": "$1$, by DCT with envelope $n$.",
         "accepted": false,
         "review": "The limit is x, and n is not one fixed integrable envelope."
       },
       {
         "canonicalIndex": 2,
-        "answer": "0, because log(1+x/n) tends to zero.",
+        "answer": "$0$, because $\\log(1+x/n)$ tends to zero.",
         "accepted": false,
         "review": "Takes the logarithm’s limit before including its prefactor."
       },
       {
         "canonicalIndex": 3,
-        "answer": "Infinity, because the prefactor n diverges.",
+        "answer": "Infinity, because the prefactor $n$ diverges.",
         "accepted": false,
         "review": "The uniform integrable bound prevents this claimed divergence."
       }
@@ -3349,7 +3349,7 @@
     "choices": [
       {
         "canonicalIndex": 2,
-        "answer": "f_n→0 uniformly, but every integral is infinity.",
+        "answer": "$f_n\\to0$ uniformly, but every integral is infinity.",
         "accepted": true,
         "review": "The uniform norm is 1/n→0, but a positive constant over an infinite-measure space has infinite integral. A common constant envelope is not integrable. Uniform convergence controls the integral on finite-measure spaces, not automatically on R."
       },
@@ -3361,13 +3361,13 @@
       },
       {
         "canonicalIndex": 0,
-        "answer": "The functions do not converge pointwise because R is infinite.",
+        "answer": "The functions do not converge pointwise because $\\mathbb R$ is infinite.",
         "accepted": false,
         "review": "The constant sequence converges pointwise at every x."
       },
       {
         "canonicalIndex": 1,
-        "answer": "Each integral equals 1/n.",
+        "answer": "Each integral equals $1/n$.",
         "accepted": false,
         "review": "Confuses a constant’s value with its integral on R."
       }
@@ -3440,7 +3440,7 @@
       },
       {
         "canonicalIndex": 2,
-        "answer": "$0$; exchanging x and y changes the sign.",
+        "answer": "$0$; exchanging $x$ and $y$ changes the sign.",
         "accepted": false,
         "review": "The symmetric nonnegative kernel has no sign reversal."
       }
@@ -3495,25 +3495,25 @@
     "choices": [
       {
         "canonicalIndex": 0,
-        "answer": "2/3",
+        "answer": "$2/3$",
         "accepted": true,
         "review": "Change of measure gives ∫₀¹x(2x)dx=2/3. The density integrates to one; it reweights x and cannot be omitted. Integrating only the density computes ν’s total mass instead of the requested expectation."
       },
       {
         "canonicalIndex": 1,
-        "answer": "1/2",
+        "answer": "$1/2$",
         "accepted": false,
         "review": "Uses the unweighted uniform expectation."
       },
       {
         "canonicalIndex": 2,
-        "answer": "1/3",
+        "answer": "$1/3$",
         "accepted": false,
         "review": "Integrates x² without the density’s factor two."
       },
       {
         "canonicalIndex": 3,
-        "answer": "1",
+        "answer": "$1$",
         "accepted": false,
         "review": "Computes total measure mass instead of the expectation of x."
       }
@@ -3567,25 +3567,25 @@
     "choices": [
       {
         "canonicalIndex": 1,
-        "answer": "ν is not absolutely continuous with respect to μ because ν({0})=1/2.",
+        "answer": "$\\nu$ is not absolutely continuous with respect to $\\mu$ because $\\nu(\\{0\\})=1/2$.",
         "accepted": true,
         "review": "The μ-null singleton {0} has ν-mass 1/2, disproving ν≪μ. A density 1/2 represents only the continuous part and integrates to 1/2. The measures are not mutually singular: ν also contains a positive Lebesgue component."
       },
       {
         "canonicalIndex": 2,
-        "answer": "ν≪μ because half its mass has a Lebesgue density.",
+        "answer": "$\\nu\\ll\\mu$ because half its mass has a Lebesgue density.",
         "accepted": false,
         "review": "One absolutely continuous component cannot remove the other component’s atom."
       },
       {
         "canonicalIndex": 3,
-        "answer": "ν has Lebesgue density 1/2 and total mass one.",
+        "answer": "$\\nu$ has Lebesgue density $1/2$ and total mass one.",
         "accepted": false,
         "review": "The proposed density represents only half of the total mass."
       },
       {
         "canonicalIndex": 0,
-        "answer": "ν and μ are mutually singular because ν has an atom.",
+        "answer": "$\\nu$ and $\\mu$ are mutually singular because $\\nu$ has an atom.",
         "accepted": false,
         "review": "The positive shared Lebesgue component rules out mutual singularity."
       }
@@ -3711,25 +3711,25 @@
     "choices": [
       {
         "canonicalIndex": 3,
-        "answer": "0.3174",
+        "answer": "$0.3174$",
         "accepted": true,
         "review": "For a positive barrier, reflection pairs paths that hit the barrier and finish below it with paths finishing above it. Thus P(max W≥1)=2P(W₁≥1)=2(1−Φ(1))=0.3174. The final-time upper tail alone misses paths that hit and later fall back."
       },
       {
         "canonicalIndex": 0,
-        "answer": "0.1587",
+        "answer": "$0.1587$",
         "accepted": false,
         "review": "Gives the final-time upper tail without reflection."
       },
       {
         "canonicalIndex": 1,
-        "answer": "0.8413",
+        "answer": "$0.8413$",
         "accepted": false,
         "review": "Uses the lower final-time tail."
       },
       {
         "canonicalIndex": 2,
-        "answer": "0.6826",
+        "answer": "$0.6826$",
         "accepted": false,
         "review": "Uses the central normal mass rather than a maximum tail."
       }
@@ -3795,13 +3795,13 @@
       },
       {
         "canonicalIndex": 2,
-        "answer": "Y is not normal because S is discrete.",
+        "answer": "$Y$ is not normal because $S$ is discrete.",
         "accepted": false,
         "review": "Multiplication by an independent fair sign preserves this symmetric marginal."
       },
       {
         "canonicalIndex": 3,
-        "answer": "Cov(X,Y)=1 because |X|=|Y|.",
+        "answer": "$\\operatorname{Cov}(X,Y)=1$ because $|X|=|Y|$.",
         "accepted": false,
         "review": "Forgets the fair sign’s mean is zero when computing covariance."
       }
@@ -4000,25 +4000,25 @@
     "choices": [
       {
         "canonicalIndex": 3,
-        "answer": "7",
+        "answer": "$7$",
         "accepted": true,
         "review": "Each increment has mean 1/2 and variance 3/4. Thus E[S₄]=2 and Var(S₄)=3, giving E[S₄²]=3+2²=7. The familiar fair-walk expression E[S_n²]=n does not apply to a walk with nonzero drift."
       },
       {
         "canonicalIndex": 0,
-        "answer": "4",
+        "answer": "$4$",
         "accepted": false,
         "review": "Imports the fair-walk second-moment identity."
       },
       {
         "canonicalIndex": 1,
-        "answer": "3",
+        "answer": "$3$",
         "accepted": false,
         "review": "Gives only the variance and omits the squared mean."
       },
       {
         "canonicalIndex": 2,
-        "answer": "16",
+        "answer": "$16$",
         "accepted": false,
         "review": "Uses the maximal squared displacement instead of expectation."
       }
@@ -4073,25 +4073,25 @@
     "choices": [
       {
         "canonicalIndex": 0,
-        "answer": "3/5",
+        "answer": "$3/5$",
         "accepted": true,
         "review": "First-step analysis gives h=3/10+(1/2)h, so h=3/5. Holding steps delay absorption but do not add competing exit destinations. The probability of never leaving is the limit of (1/2)^n, namely zero; counting only the next-step probability misses later exits."
       },
       {
         "canonicalIndex": 1,
-        "answer": "3/10",
+        "answer": "$3/10$",
         "accepted": false,
         "review": "Counts only immediate absorption."
       },
       {
         "canonicalIndex": 2,
-        "answer": "1/2",
+        "answer": "$1/2$",
         "accepted": false,
         "review": "Treats the two exit probabilities as equal."
       },
       {
         "canonicalIndex": 3,
-        "answer": "2/5",
+        "answer": "$2/5$",
         "accepted": false,
         "review": "Gives the probability of absorption at the other boundary."
       }
@@ -4145,19 +4145,19 @@
     "choices": [
       {
         "canonicalIndex": 1,
-        "answer": "1",
+        "answer": "$1$",
         "accepted": true,
         "review": "For each path, tW₁ is continuous finite variation, hence has zero quadratic variation and zero covariation with W. Thus [X]_t=[W]_t=t. The bridge’s terminal value and its terminal variance being zero do not make accumulated quadratic variation zero. X is not adapted to the original Brownian natural filtration; this argument is explicitly pathwise."
       },
       {
         "canonicalIndex": 2,
-        "answer": "0",
+        "answer": "$0$",
         "accepted": false,
         "review": "Terminal pinning does not erase pathwise variation."
       },
       {
         "canonicalIndex": 3,
-        "answer": "1/2",
+        "answer": "$1/2$",
         "accepted": false,
         "review": "Subtracting finite variation does not halve the Brownian bracket."
       },
@@ -4218,19 +4218,19 @@
     "choices": [
       {
         "canonicalIndex": 2,
-        "answer": "0",
+        "answer": "$0$",
         "accepted": true,
         "review": "Brownian-integral covariation is ∫₀²1_(0,1](s)1_(1,2](s)ds=0, since the supports do not overlap. Covariation is not the product of terminal values. These bounded deterministic integrands meet all finite-horizon square-integrability requirements."
       },
       {
         "canonicalIndex": 3,
-        "answer": "1",
+        "answer": "$1$",
         "accepted": false,
         "review": "Assumes overlap where the integrand supports are disjoint."
       },
       {
         "canonicalIndex": 0,
-        "answer": "2",
+        "answer": "$2$",
         "accepted": false,
         "review": "Adds individual brackets instead of taking the cross bracket."
       },
@@ -4291,25 +4291,25 @@
     "choices": [
       {
         "canonicalIndex": 3,
-        "answer": "$3W_t^2dW_t+3W_tdt$",
+        "answer": "$3W_t^2\\,dW_t+3W_t\\,dt$",
         "accepted": true,
         "review": "For f(x)=x³, f′=3x² and f″=6x. The Itô correction is (1/2)6W_tdt=3W_tdt. Polynomials have the required local smoothness, and Brownian moments justify finite-horizon integrability here."
       },
       {
         "canonicalIndex": 0,
-        "answer": "$3W_t^2dW_t$",
+        "answer": "$3W_t^2\\,dW_t$",
         "accepted": false,
         "review": "Omits the Itô second-derivative correction."
       },
       {
         "canonicalIndex": 1,
-        "answer": "$3W_t^2dW_t+6W_tdt$",
+        "answer": "$3W_t^2\\,dW_t+6W_t\\,dt$",
         "accepted": false,
         "review": "Omits the one-half factor in that correction."
       },
       {
         "canonicalIndex": 2,
-        "answer": "$3W_tdt+3W_t^2dt$",
+        "answer": "$3W_t\\,dt+3W_t^2\\,dt$",
         "accepted": false,
         "review": "Interchanges diffusion and drift derivatives."
       }
@@ -4364,25 +4364,25 @@
     "choices": [
       {
         "canonicalIndex": 0,
-        "answer": "$\\cos(W_t)dW_t-\\tfrac12\\sin(W_t)dt$",
+        "answer": "$\\cos(W_t)\\,dW_t-\\tfrac12\\sin(W_t)\\,dt$",
         "accepted": true,
         "review": "The derivatives are cos(x) and −sin(x), so Itô gives the displayed diffusion and negative half-sine drift. Omitting the drift applies ordinary calculus incorrectly; differentiating only once does not determine the stochastic drift. The derivatives are bounded."
       },
       {
         "canonicalIndex": 1,
-        "answer": "$\\cos(W_t)dW_t$",
+        "answer": "$\\cos(W_t)\\,dW_t$",
         "accepted": false,
         "review": "Uses ordinary calculus without its second-order term."
       },
       {
         "canonicalIndex": 2,
-        "answer": "$\\cos(W_t)dW_t+\\tfrac12\\sin(W_t)dt$",
+        "answer": "$\\cos(W_t)\\,dW_t+\\tfrac12\\sin(W_t)\\,dt$",
         "accepted": false,
         "review": "Has the wrong sign for the second derivative of sine."
       },
       {
         "canonicalIndex": 3,
-        "answer": "$-\\sin(W_t)dW_t+\\cos(W_t)dt$",
+        "answer": "$-\\sin(W_t)\\,dW_t+\\cos(W_t)\\,dt$",
         "accepted": false,
         "review": "Confuses the first and second derivatives and their coefficients."
       }
@@ -4437,25 +4437,25 @@
     "choices": [
       {
         "canonicalIndex": 1,
-        "answer": "$dY_t=(\\sigma^2-\\mu)Y_tdt-\\sigma Y_tdW_t$",
+        "answer": "$dY_t=(\\sigma^2-\\mu)Y_t\\,dt-\\sigma Y_t\\,dW_t$",
         "accepted": true,
         "review": "f′(x)=−x^(−2) and f″(x)=2x^(−3). Multiplying by drift and diffusion gives −μY and −σY; the second-order drift adds σ²Y. Positivity follows from the explicit GBM solution and avoids division by zero. The reciprocal is not obtained by just negating the original drift."
       },
       {
         "canonicalIndex": 2,
-        "answer": "$dY_t=-\\mu Y_tdt-\\sigma Y_tdW_t$",
+        "answer": "$dY_t=-\\mu Y_t\\,dt-\\sigma Y_t\\,dW_t$",
         "accepted": false,
         "review": "Omits the nonzero second-order drift correction."
       },
       {
         "canonicalIndex": 3,
-        "answer": "$dY_t=(\\mu-\\sigma^2)Y_tdt+\\sigma Y_tdW_t$",
+        "answer": "$dY_t=(\\mu-\\sigma^2)Y_t\\,dt+\\sigma Y_t\\,dW_t$",
         "accepted": false,
         "review": "Keeps the wrong drift and diffusion signs."
       },
       {
         "canonicalIndex": 0,
-        "answer": "$dY_t=-\\mu Y_tdt+\\sigma Y_tdW_t$",
+        "answer": "$dY_t=-\\mu Y_t\\,dt+\\sigma Y_t\\,dW_t$",
         "accepted": false,
         "review": "Flips only the drift sign and omits second-order variation."
       }
@@ -4511,7 +4511,7 @@
     "choices": [
       {
         "canonicalIndex": 2,
-        "answer": "$W_tdt+t\\,dW_t$",
+        "answer": "$W_t\\,dt+t\\,dW_t$",
         "accepted": true,
         "review": "The product rule gives W_t d(t)+t dW_t+d[t,W]_t. The time process has finite variation, so the bracket term is zero. The drift W_tdt still remains; zero covariation does not mean the time factor has no derivative."
       },
@@ -4584,25 +4584,25 @@
     "choices": [
       {
         "canonicalIndex": 3,
-        "answer": "$dX_t=(a+b^2/2)X_tdt+bX_tdW_t$",
+        "answer": "$dX_t=(a+b^2/2)X_t\\,dt+bX_t\\,dW_t$",
         "accepted": true,
         "review": "The Stratonovich-to-Itô correction is (1/2)σ(x)σ′(x). Here σ(x)=bx and σ′=b, so the added drift is b²x/2. The reverse conversion subtracts it. Constant diffusion would have zero derivative, but multiplicative diffusion does not."
       },
       {
         "canonicalIndex": 0,
-        "answer": "$dX_t=(a-b^2/2)X_tdt+bX_tdW_t$",
+        "answer": "$dX_t=(a-b^2/2)X_t\\,dt+bX_t\\,dW_t$",
         "accepted": false,
         "review": "Uses the reverse conversion sign."
       },
       {
         "canonicalIndex": 1,
-        "answer": "$dX_t=aX_tdt+bX_tdW_t$",
+        "answer": "$dX_t=aX_t\\,dt+bX_t\\,dW_t$",
         "accepted": false,
         "review": "Drops the multiplicative-noise correction; b≠0."
       },
       {
         "canonicalIndex": 2,
-        "answer": "$dX_t=(a+b/2)X_tdt+bX_tdW_t$",
+        "answer": "$dX_t=(a+b/2)X_t\\,dt+bX_t\\,dW_t$",
         "accepted": false,
         "review": "Uses b instead of b² in the diffusion-derivative product."
       }
@@ -4656,7 +4656,7 @@
     "choices": [
       {
         "canonicalIndex": 0,
-        "answer": "It is not an admissible predictable Itô integrand in this filtration; E[W₁²]=1 does not contradict the martingale mean-zero rule.",
+        "answer": "It is not an admissible predictable Itô integrand in this filtration; $E[W_1^2]=1$ does not contradict the martingale mean-zero rule.",
         "accepted": true,
         "review": "W₁ is not known before time one, so H is not adapted or predictable in the stated filtration. The sums telescope to W₁(W₁−W₀)=W₁², but they are not the predictable Itô construction. Time regularity does not supply the missing information constraint."
       },
@@ -4668,13 +4668,13 @@
       },
       {
         "canonicalIndex": 2,
-        "answer": "H is predictable because it is constant in t, so the sums have mean zero.",
+        "answer": "$H$ is predictable because it is constant in $t$, so the sums have mean zero.",
         "accepted": false,
         "review": "Time constancy does not make future information measurable now."
       },
       {
         "canonicalIndex": 3,
-        "answer": "The sums equal zero because H has no time variation.",
+        "answer": "The sums equal zero because $H$ has no time variation.",
         "accepted": false,
         "review": "The sum telescopes to W₁², not zero."
       }
@@ -5093,25 +5093,25 @@
     "choices": [
       {
         "canonicalIndex": 2,
-        "answer": "5 8",
+        "answer": "`5 8`",
         "accepted": true,
         "review": "r binds to a at its declaration. Reassigning p changes the pointer, not the existing reference. Hence r increases a to 5 and *p increases b to 8. A reference is not a dynamically redirected alias of the pointer variable."
       },
       {
         "canonicalIndex": 3,
-        "answer": "2 11",
+        "answer": "`2 11`",
         "accepted": false,
         "review": "Does not correctly apply both increments."
       },
       {
         "canonicalIndex": 0,
-        "answer": "3 8",
+        "answer": "`3 8`",
         "accepted": false,
         "review": "Ignores the pointee increment after rebinding."
       },
       {
         "canonicalIndex": 1,
-        "answer": "5 7",
+        "answer": "`5 7`",
         "accepted": false,
         "review": "Treats a reference as if it rebinds together with the pointer."
       }
@@ -5165,25 +5165,25 @@
     "choices": [
       {
         "canonicalIndex": 3,
-        "answer": "-2 -1",
+        "answer": "`-2 -1`",
         "accepted": true,
         "review": "Integral division truncates towards zero, giving −2. The remainder satisfies a=(a/b)b+a%b, so −7=(−2)3+(−1). Floor division conventions from another language must not be transferred to C++."
       },
       {
         "canonicalIndex": 0,
-        "answer": "-3 2",
+        "answer": "`-3 2`",
         "accepted": false,
         "review": "Uses floor/Euclidean division rather than C++ truncation."
       },
       {
         "canonicalIndex": 1,
-        "answer": "-2 1",
+        "answer": "`-2 1`",
         "accepted": false,
         "review": "The remainder sign contradicts the dividend and division identity."
       },
       {
         "canonicalIndex": 2,
-        "answer": "-3 -1",
+        "answer": "`-3 -1`",
         "accepted": false,
         "review": "The proposed quotient and remainder fail the division identity."
       }
@@ -5237,19 +5237,19 @@
     "choices": [
       {
         "canonicalIndex": 0,
-        "answer": "Line 4: the pointer itself is const.",
+        "answer": "Line 4: the pointer itself is `const`.",
         "accepted": true,
         "review": "The declaration makes p an unchangeable pointer to a mutable int. Dereferencing it can assign to x, but assigning a new pointer value to p is prohibited. const int* would instead protect the pointee and permit pointer rebinding."
       },
       {
         "canonicalIndex": 1,
-        "answer": "Line 2: pointers cannot be const.",
+        "answer": "Line 2: pointers cannot be `const`.",
         "accepted": false,
         "review": "Const-qualified pointer objects are permitted."
       },
       {
         "canonicalIndex": 2,
-        "answer": "Line 3: a const pointer always has a const pointee.",
+        "answer": "Line 3: a `const` pointer always has a `const` pointee.",
         "accepted": false,
         "review": "Constness of the pointer is not constness of the pointee."
       },
@@ -5309,19 +5309,19 @@
     "choices": [
       {
         "canonicalIndex": 1,
-        "answer": "0 0 1",
+        "answer": "`0 0 1`",
         "accepted": true,
         "review": "find does not insert, so the map is still empty. operator[] inserts an absent key with a value-initialised int, which is zero. The final map size is one. Absence with find differs from lookup-plus-insertion with operator[]."
       },
       {
         "canonicalIndex": 2,
-        "answer": "0 0 0",
+        "answer": "`0 0 0`",
         "accepted": false,
         "review": "find does not insert and operator[] inserts the missing zero value."
       },
       {
         "canonicalIndex": 3,
-        "answer": "0 7 1",
+        "answer": "`0 7 1`",
         "accepted": false,
         "review": "Ignores the insertion caused by operator[]."
       },
@@ -5381,25 +5381,25 @@
     "choices": [
       {
         "canonicalIndex": 2,
-        "answer": "it = v.erase(it)",
+        "answer": "`it = v.erase(it)`",
         "accepted": true,
         "review": "erase returns a valid iterator to the element after the removed one, or the new end. The old iterator is invalidated; the successor must be examined without an extra increment. Clearing loses odd elements and incrementing before erase removes the wrong element or erases end."
       },
       {
         "canonicalIndex": 3,
-        "answer": "v.erase(it); ++it",
+        "answer": "`v.erase(it); ++it`",
         "accepted": false,
         "review": "Increments before erasure, deleting the wrong element and potentially erasing end."
       },
       {
         "canonicalIndex": 0,
-        "answer": "++it; v.erase(it)",
+        "answer": "`++it; v.erase(it)`",
         "accepted": false,
         "review": "Destroys odd elements, violating the specified preservation."
       },
       {
         "canonicalIndex": 1,
-        "answer": "v.clear(); it = v.end()",
+        "answer": "`v.clear(); it = v.end()`",
         "accepted": false,
         "review": "Uses an iterator invalidated by erase."
       }
@@ -5453,25 +5453,25 @@
     "choices": [
       {
         "canonicalIndex": 3,
-        "answer": "1 3",
+        "answer": "`1 3`",
         "accepted": true,
         "review": "The vector is ordered by the supplied greater comparator. lower_bound finds the first element not greater than 7, at index 1; upper_bound finds the first element strictly below 7, at index 3. The equal range is half-open [1,3), covering both copies."
       },
       {
         "canonicalIndex": 0,
-        "answer": "1 2",
+        "answer": "`1 2`",
         "accepted": false,
         "review": "Stops before the end of the equal range."
       },
       {
         "canonicalIndex": 1,
-        "answer": "2 3",
+        "answer": "`2 3`",
         "accepted": false,
         "review": "Uses the last equal position as lower bound."
       },
       {
         "canonicalIndex": 2,
-        "answer": "0 4",
+        "answer": "`0 4`",
         "accepted": false,
         "review": "Confuses the search value’s range with the entire vector."
       }
@@ -5525,25 +5525,25 @@
     "choices": [
       {
         "canonicalIndex": 0,
-        "answer": "BbDXdC",
+        "answer": "`BbDXdC`",
         "accepted": true,
         "review": "Base constructs first and its constructor dispatches f to Base, printing Bb. Derived then prints D. Once construction finishes, p->f() dispatches to Derived and prints X. Scope exit destroys Derived before Base, printing dC. Calling a virtual during base construction does not reach a not-yet-constructed derived part."
       },
       {
         "canonicalIndex": 1,
-        "answer": "BXDXdC",
+        "answer": "`BXDXdC`",
         "accepted": false,
         "review": "Dispatches to Derived during Base construction."
       },
       {
         "canonicalIndex": 2,
-        "answer": "BbDXCd",
+        "answer": "`BbDXCd`",
         "accepted": false,
         "review": "Reverses derived/base destruction order."
       },
       {
         "canonicalIndex": 3,
-        "answer": "BbDbCd",
+        "answer": "`BbDbCd`",
         "accepted": false,
         "review": "Uses base dispatch after complete derived construction."
       }
@@ -5599,25 +5599,25 @@
     "choices": [
       {
         "canonicalIndex": 1,
-        "answer": "9 1",
+        "answer": "`9 1`",
         "accepted": true,
         "review": "The aliasing constructor stores the member pointer but shares ownership of the Pair’s control block. Resetting owner leaves field as the sole owner; the complete Pair remains alive, so the member read is valid and the count is one. Stored pointer type and owned object type need not match."
       },
       {
         "canonicalIndex": 2,
-        "answer": "9 0",
+        "answer": "`9 0`",
         "accepted": false,
         "review": "The aliasing shared_ptr constructor is valid."
       },
       {
         "canonicalIndex": 3,
-        "answer": "Undefined behaviour: reset destroys Pair immediately.",
+        "answer": "Undefined behaviour: `reset` destroys `Pair` immediately.",
         "accepted": false,
         "review": "Reset removes one owner, not the surviving alias’s ownership."
       },
       {
         "canonicalIndex": 0,
-        "answer": "Compilation fails because shared_ptr cannot point to a member.",
+        "answer": "Compilation fails because `shared_ptr` cannot point to a member.",
         "accepted": false,
         "review": "The alias keeps the managed Pair alive."
       }
@@ -5672,25 +5672,25 @@
     "choices": [
       {
         "canonicalIndex": 2,
-        "answer": "2 0 1 1",
+        "answer": "`2 0 1 1`",
         "accepted": true,
         "review": "Move assignment first disposes of b’s former object, printing 2. Ownership of object 1 transfers and a becomes empty, so the explicit print is 0 1. On scope exit b destroys object 1, printing 1; a destroys nothing. std::move does not create a second owner."
       },
       {
         "canonicalIndex": 3,
-        "answer": "0 1 2 1",
+        "answer": "`0 1 2 1`",
         "accepted": false,
         "review": "The moved-from unique_ptr is empty."
       },
       {
         "canonicalIndex": 0,
-        "answer": "2 1 1 1",
+        "answer": "`2 1 1 1`",
         "accepted": false,
         "review": "The replacement owner manages resource 1, not resource 2."
       },
       {
         "canonicalIndex": 1,
-        "answer": "2 0 1 2",
+        "answer": "`2 0 1 2`",
         "accepted": false,
         "review": "Old destination destruction occurs at assignment, not after the final output."
       }
@@ -5746,25 +5746,25 @@
     "choices": [
       {
         "canonicalIndex": 3,
-        "answer": "LLLR",
+        "answer": "`LLLR`",
         "accepted": true,
         "review": "For call(n), T deduces to int&, reference collapsing makes both calls lvalues and prints LL. For call(1), T=int, but the named parameter expression x is still an lvalue, printing L; forward<int>(x) restores an rvalue expression, printing R. Declared reference type and expression value category are different."
       },
       {
         "canonicalIndex": 0,
-        "answer": "LRLR",
+        "answer": "`LRLR`",
         "accepted": false,
         "review": "A named rvalue-reference parameter is an lvalue expression."
       },
       {
         "canonicalIndex": 1,
-        "answer": "LLRR",
+        "answer": "`LLRR`",
         "accepted": false,
         "review": "Forgets forwarding restores the rvalue in the second call."
       },
       {
         "canonicalIndex": 2,
-        "answer": "RRRR",
+        "answer": "`RRRR`",
         "accepted": false,
         "review": "Treats every forwarding-reference instantiation as an rvalue expression."
       }
@@ -5818,25 +5818,25 @@
     "choices": [
       {
         "canonicalIndex": 0,
-        "answer": "C",
+        "answer": "`C`",
         "accepted": true,
         "review": "std::move(x) has type const T&&. The move constructor requires nonconst T&& and cannot bind; the const-reference copy constructor can bind and prints C. std::move is a cast enabling overload resolution, not a command guaranteeing a resource move."
       },
       {
         "canonicalIndex": 1,
-        "answer": "M",
+        "answer": "`M`",
         "accepted": false,
         "review": "The nonconst move constructor cannot bind const T&&."
       },
       {
         "canonicalIndex": 2,
-        "answer": "CM",
+        "answer": "`CM`",
         "accepted": false,
         "review": "Only one constructor is invoked for y."
       },
       {
         "canonicalIndex": 3,
-        "answer": "Nothing; std::move always elides construction.",
+        "answer": "Nothing; `std::move` always elides construction.",
         "accepted": false,
         "review": "std::move is a cast and does not elide this construction."
       }
@@ -5890,25 +5890,25 @@
     "choices": [
       {
         "canonicalIndex": 1,
-        "answer": "Compilation fails: std::function requires a copy-constructible target, even when initialised from an rvalue.",
+        "answer": "Compilation fails: `std::function` requires a copy-constructible target, even when initialised from an rvalue.",
         "accepted": true,
         "review": "The init-capture owns a unique_ptr, so the closure is movable but not copyable. C++20 std::function requires a copy-constructible target type; moving it into the wrapper does not waive that requirement. The lambda capture itself is valid and would keep its resource alive in a suitable move-only holder."
       },
       {
         "canonicalIndex": 2,
-        "answer": "It compiles because moving f removes the target’s copyability requirement.",
+        "answer": "It compiles because moving `f` removes the target’s copyability requirement.",
         "accepted": false,
         "review": "An rvalue does not waive std::function target copyability."
       },
       {
         "canonicalIndex": 3,
-        "answer": "It compiles but invoking g has undefined behaviour because p is destroyed immediately.",
+        "answer": "It compiles but invoking `g` has undefined behaviour because `p` is destroyed immediately.",
         "accepted": false,
         "review": "The captured resource remains owned by the closure; compilation already fails."
       },
       {
         "canonicalIndex": 0,
-        "answer": "Compilation fails because lambdas cannot capture unique_ptr by move.",
+        "answer": "Compilation fails because lambdas cannot capture `unique_ptr` by move.",
         "accepted": false,
         "review": "Move init-capture of unique_ptr is valid."
       }
@@ -5964,25 +5964,25 @@
     "choices": [
       {
         "canonicalIndex": 2,
-        "answer": "ValueError\n[1, 2]",
+        "answer": "```text\nValueError\n[1, 2]\n```",
         "accepted": true,
         "review": "The with binding receives the list returned by __enter__, which is mutated before the raise. __exit__ receives the exception type and returns a truthy value, suppressing that exception. Execution resumes after the with block, printing the retained list. Suppression does not undo mutations."
       },
       {
         "canonicalIndex": 3,
-        "answer": "ValueError\n[1]",
+        "answer": "```text\nValueError\n[1]\n```",
         "accepted": false,
         "review": "Exception suppression does not undo the list mutation."
       },
       {
         "canonicalIndex": 0,
-        "answer": "Only ValueError, then the exception propagates.",
+        "answer": "Only `ValueError`, after which the exception propagates.",
         "accepted": false,
         "review": "The truthy __exit__ result suppresses propagation."
       },
       {
         "canonicalIndex": 1,
-        "answer": "None\n[1, 2]",
+        "answer": "```text\nNone\n[1, 2]\n```",
         "accepted": false,
         "review": "__exit__ receives the raised exception type, not None."
       }
@@ -6036,25 +6036,25 @@
     "choices": [
       {
         "canonicalIndex": 3,
-        "answer": "1\n[16, 9, 25]",
+        "answer": "```text\n1\n[16, 9, 25]\n```",
         "accepted": true,
         "review": "The generator evaluates values lazily while its list iterator advances by index through the underlying list. It first sees 1; the changed second element is 4 and the appended fourth element is reached later. The already yielded first item is not repeated. This is single-threaded list iteration, not a snapshot or dict-size mutation rule."
       },
       {
         "canonicalIndex": 0,
-        "answer": "1\n[4, 9]",
+        "answer": "```text\n1\n[4, 9]\n```",
         "accepted": false,
         "review": "Ignores both the replacement and append."
       },
       {
         "canonicalIndex": 1,
-        "answer": "1\n[16, 9]",
+        "answer": "```text\n1\n[16, 9]\n```",
         "accepted": false,
         "review": "Ignores the append visible to the live list iterator."
       },
       {
         "canonicalIndex": 2,
-        "answer": "1\n[1, 16, 9, 25]",
+        "answer": "```text\n1\n[1, 16, 9, 25]\n```",
         "accepted": false,
         "review": "Repeats the already consumed first element."
       }
@@ -6109,25 +6109,25 @@
     "choices": [
       {
         "canonicalIndex": 0,
-        "answer": "[[], []] [[1], [1]] True",
+        "answer": "`[[], []] [[1], [1]] True`",
         "accepted": true,
         "review": "Deepcopy creates a new inner list distinct from a, so xs is unchanged. Its memo preserves the repeated-reference relationship within the copied graph: both ys positions refer to the same new inner list. Deep copying separates the graphs without necessarily eliminating aliasing inside either graph."
       },
       {
         "canonicalIndex": 1,
-        "answer": "[[1], [1]] [[1], [1]] True",
+        "answer": "`[[1], [1]] [[1], [1]] True`",
         "accepted": false,
         "review": "The copied inner list is independent of the source."
       },
       {
         "canonicalIndex": 2,
-        "answer": "[[], []] [[1], []] False",
+        "answer": "`[[], []] [[1], []] False`",
         "accepted": false,
         "review": "Deepcopy memo preserves repeated-reference structure."
       },
       {
         "canonicalIndex": 3,
-        "answer": "[[], []] [[1], [1]] False",
+        "answer": "`[[], []] [[1], [1]] False`",
         "accepted": false,
         "review": "Both copied entries refer to the same copied inner list."
       }
@@ -6181,25 +6181,25 @@
     "choices": [
       {
         "canonicalIndex": 1,
-        "answer": "TypeError occurs while constructing d because the tuple contains an unhashable list.",
+        "answer": "A `TypeError` occurs while constructing `d`, because the tuple contains an unhashable list.",
         "accepted": true,
         "review": "A tuple can contain a mutable list, but hashing the tuple requires hashing every member. A list is unhashable, so dict construction raises TypeError before print. Tuple immutability does not guarantee hashability of its contents."
       },
       {
         "canonicalIndex": 2,
-        "answer": "It prints 1 because every tuple is hashable.",
+        "answer": "It prints `1`, because every tuple is hashable.",
         "accepted": false,
         "review": "Tuples may contain lists; this is a runtime hashability error."
       },
       {
         "canonicalIndex": 3,
-        "answer": "It prints 2 because each tuple member is a key.",
+        "answer": "It prints `2`, because each tuple member is a key.",
         "accepted": false,
         "review": "Hashability requires each tuple member to be hashable."
       },
       {
         "canonicalIndex": 0,
-        "answer": "SyntaxError occurs because tuples cannot contain lists.",
+        "answer": "A `SyntaxError` occurs, because tuples cannot contain lists.",
         "accepted": false,
         "review": "A tuple is one key, not two keys; construction fails first."
       }
@@ -6254,25 +6254,25 @@
     "choices": [
       {
         "canonicalIndex": 2,
-        "answer": "[0, 1, 7, 3] [99, 2]",
+        "answer": "`[0, 1, 7, 3] [99, 2]`",
         "accepted": true,
         "review": "Integer-array advanced indexing creates a copy b; basic slicing creates a view c. Mutating b leaves a alone, whereas c[1] modifies a[2]. The copied second b element stays 2 even after the corresponding original element changes."
       },
       {
         "canonicalIndex": 3,
-        "answer": "[0, 99, 7, 3] [99, 7]",
+        "answer": "`[0, 99, 7, 3] [99, 7]`",
         "accepted": false,
         "review": "Basic slicing mutates the underlying array."
       },
       {
         "canonicalIndex": 0,
-        "answer": "[0, 1, 2, 3] [99, 2]",
+        "answer": "`[0, 1, 2, 3] [99, 2]`",
         "accepted": false,
         "review": "Advanced indexing returns a copy, so its assignment does not mutate a."
       },
       {
         "canonicalIndex": 1,
-        "answer": "[0, 99, 2, 3] [99, 2]",
+        "answer": "`[0, 99, 2, 3] [99, 2]`",
         "accepted": false,
         "review": "Combines the wrong copy/view mutation rules."
       }
@@ -6327,25 +6327,25 @@
     "choices": [
       {
         "canonicalIndex": 3,
-        "answer": "[1, 0] [2, 0]",
+        "answer": "`[1, 0] [2, 0]`",
         "accepted": true,
         "review": "Advanced indexed += gathers values into a temporary, increments them and writes back, so repeated index zero receives a value of one. add.at is unbuffered and applies both updates at that location, producing two. Repeated indices must not be assumed to accumulate with ordinary advanced assignment."
       },
       {
         "canonicalIndex": 0,
-        "answer": "[2, 0] [2, 0]",
+        "answer": "`[2, 0] [2, 0]`",
         "accepted": false,
         "review": "Buffered advanced update does not accumulate duplicates."
       },
       {
         "canonicalIndex": 1,
-        "answer": "[1, 0] [1, 0]",
+        "answer": "`[1, 0] [1, 0]`",
         "accepted": false,
         "review": "add.at accumulates both occurrences."
       },
       {
         "canonicalIndex": 2,
-        "answer": "[2, 0] [1, 0]",
+        "answer": "`[2, 0] [1, 0]`",
         "accepted": false,
         "review": "Reverses buffered and unbuffered update semantics."
       }
@@ -6399,25 +6399,25 @@
     "choices": [
       {
         "canonicalIndex": 0,
-        "answer": "(1, 3, 1) (2, 3, 4)",
+        "answer": "`(1, 3, 1) (2, 3, 4)`",
         "accepted": true,
         "review": "Reducing axes zero and two leaves their lengths at one because keepdims is true. Axis one retains length three. Broadcasting the resulting (1,3,1) array against a restores (2,3,4), with no cross-sample pairwise expansion."
       },
       {
         "canonicalIndex": 1,
-        "answer": "(3,) (2, 3, 4)",
+        "answer": "`(3,) (2, 3, 4)`",
         "accepted": false,
         "review": "Drops retained dimensions and also assumes incompatible broadcasting works."
       },
       {
         "canonicalIndex": 2,
-        "answer": "(1, 1, 4) (2, 3, 4)",
+        "answer": "`(1, 1, 4) (2, 3, 4)`",
         "accepted": false,
         "review": "Retains the wrong reduced axes."
       },
       {
         "canonicalIndex": 3,
-        "answer": "(2, 1, 4) (2, 3, 4)",
+        "answer": "`(2, 1, 4) (2, 3, 4)`",
         "accepted": false,
         "review": "Reduces the wrong axes."
       }
@@ -6472,25 +6472,25 @@
     "choices": [
       {
         "canonicalIndex": 1,
-        "answer": "Θ(n)",
+        "answer": "$\\Theta(n)$",
         "accepted": true,
         "review": "The inner-work total is n+floor(n/2)+floor(n/4)+..., at least n and below 2n. The outer loop has logarithmically many iterations but its inner sizes shrink; multiplying the largest inner size by the number of outer iterations overcounts."
       },
       {
         "canonicalIndex": 2,
-        "answer": "Θ(n log n)",
+        "answer": "$\\Theta(n\\log n)$",
         "accepted": false,
         "review": "Multiplies loop bounds that shrink geometrically."
       },
       {
         "canonicalIndex": 3,
-        "answer": "Θ(log n)",
+        "answer": "$\\Theta(\\log n)$",
         "accepted": false,
         "review": "Charges n work for every outer iteration."
       },
       {
         "canonicalIndex": 0,
-        "answer": "Θ(n²)",
+        "answer": "$\\Theta(n^2)$",
         "accepted": false,
         "review": "Counts only outer iterations and ignores the inner work."
       }
@@ -6544,25 +6544,25 @@
     "choices": [
       {
         "canonicalIndex": 2,
-        "answer": "O(N log k)",
+        "answer": "$O(N\\log k)$",
         "accepted": true,
         "review": "The heap has at most k items, so each of N extraction/replacement stages costs O(log k), plus O(k) heap construction. O(k log N) omits processing all N items, and O(N+k) does not generally account for comparisons across k streams. Balanced streams give the logarithmic heap-maintenance worst case."
       },
       {
         "canonicalIndex": 3,
-        "answer": "O(Nk)",
+        "answer": "$O(Nk)$",
         "accepted": false,
         "review": "Omits work over all N output items."
       },
       {
         "canonicalIndex": 0,
-        "answer": "O(k log N)",
+        "answer": "$O(k\\log N)$",
         "accepted": false,
         "review": "Omits comparison-heap logarithmic maintenance."
       },
       {
         "canonicalIndex": 1,
-        "answer": "O(N+k)",
+        "answer": "$O(N+k)$",
         "accepted": false,
         "review": "Valid but looser than the offered N log k upper bound."
       }
@@ -6617,25 +6617,25 @@
     "choices": [
       {
         "canonicalIndex": 3,
-        "answer": "Undefined behaviour: reserve changes capacity but v still has size zero.",
+        "answer": "Undefined behaviour: `reserve` changes capacity but `v` still has size zero.",
         "accepted": true,
         "review": "reserve allocates capacity without creating elements or changing size. operator[] requires an index below size, which is still zero. Allocated bytes do not establish live vector elements. resize(3) or push_back(7) would establish a valid element; compilation alone does not prove a valid access."
       },
       {
         "canonicalIndex": 0,
-        "answer": "Defined: reserve constructs three int elements.",
+        "answer": "Defined: `reserve` constructs three `int` elements.",
         "accepted": false,
         "review": "reserve does not construct elements."
       },
       {
         "canonicalIndex": 1,
-        "answer": "Compilation fails because vector has no subscript operator.",
+        "answer": "Compilation fails because `vector` has no subscript operator.",
         "accepted": false,
         "review": "vector has a subscript operator."
       },
       {
         "canonicalIndex": 2,
-        "answer": "Defined: v grows automatically to fit index zero.",
+        "answer": "Defined: `v` grows automatically to fit index zero.",
         "accepted": false,
         "review": "Subscript assignment does not extend vector size."
       }
@@ -6690,25 +6690,25 @@
     "choices": [
       {
         "canonicalIndex": 0,
-        "answer": "xs[:] = [x for x in xs if x != 0]",
+        "answer": "`xs[:] = [x for x in xs if x != 0]`",
         "accepted": true,
         "review": "Slice assignment mutates the original list in place using a separately constructed result, preserving external aliases and relative order. Rebinding xs leaves aliases pointing to the unfiltered list. remove deletes only one zero, while clear removes nonzero items too."
       },
       {
         "canonicalIndex": 1,
-        "answer": "xs = [x for x in xs if x != 0]",
+        "answer": "`xs = [x for x in xs if x != 0]`",
         "accepted": false,
         "review": "Rebinds xs instead of mutating its shared list."
       },
       {
         "canonicalIndex": 2,
-        "answer": "xs.remove(0)",
+        "answer": "`xs.remove(0)`",
         "accepted": false,
         "review": "Removes one zero only in the stated two-zero example."
       },
       {
         "canonicalIndex": 3,
-        "answer": "xs.clear()",
+        "answer": "`xs.clear()`",
         "accepted": false,
         "review": "Removes nonzero elements too."
       }
@@ -6763,25 +6763,25 @@
     "choices": [
       {
         "canonicalIndex": 1,
-        "answer": "$M2_A+M2_B+\\delta^2n_An_B/(n_A+n_B)$",
+        "answer": "$S_A+S_B+\\delta^2n_An_B/(n_A+n_B)$",
         "accepted": true,
         "review": "For each block expand x−m=(x−m_block)+(m_block−m). The cross sum vanishes because centred deviations sum to zero. The two mean-offset terms combine into δ²n_A n_B/(n_A+n_B). Adding only the within-block M2 values discards between-block variation; the correction is quadratic and nonnegative."
       },
       {
         "canonicalIndex": 2,
-        "answer": "$M2_A+M2_B$",
+        "answer": "$S_A+S_B$",
         "accepted": false,
         "review": "Between-block squared deviation contributes positively, not negatively."
       },
       {
         "canonicalIndex": 3,
-        "answer": "$M2_A+M2_B+\\delta n_An_B/(n_A+n_B)$",
+        "answer": "$S_A+S_B+\\delta\\,n_An_B/(n_A+n_B)$",
         "accepted": false,
         "review": "Discards the separation of the block means."
       },
       {
         "canonicalIndex": 0,
-        "answer": "$M2_A+M2_B-\\delta^2n_An_B/(n_A+n_B)$",
+        "answer": "$S_A+S_B-\\delta^2n_An_B/(n_A+n_B)$",
         "accepted": false,
         "review": "Uses a signed first power instead of a squared deviation."
       }
@@ -6837,25 +6837,25 @@
     "choices": [
       {
         "canonicalIndex": 2,
-        "answer": "1001 + math.log1p(math.exp(-1))",
+        "answer": "`1001 + math.log1p(math.exp(-1))`",
         "accepted": true,
         "review": "Factor out exp(1001) analytically, giving 1001+log(1+exp(−1)). log1p evaluates the final term without forming either enormous exponential. The value is about 1001.313262; omitting the logarithm or taking the log of the input sum changes the mathematical quantity."
       },
       {
         "canonicalIndex": 3,
-        "answer": "math.log(math.exp(1000) + math.exp(1001))",
+        "answer": "`math.log(math.exp(1000) + math.exp(1001))`",
         "accepted": false,
         "review": "Separate exp(1000) and exp(1001) overflow binary64."
       },
       {
         "canonicalIndex": 0,
-        "answer": "math.log1p(1000 + 1001)",
+        "answer": "`math.log1p(1000 + 1001)`",
         "accepted": false,
         "review": "Computes a logarithm of the input values rather than exponentials."
       },
       {
         "canonicalIndex": 1,
-        "answer": "1001 + math.exp(-1)",
+        "answer": "`1001 + math.exp(-1)`",
         "accepted": false,
         "review": "Omits log1p on the shifted sum."
       }
@@ -6982,25 +6982,25 @@
     "choices": [
       {
         "canonicalIndex": 0,
-        "answer": "1/4",
+        "answer": "$1/4$",
         "accepted": true,
         "review": "The minimum is one only if both estimates are one, an event of probability 1/4; otherwise it is zero. Its expectation is 1/4 despite both individual estimates being unbiased at 1/2. Selection changes the estimate’s distribution, explaining the need for independent final evaluation."
       },
       {
         "canonicalIndex": 1,
-        "answer": "1/2",
+        "answer": "$1/2$",
         "accepted": false,
         "review": "Gives the individual estimator’s mean, ignoring selection."
       },
       {
         "canonicalIndex": 2,
-        "answer": "3/4",
+        "answer": "$3/4$",
         "accepted": false,
         "review": "Gives the maximum’s mean rather than the minimum’s."
       },
       {
         "canonicalIndex": 3,
-        "answer": "0",
+        "answer": "$0$",
         "accepted": false,
         "review": "Both estimates are one with positive probability one quarter."
       }
@@ -7198,25 +7198,25 @@
     "choices": [
       {
         "canonicalIndex": 3,
-        "answer": "0 before, 1 after.",
+        "answer": "$0$ before, $1$ after.",
         "accepted": true,
         "review": "Before scaling, distances are √10001 and 2, so B is nearest. After scaling, they are √2 and 2, so A is nearest. Consistent feature scaling changes the metric and can change predictions; scaling only the query would not be the stated operation."
       },
       {
         "canonicalIndex": 0,
-        "answer": "1 before, 0 after.",
+        "answer": "$1$ before, $0$ after.",
         "accepted": false,
         "review": "Reverses both distance comparisons."
       },
       {
         "canonicalIndex": 1,
-        "answer": "0 before and after.",
+        "answer": "$0$ before and after.",
         "accepted": false,
         "review": "Fails to update distances after scaling."
       },
       {
         "canonicalIndex": 2,
-        "answer": "1 before and after.",
+        "answer": "$1$ before and after.",
         "accepted": false,
         "review": "Chooses the wrong unscaled nearest point."
       }
@@ -7270,25 +7270,25 @@
     "choices": [
       {
         "canonicalIndex": 0,
-        "answer": "2",
+        "answer": "$2$",
         "accepted": true,
         "review": "The centred rows sum to zero, making the data matrix rank at most 3−1=2. The covariance matrix XᵀX/(3−1) has the same rank and cannot have more than two positive eigenvalues. Feature count alone does not determine the rank, and centring removes a row degree of freedom."
       },
       {
         "canonicalIndex": 1,
-        "answer": "3",
+        "answer": "$3$",
         "accepted": false,
         "review": "Ignores the linear dependence introduced by centring across three observations."
       },
       {
         "canonicalIndex": 2,
-        "answer": "5",
+        "answer": "$5$",
         "accepted": false,
         "review": "Feature count alone does not determine rank."
       },
       {
         "canonicalIndex": 3,
-        "answer": "1",
+        "answer": "$1$",
         "accepted": false,
         "review": "Centred data can have rank two, not only one."
       }
@@ -7416,25 +7416,25 @@
     "choices": [
       {
         "canonicalIndex": 2,
-        "answer": "0.9",
+        "answer": "$0.9$",
         "accepted": true,
         "review": "m₁=0.2 and v₁=0.004. Corrections give m̂₁=m₁/(1−0.9)=2 and v̂₁=v₁/(1−0.999)=4. The step is 0.1×2/√4=0.1, giving 0.9. The last distractor uses uncorrected moments; g₁ is nonzero so ε=0 causes no division problem."
       },
       {
         "canonicalIndex": 3,
-        "answer": "0.8",
+        "answer": "$0.8$",
         "accepted": false,
         "review": "Uses a raw gradient step without adaptive normalisation."
       },
       {
         "canonicalIndex": 0,
-        "answer": "0.98",
+        "answer": "$0.98$",
         "accepted": false,
         "review": "Miscomputes the corrected step magnitude."
       },
       {
         "canonicalIndex": 1,
-        "answer": "Approximately 0.6838.",
+        "answer": "Approximately $0.6838$.",
         "accepted": false,
         "review": "Uses uncorrected first and second moments."
       }
@@ -7562,13 +7562,13 @@
     "choices": [
       {
         "canonicalIndex": 0,
-        "answer": "It converges to (0,0), which is a saddle rather than a local minimum.",
+        "answer": "It converges to $(0,0)$, which is a saddle rather than a local minimum.",
         "accepted": true,
         "review": "The updates are x_(k+1)=(1−η)x_k and y_(k+1)=(1+η)y_k. Starting with y₀=0 keeps that unstable coordinate identically zero; the x coordinate contracts to zero. The origin is a saddle, since the loss is positive along x and negative along y. Convergence of a particular trajectory does not prove it found a minimum."
       },
       {
         "canonicalIndex": 1,
-        "answer": "It converges to a strict local minimum at (0,0).",
+        "answer": "It converges to a strict local minimum at $(0,0)$.",
         "accepted": false,
         "review": "The origin is not a local minimum due to negative y curvature."
       },
@@ -7580,7 +7580,7 @@
       },
       {
         "canonicalIndex": 3,
-        "answer": "It remains at (1,0) because the starting y-gradient is zero.",
+        "answer": "It remains at $(1,0)$ because the starting $y$-gradient is zero.",
         "accepted": false,
         "review": "The x gradient is nonzero at the initial point."
       }
@@ -7635,25 +7635,25 @@
     "choices": [
       {
         "canonicalIndex": 1,
-        "answer": "(2,4,4,4) and 112",
+        "answer": "$(2,4,4,4)$ and $112$",
         "accepted": true,
         "review": "Each spatial size is floor((7+2−3)/2)+1=4. The output channel count is four. There are 4×3×3×3 kernel weights plus four biases, totalling 112. Batch size does not multiply the parameter count, and stride affects spatial size rather than the kernel’s channel connections."
       },
       {
         "canonicalIndex": 2,
-        "answer": "(2,4,3,3) and 112",
+        "answer": "$(2,4,3,3)$ and $112$",
         "accepted": false,
         "review": "Keeps input channels as output channels and omits biases."
       },
       {
         "canonicalIndex": 3,
-        "answer": "(2,4,4,4) and 40",
+        "answer": "$(2,4,4,4)$ and $40$",
         "accepted": false,
         "review": "Uses the wrong spatial output formula."
       },
       {
         "canonicalIndex": 0,
-        "answer": "(2,3,4,4) and 108",
+        "answer": "$(2,3,4,4)$ and $108$",
         "accepted": false,
         "review": "Omits the input-channel factor in weight parameters."
       }
@@ -7707,25 +7707,25 @@
     "choices": [
       {
         "canonicalIndex": 2,
-        "answer": "2 and 4",
+        "answer": "$2$ and $4$",
         "accepted": true,
         "review": "Y is four with probability 1/2 and zero otherwise. Its mean is two, second moment eight and variance eight−four=4. Inverted scaling preserves the mean but adds variance; evaluation would return the original activation deterministically."
       },
       {
         "canonicalIndex": 3,
-        "answer": "1 and 1",
+        "answer": "$1$ and $1$",
         "accepted": false,
         "review": "Misses the squared rescaling in the second moment."
       },
       {
         "canonicalIndex": 0,
-        "answer": "2 and 2",
+        "answer": "$2$ and $2$",
         "accepted": false,
         "review": "Gives the retained value as the unconditional mean and ignores randomness."
       },
       {
         "canonicalIndex": 1,
-        "answer": "4 and 0",
+        "answer": "$4$ and $0$",
         "accepted": false,
         "review": "Uses ordinary unscaled dropout rather than inverted dropout."
       }
@@ -7779,25 +7779,25 @@
     "choices": [
       {
         "canonicalIndex": 3,
-        "answer": "Gradient $p-e_y$ sums to zero; the shift leaves probabilities and loss unchanged.",
+        "answer": "The gradient $p-e_y$ sums to zero; the shift leaves probabilities and loss unchanged.",
         "accepted": true,
         "review": "Differentiating log(sum exp z)−z_y yields p−e_y; summing components gives 1−1=0. Multiplying every exponential by e^c cancels in softmax, so a common finite shift leaves all probabilities and loss unchanged. Negating the gradient would reverse the descent direction."
       },
       {
         "canonicalIndex": 0,
-        "answer": "Gradient $p-e_y$ sums to one; the shift raises loss by c.",
+        "answer": "The gradient $p-e_y$ sums to one; the shift raises loss by $c$.",
         "accepted": false,
         "review": "The gradient sums to zero and common shifts cancel in log-sum-exp."
       },
       {
         "canonicalIndex": 1,
-        "answer": "Gradient is $p$; the shift changes only the correct-class probability.",
+        "answer": "The gradient is $p$; the shift changes only the correct-class probability.",
         "accepted": false,
         "review": "Omits the target-class subtraction and misstates shift invariance."
       },
       {
         "canonicalIndex": 2,
-        "answer": "Gradient is $e_y-p$; the shift leaves only the predicted class unchanged.",
+        "answer": "The gradient is $e_y-p$; the shift leaves only the predicted class unchanged.",
         "accepted": false,
         "review": "Reverses the gradient sign and fails invariance of the full distribution."
       }
@@ -7853,19 +7853,19 @@
     "choices": [
       {
         "canonicalIndex": 0,
-        "answer": "2",
+        "answer": "$2$",
         "accepted": true,
         "review": "The Bellman equation is V=max(1+V/2,0), whose solution is two with a optimal. Repeated use of a yields the convergent reward sum 1+1/2+1/4+...=2. A single backup from zero gives one, not the fixed point; discounting prevents an infinite value."
       },
       {
         "canonicalIndex": 1,
-        "answer": "1",
+        "answer": "$1$",
         "accepted": false,
         "review": "Counts only the immediate reward."
       },
       {
         "canonicalIndex": 2,
-        "answer": "1/2",
+        "answer": "$1/2$",
         "accepted": false,
         "review": "Does not solve the repeated-action discounted recursion."
       },
@@ -7925,25 +7925,25 @@
     "choices": [
       {
         "canonicalIndex": 1,
-        "answer": "Both are 3/8.",
+        "answer": "Both are $3/8$.",
         "accepted": true,
         "review": "E[R]=2p, so the derivative is 2p(1−p)=3/8. Scores are 1−p=3/4 for a and −p=−1/4 for b. The baseline estimator mean is (1/4)(1)(3/4)+(3/4)(−1)(−1/4)=3/8. The action-independent baseline contributes zero expected score but need not make each sample zero."
       },
       {
         "canonicalIndex": 2,
-        "answer": "The derivative is 1/2 and the estimator mean is 3/8.",
+        "answer": "The derivative is $1/2$ and the estimator mean is $3/8$.",
         "accepted": false,
         "review": "Uses the wrong sigmoid derivative/reward factor."
       },
       {
         "canonicalIndex": 3,
-        "answer": "The derivative is 3/8 and the estimator mean is zero.",
+        "answer": "The derivative is $3/8$ and the estimator mean is zero.",
         "accepted": false,
         "review": "The claimed true derivative differs from the actual 2p(1−p)."
       },
       {
         "canonicalIndex": 0,
-        "answer": "Both are 1/4.",
+        "answer": "Both are $1/4$.",
         "accepted": false,
         "review": "Subtracting a constant baseline preserves the nonzero gradient expectation."
       }
@@ -8141,25 +8141,25 @@
     "choices": [
       {
         "canonicalIndex": 0,
-        "answer": "−1/4; no.",
+        "answer": "$-1/4$; no.",
         "accepted": true,
         "review": "Var(Y)=4 and each Cov(f_i,Y)=1. The conditional cross covariance is 0−1×(1/4)×1=−1/4. The conditional pair is jointly Gaussian, so the nonzero covariance rules out conditional independence. Conditioning on a shared noisy sum couples initially independent latent variables."
       },
       {
         "canonicalIndex": 1,
-        "answer": "0; yes.",
+        "answer": "$0$; yes.",
         "accepted": false,
         "review": "Conditioning induces a negative off-diagonal covariance."
       },
       {
         "canonicalIndex": 2,
-        "answer": "1/4; no.",
+        "answer": "$1/4$; no.",
         "accepted": false,
         "review": "The Schur-complement correction is subtracted, not added."
       },
       {
         "canonicalIndex": 3,
-        "answer": "−1/2; yes.",
+        "answer": "$-1/2$; yes.",
         "accepted": false,
         "review": "Uses the wrong observation variance and calls nonzero Gaussian covariance independent."
       }
@@ -8213,25 +8213,25 @@
     "choices": [
       {
         "canonicalIndex": 1,
-        "answer": "1 and 5/4",
+        "answer": "$1$ and $5/4$",
         "accepted": true,
         "review": "Expanding twice gives X_(t+2)=X_t/4+ε_(t+1)/2+ε_(t+2). The conditional mean is one and the new independent-noise variance is 1/4+1=5/4. It is not just the one-step innovation variance; older forecast innovations are propagated through the dynamics."
       },
       {
         "canonicalIndex": 2,
-        "answer": "2 and 1",
+        "answer": "$2$ and $1$",
         "accepted": false,
         "review": "Omits the second innovation variance."
       },
       {
         "canonicalIndex": 3,
-        "answer": "1 and 2",
+        "answer": "$1$ and $2$",
         "accepted": false,
         "review": "Forecasts only one time step."
       },
       {
         "canonicalIndex": 0,
-        "answer": "1 and 1/4",
+        "answer": "$1$ and $1/4$",
         "accepted": false,
         "review": "Adds innovations without applying their different propagation coefficients."
       }
@@ -8286,13 +8286,13 @@
     "choices": [
       {
         "canonicalIndex": 2,
-        "answer": "Yes: A has eigenvalues 0.8 and 0.4, both inside the unit circle.",
+        "answer": "Yes: $A$ has eigenvalues $0.8$ and $0.4$, both inside the unit circle.",
         "accepted": true,
         "review": "The companion characteristic polynomial is λ²−1.2λ+0.32=(λ−0.8)(λ−0.4). Its powers decay geometrically, allowing a causal square-integrable innovation sum. The lag-polynomial roots are reciprocals and lie outside the unit circle; confusing those two conventions reverses the test. Simple coefficient tests are not necessary conditions here."
       },
       {
         "canonicalIndex": 3,
-        "answer": "No: the coefficient 1.2 exceeds one, which alone forbids every stationary AR(2).",
+        "answer": "No: the coefficient $1.2$ exceeds one, which alone forbids every stationary $\\mathrm{AR}(2)$.",
         "accepted": false,
         "review": "Absolute coefficient sum below one is sufficient, not necessary."
       },
@@ -8304,7 +8304,7 @@
       },
       {
         "canonicalIndex": 1,
-        "answer": "Yes: every AR(2) with a negative second coefficient is stationary.",
+        "answer": "Yes: every $\\mathrm{AR}(2)$ with a negative second coefficient is stationary.",
         "accepted": false,
         "review": "Individual coefficient magnitude is not the AR(2) stability criterion."
       }
@@ -8358,25 +8358,25 @@
     "choices": [
       {
         "canonicalIndex": 3,
-        "answer": "2/3",
+        "answer": "$2/3$",
         "accepted": true,
         "review": "Precision is 3/4 and recall 3/5. Their harmonic mean is 2TP/(2TP+FP+FN)=6/9=2/3. F1 is neither precision nor recall, and an arithmetic mean is not the defined metric."
       },
       {
         "canonicalIndex": 0,
-        "answer": "3/4",
+        "answer": "$3/4$",
         "accepted": false,
         "review": "Gives precision rather than its harmonic mean with recall."
       },
       {
         "canonicalIndex": 1,
-        "answer": "3/5",
+        "answer": "$3/5$",
         "accepted": false,
         "review": "Gives recall rather than F1."
       },
       {
         "canonicalIndex": 2,
-        "answer": "1/2",
+        "answer": "$1/2$",
         "accepted": false,
         "review": "Does not use the stated confusion-count harmonic mean."
       }
@@ -8431,25 +8431,25 @@
     "choices": [
       {
         "canonicalIndex": 0,
-        "answer": "3/4",
+        "answer": "$3/4$",
         "accepted": true,
         "review": "The 0.9 positive beats all three negatives. The 0.2 positive beats 0.1, loses to 0.8 and ties 0.2. The total is 3+1+1/2=4.5 wins over six pairs, giving 0.75. Ignoring ties gives 2/3; counting ties fully gives 5/6."
       },
       {
         "canonicalIndex": 1,
-        "answer": "2/3",
+        "answer": "$2/3$",
         "accepted": false,
         "review": "Counts the tied pair as a loss."
       },
       {
         "canonicalIndex": 2,
-        "answer": "5/6",
+        "answer": "$5/6$",
         "accepted": false,
         "review": "Counts the tied pair as a win."
       },
       {
         "canonicalIndex": 3,
-        "answer": "1/2",
+        "answer": "$1/2$",
         "accepted": false,
         "review": "Does not enumerate the six positive–negative pairs."
       }
@@ -8503,25 +8503,25 @@
     "choices": [
       {
         "canonicalIndex": 1,
-        "answer": "Call backward on loss_1/4 and 3*loss_2/4.",
+        "answer": "Call `backward` on `loss_1 / 4` and `3 * loss_2 / 4`.",
         "accepted": true,
         "review": "The full mean loss is (1×loss₁+3×loss₂)/4, so differentiating gives those same weights. Equal microbatch weighting overweights the single-example batch. Parameters must stay fixed, and batch-dependent operations such as batch normalisation are excluded by the independent per-example premise. No class weights or ignored examples alter the denominators."
       },
       {
         "canonicalIndex": 2,
-        "answer": "Call backward on loss_1/2 and loss_2/2.",
+        "answer": "Call `backward` on `loss_1 / 2` and `loss_2 / 2`.",
         "accepted": false,
         "review": "Equal batch weighting overweights the smaller microbatch."
       },
       {
         "canonicalIndex": 3,
-        "answer": "Call backward on loss_1 and loss_2 without scaling.",
+        "answer": "Call `backward` on `loss_1` and `loss_2` without scaling.",
         "accepted": false,
         "review": "Unscaled batch means are not the full example mean."
       },
       {
         "canonicalIndex": 0,
-        "answer": "Step after each backward call, using loss_i/4.",
+        "answer": "Step after each `backward` call, using `loss_i / 4`.",
         "accepted": false,
         "review": "Stepping between backward calls changes parameter values and the computation."
       }
@@ -8576,25 +8576,25 @@
     "choices": [
       {
         "canonicalIndex": 2,
-        "answer": "torch.nn.functional.cross_entropy(logits, target)",
+        "answer": "`torch.nn.functional.cross_entropy(logits, target)`",
         "accepted": true,
         "review": "cross_entropy takes unnormalised logits and these integer indices, combining log-softmax with negative log-likelihood. Pre-softmaxed probabilities would be reinterpreted as logits. BCE needs a different target representation and independent-label interpretation; converting these indices to float does not create valid class-probability targets of shape (B,C)."
       },
       {
         "canonicalIndex": 3,
-        "answer": "torch.nn.functional.cross_entropy(logits.softmax(1), target)",
+        "answer": "`torch.nn.functional.cross_entropy(logits.softmax(1), target)`",
         "accepted": false,
         "review": "Treats already-normalised probabilities as new logits."
       },
       {
         "canonicalIndex": 0,
-        "answer": "torch.nn.functional.binary_cross_entropy_with_logits(logits, target)",
+        "answer": "`torch.nn.functional.binary_cross_entropy_with_logits(logits, target)`",
         "accepted": false,
         "review": "BCE uses a different target shape and independent-label model."
       },
       {
         "canonicalIndex": 1,
-        "answer": "torch.nn.functional.cross_entropy(logits, target.float())",
+        "answer": "`torch.nn.functional.cross_entropy(logits, target.float())`",
         "accepted": false,
         "review": "Floating class-index vectors are not valid same-shape probability targets."
       }
@@ -8649,25 +8649,25 @@
     "choices": [
       {
         "canonicalIndex": 3,
-        "answer": "((pred[mask] - target[mask]) ** 2).mean(), giving 2.5",
+        "answer": "`((pred[mask] - target[mask]) ** 2).mean()`, giving $2.5$",
         "accepted": true,
         "review": "Boolean indexing removes the invalid pair before computing and averaging the two remaining squared errors, 1 and 4, yielding 2.5. A full-length denominator gives 5/3, not the mean over valid pairs. Replacing an error by zero without squaring computes a different quantity. This prompt has finite targets and a nonempty valid mask."
       },
       {
         "canonicalIndex": 0,
-        "answer": "np.nan_to_num(pred - target).mean(), giving 1.0",
+        "answer": "`np.nan_to_num(pred - target).mean()`, giving $1.0$",
         "accepted": false,
         "review": "Replacing nonfinite error by zero and taking an unsquared mean changes the quantity."
       },
       {
         "canonicalIndex": 1,
-        "answer": "((pred - target) ** 2).mean(), giving 2.5",
+        "answer": "`((pred - target) ** 2).mean()`, giving $2.5$",
         "accepted": false,
         "review": "The unmasked mean still includes NaN."
       },
       {
         "canonicalIndex": 2,
-        "answer": "np.nansum((pred - target) ** 2) / len(pred), giving 2.5",
+        "answer": "`np.nansum((pred - target) ** 2) / len(pred)`, giving $2.5$",
         "accepted": false,
         "review": "Dividing by all three observations gives 5/3, not the valid-pair mean 2.5."
       }

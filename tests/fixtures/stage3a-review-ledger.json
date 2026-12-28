@@ -160,25 +160,25 @@
     "choices": [
       {
         "canonicalIndex": 0,
-        "answer": "Y is independent of B, but Y is not independent of U.",
+        "answer": "$Y$ is independent of $B$, but $Y$ is not independent of $U$.",
         "accepted": true,
         "review": "The conditional laws agree for B, whereas the diagonal has positive mass for (U,Y)."
       },
       {
         "canonicalIndex": 1,
-        "answer": "Y is independent of both B and U.",
+        "answer": "$Y$ is independent of both $B$ and $U$.",
         "accepted": false,
         "review": "Independence of U and Y would give zero mass to the diagonal."
       },
       {
         "canonicalIndex": 2,
-        "answer": "Y is independent of U, but not of B.",
+        "answer": "$Y$ is independent of $U$, but not of $B$.",
         "accepted": false,
         "review": "Both assertions are reversed: conditional uniformity gives independence from B."
       },
       {
         "canonicalIndex": 3,
-        "answer": "Y is independent of neither B nor U.",
+        "answer": "$Y$ is independent of neither $B$ nor $U$.",
         "accepted": false,
         "review": "The common uniform conditional law proves independence from B."
       }
@@ -329,7 +329,7 @@
       },
       {
         "canonicalIndex": 3,
-        "answer": "The likelihood has supremum 1, but no MLE in the parameter space.",
+        "answer": "The likelihood has supremum $1$, but no MLE in the parameter space.",
         "accepted": true,
         "review": "Strict increase and the excluded upper endpoint prove non-attainment."
       }
@@ -511,25 +511,25 @@
     "choices": [
       {
         "canonicalIndex": 0,
-        "answer": "Every f_a and f are Borel measurable.",
+        "answer": "Every $f_a$ and $f$ are Borel measurable.",
         "accepted": false,
         "review": "The strict superlevel set at 1/2 is the non-Borel set A."
       },
       {
         "canonicalIndex": 1,
-        "answer": "Some f_a must be nonmeasurable.",
+        "answer": "Some $f_a$ must be nonmeasurable.",
         "accepted": false,
         "review": "Every singleton is closed regardless of which A indexes it."
       },
       {
         "canonicalIndex": 2,
-        "answer": "Every f_a is Borel measurable, but f is not.",
+        "answer": "Every $f_a$ is Borel measurable, but $f$ is not.",
         "accepted": true,
         "review": "Singleton measurability and the superlevel-set test prove this conclusion."
       },
       {
         "canonicalIndex": 3,
-        "answer": "f is identically zero.",
+        "answer": "$f$ is identically zero.",
         "accepted": false,
         "review": "At every x in A the function indexed by a=x is one."
       }
@@ -579,7 +579,7 @@
       },
       {
         "canonicalIndex": 3,
-        "answer": "No interchange is possible because f_n can be negative.",
+        "answer": "No interchange is possible because $f_n$ can be negative.",
         "accepted": false,
         "review": "An integrable lower bound allows a legal shift; nonnegativity of the original functions is unnecessary."
       }
@@ -661,7 +661,7 @@
     "choices": [
       {
         "canonicalIndex": 0,
-        "answer": "All difference quotients are bounded by 1, an integrable bound on $[0,\\infty)$.",
+        "answer": "All difference quotients are bounded by $1$, an integrable bound on $[0,\\infty)$.",
         "accepted": false,
         "review": "A constant bound is not integrable on the infinite half-line."
       },
@@ -773,13 +773,13 @@
       },
       {
         "canonicalIndex": 2,
-        "answer": "Y is a modification of W for every coupling.",
+        "answer": "$Y$ is a modification of $W$ for every coupling.",
         "accepted": false,
         "review": "A modification has equal values almost surely at each fixed time and hence identical finite-dimensional laws, impossible here."
       },
       {
         "canonicalIndex": 3,
-        "answer": "Y has independent increments.",
+        "answer": "$Y$ has independent increments.",
         "accepted": false,
         "review": "Adjacent increments share Z with nonzero covariance."
       }
@@ -1067,7 +1067,7 @@
       },
       {
         "canonicalIndex": 1,
-        "answer": "$X_t=(1-t)^{-1}$ for $0\\le t<1$, exploding at time 1.",
+        "answer": "$X_t=(1-t)^{-1}$ for $0\\le t<1$, exploding at time $1$.",
         "accepted": true,
         "review": "Direct differentiation and the initial value verify the unique pre-explosion solution."
       },
@@ -1079,7 +1079,7 @@
       },
       {
         "canonicalIndex": 3,
-        "answer": "There are multiple solutions before time 1 because the drift is not globally Lipschitz.",
+        "answer": "There are multiple solutions before time $1$ because the drift is not globally Lipschitz.",
         "accepted": false,
         "review": "The locally Lipschitz drift gives uniqueness up to explosion; failure of a sufficient global hypothesis is not a nonuniqueness proof."
       }
@@ -1174,7 +1174,7 @@
       },
       {
         "canonicalIndex": 2,
-        "answer": "The claim is valid because X has quadratic variation t.",
+        "answer": "The claim is valid because $X$ has quadratic variation $t$.",
         "accepted": false,
         "review": "Quadratic variation identifies diffusion, not the drift in the martingale problem."
       },
@@ -1212,25 +1212,25 @@
     "choices": [
       {
         "canonicalIndex": 0,
-        "answer": "M is not a martingale because the integrand is random.",
+        "answer": "$M$ is not a martingale because the integrand is random.",
         "accepted": false,
         "review": "Bounded predictable random integrands give square-integrable Brownian integrals on finite horizons."
       },
       {
         "canonicalIndex": 1,
-        "answer": "M has finite variation because its integrand is bounded.",
+        "answer": "$M$ has finite variation because its integrand is bounded.",
         "accepted": false,
         "review": "Its quadratic variation is t, whereas continuous finite-variation paths have zero quadratic variation."
       },
       {
         "canonicalIndex": 2,
-        "answer": "M is Brownian only if the integrand is independent of W.",
+        "answer": "$M$ is Brownian only if the integrand is independent of $W$.",
         "accepted": false,
         "review": "Independence is unnecessary; the characterisation uses the martingale and bracket conditions."
       },
       {
         "canonicalIndex": 3,
-        "answer": "M is standard Brownian motion in this filtration by Lévy’s characterisation.",
+        "answer": "$M$ is standard Brownian motion in this filtration by Lévy’s characterisation.",
         "accepted": true,
         "review": "All characterisation hypotheses are satisfied and the bracket is exactly t."
       }
@@ -1262,25 +1262,25 @@
     "choices": [
       {
         "canonicalIndex": 0,
-        "answer": "3 7",
+        "answer": "`3 7`",
         "accepted": false,
         "review": "This ignores the reference deduced for b."
       },
       {
         "canonicalIndex": 1,
-        "answer": "9 9",
+        "answer": "`9 9`",
         "accepted": false,
         "review": "Changing x through b does not change the independent a."
       },
       {
         "canonicalIndex": 2,
-        "answer": "9 7",
+        "answer": "`9 7`",
         "accepted": true,
         "review": "The copy a becomes seven and the aliased x becomes nine."
       },
       {
         "canonicalIndex": 3,
-        "answer": "7 9",
+        "answer": "`7 9`",
         "accepted": false,
         "review": "The assignments do not exchange values: a stays seven."
       }
@@ -1314,19 +1314,19 @@
     "choices": [
       {
         "canonicalIndex": 0,
-        "answer": "DAB",
+        "answer": "`DAB`",
         "accepted": false,
         "review": "The temporary is not destroyed at the binding full-expression because its lifetime is extended."
       },
       {
         "canonicalIndex": 1,
-        "answer": "ADB",
+        "answer": "`ADB`",
         "accepted": true,
         "review": "A precedes scope-end destruction D, and B follows the inner scope."
       },
       {
         "canonicalIndex": 2,
-        "answer": "ABD",
+        "answer": "`ABD`",
         "accepted": false,
         "review": "Lifetime extension ends at the inner scope, not at the end of main."
       },
@@ -1366,13 +1366,13 @@
     "choices": [
       {
         "canonicalIndex": 0,
-        "answer": "0 0",
+        "answer": "`0 0`",
         "accepted": false,
         "review": "Assigning through the proxy changes the underlying bit to true."
       },
       {
         "canonicalIndex": 1,
-        "answer": "1 1",
+        "answer": "`1 1`",
         "accepted": false,
         "review": "The ordinary bool variable is a snapshot, not a reference."
       },
@@ -1384,7 +1384,7 @@
       },
       {
         "canonicalIndex": 3,
-        "answer": "1 0",
+        "answer": "`1 0`",
         "accepted": true,
         "review": "The proxy writes through while the bool copy retains its earlier false value."
       }
@@ -1418,25 +1418,25 @@
     "choices": [
       {
         "canonicalIndex": 0,
-        "answer": "4 3",
+        "answer": "`4 3`",
         "accepted": false,
         "review": "This treats the greater comparator as the default max-heap order."
       },
       {
         "canonicalIndex": 1,
-        "answer": "1 3",
+        "answer": "`1 3`",
         "accepted": false,
         "review": "Three is top only after pop and before the push of two."
       },
       {
         "canonicalIndex": 2,
-        "answer": "1 2",
+        "answer": "`1 2`",
         "accepted": true,
         "review": "The minimum is one before pop and two after the new insertion."
       },
       {
         "canonicalIndex": 3,
-        "answer": "4 4",
+        "answer": "`4 4`",
         "accepted": false,
         "review": "This both reverses the comparator and ignores removal."
       }

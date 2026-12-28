@@ -14,13 +14,14 @@ import { parseAttempts } from '../src/features/quick-practice/progress';
 import { updateSchedule, objectiveEvidence, type ReviewEvent } from '../src/features/learning/scheduling';
 const baseline = JSON.parse(readFileSync('tests/fixtures/stage3b-baseline.json','utf8'));
 const ledger = JSON.parse(readFileSync('tests/fixtures/stage3b-review-ledger.json','utf8'));
+// Question wording, answers and keys are frozen by content/question-validation.json instead.
 const hash=(value:unknown)=>createHash('sha256').update(JSON.stringify(value)).digest('hex');
-test('Stage 3B preserves every complete baseline record and mapping, including all 485 MCQs',()=>{
+test('Stage 3B preserves every baseline Reference, objective and question mapping',()=>{
  assert.equal(stage3bQuestions.length,140);assert.equal(questions.length,625);
  assert.deepEqual(categories.map(c=>questions.filter(q=>q.category===c).length),[75,75,75,75,75,100,75,75]);
  assert.deepEqual(categories.map(c=>stage3bQuestions.filter(q=>q.category===c).length),[20,20,20,20,20,0,20,20]);
- assert.equal(Object.keys(baseline.questions).length,485);
- for(const [key,records] of Object.entries({questions,knowledge,objectives,guidedProblems,writtenProblems})) {
+ assert.equal(Object.keys(baseline.mappings).length,485);
+ for(const [key,records] of Object.entries({knowledge,objectives})) {
   for(const [id,expected] of Object.entries(baseline[key]))assert.equal(hash(records.find(r=>r.id===id)),expected,key+'/'+id);
  }
  for(const [id,expected]of Object.entries(baseline.mappings))assert.equal(hash(quickMappings[id]),expected,id);

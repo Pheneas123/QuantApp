@@ -15,7 +15,7 @@ export default [
       m`$\lambda t^2$`,
     ],
     correctAnswer: 1,
-    explanation: m`Nₜ has a Poisson distribution with parameter λt, which is also its mean.`,
+    explanation: m`$N_t$ has a Poisson distribution with parameter $\lambda t$, which is also its mean.`,
   },
   {
     id: "process-002", category: "Stochastic Processes",
@@ -30,7 +30,7 @@ export default [
       m`$E[M_s\mid\mathcal F_t]=M_t$ for all $s\le t$.`,
     ],
     correctAnswer: 2,
-    explanation: m`A martingale's conditional future mean equals its current value. Adaptedness and integrability are needed in addition to this identity.`,
+    explanation: m`A martingale’s conditional future mean equals its current value. Adaptedness and integrability are needed in addition to this identity.`,
   },
   {
     "id": "process-003",
@@ -44,7 +44,7 @@ export default [
     "questionType": "theorem_conditions",
     "prompt": "A finite-state irreducible discrete-time Markov chain has stationary distribution $\\pi$. Which extra property guarantees $P^n(i,\\cdot)\\to\\pi$ for every initial state $i$?",
     "answers": [
-      "Reversibility with respect to π.",
+      "Reversibility with respect to $\\pi$.",
       "A uniform stationary distribution.",
       "Strictly positive stationary probabilities.",
       "Aperiodicity of the chain."
@@ -76,7 +76,7 @@ export default [
     answers: [
       m`A renewal process with deterministic waiting times.`,
       m`A Poisson process with a nonconstant deterministic intensity.`,
-      m`A homogeneous Poisson process of rate λ.`,
+      m`A homogeneous Poisson process of rate $\lambda$.`,
       m`A compound Poisson process with every jump equal to two.`,
     ],
     correctAnswer: 2,
@@ -95,7 +95,7 @@ export default [
       m`An integrable stopping time with bounded walk increments preserves the mean.`,
     ],
     correctAnswer: 1,
-    explanation: m`Almost sure finiteness alone is insufficient. Here E[T]=∞ and the stopped walk is not uniformly integrable, so the stronger sufficient hypotheses are not contradicted.`,
+    explanation: m`Almost sure finiteness alone is insufficient. Here $E[T]=\infty$ and the stopped walk is not uniformly integrable, so the stronger sufficient hypotheses are not contradicted.`,
   },
   {
     "id": "process-007",
@@ -121,9 +121,9 @@ export default [
     "questionType": "definition_recall",
     "prompt": "What are the finite-dimensional distributions of a real process $(X_t)_{t\\in T}$?",
     "answers": [
-      "The separate laws of Xₜ for each single t.",
-      "The joint laws of (Xₜ₁,…,Xₜₖ) for all finite lists of times.",
-      "The laws of increments Xₜ−Xₛ without their joint dependence.",
+      "The separate laws of $X_t$ for each single $t$.",
+      "The joint laws of $(X_{t_1},\\ldots,X_{t_k})$ for all finite lists of times.",
+      "The laws of increments $X_t-X_s$ without their joint dependence.",
       "The distribution of the path maximum over each finite time interval."
     ],
     "correctAnswer": 1,
@@ -142,7 +142,7 @@ export default [
       m`$\mathcal F_s=\mathcal F_t$ whenever $s<t$.`,
     ],
     correctAnswer: 2,
-    explanation: m`The inclusion $\mathcal F_s\subseteq\mathcal F_t$ for $s\le t$ means that information available earlier remains available later. Independence of these sigma-algebras is not required.`,
+    explanation: m`The inclusion $\mathcal F_s\subseteq\mathcal F_t$ for $s\le t$ means that information available earlier remains available later. Independence of these $\sigma$-algebras is not required.`,
   },
   {
     id: "process-010", category: "Stochastic Processes",
@@ -172,7 +172,7 @@ export default [
       m`$|S_n|$`,
     ],
     correctAnswer: 0,
-    explanation: m`The conditional increase in Sₙ² is one, since the next increment is centred with squared value one. Subtracting n removes that drift.`,
+    explanation: m`The conditional increase in $S_n^2$ is one, since the next increment is centred with squared value one. Subtracting $n$ removes that drift.`,
   },
   {
     id: "process-012", category: "Stochastic Processes",
@@ -202,7 +202,7 @@ export default [
       m`$P^{m+n}_{ij}=\sum_kP^m_{ki}P^n_{jk}$.`,
     ],
     correctAnswer: 2,
-    explanation: m`Condition on the state k at the intermediate time m, then use the Markov property. Matrix multiplication sums over that intermediate state.`,
+    explanation: m`Condition on the state $k$ at the intermediate time $m$, then use the Markov property. Matrix multiplication sums over that intermediate state.`,
   },
   {
     id: "process-014", category: "Stochastic Processes",
@@ -217,7 +217,7 @@ export default [
       m`$\pi P=\pi$.`,
     ],
     correctAnswer: 3,
-    explanation: m`Starting with law π then taking one step leaves the law unchanged. A zero product instead resembles the generator equation in continuous time.`,
+    explanation: m`Starting with law $\pi$ then taking one step leaves the law unchanged. A zero product instead resembles the generator equation in continuous time.`,
   },
   {
     id: "process-015", category: "Stochastic Processes",
@@ -231,7 +231,7 @@ export default [
       m`$q_{ij}\ge0$ for all $i,j$ and $\sum_jq_{ij}=1$.`,
     ],
     correctAnswer: 0,
-    explanation: m`Off-diagonal entries are transition rates, and row sums of a conservative finite-state generator are zero. Q is not itself a transition matrix.`,
+    explanation: m`Off-diagonal entries are transition rates, and row sums of a conservative finite-state generator are zero. $Q$ is not itself a transition matrix.`,
   },
   {
     id: "process-016", category: "Stochastic Processes",
@@ -245,7 +245,7 @@ export default [
       m`$\operatorname{Uniform}(0,1/q_i)$.`,
     ],
     correctAnswer: 1,
-    explanation: m`The holding time is exponential with rate qᵢ and mean 1/qᵢ. The memoryless property is consistent with time-homogeneous Markov evolution.`,
+    explanation: m`The holding time is exponential with rate $q_i$ and mean $1/q_i$. The memoryless property is consistent with time-homogeneous Markov evolution.`,
   },
   {
     id: "process-017", category: "Stochastic Processes",
@@ -259,7 +259,7 @@ export default [
       m`$P_t=e^{-tQ}$`,
     ],
     correctAnswer: 2,
-    explanation: m`The semigroup solves P′ₜ=PₜQ with P₀=I. I+tQ is only its first-order small-time approximation.`,
+    explanation: m`The semigroup solves $P'_t=P_tQ$ with $P_0=I$. $I+tQ$ is only its first-order small-time approximation.`,
   },
   {
     "id": "process-018",
@@ -279,7 +279,7 @@ export default [
       "$\\operatorname{Binomial}(n,s/t)$"
     ],
     "correctAnswer": 3,
-    "explanation": "Conditioned on the total count, each of the n arrival times is distributed uniformly over the interval when unordered. Each falls before s with probability s/t."
+    "explanation": "Conditioned on the total count, each of the $n$ arrival times is distributed uniformly over the interval when unordered. Each falls before $s$ with probability $s/t$."
   },
   {
     id: "process-019", category: "Stochastic Processes",
@@ -294,7 +294,7 @@ export default [
       m`$N_t-\lambda t^2$`,
     ],
     correctAnswer: 0,
-    explanation: m`The conditional mean increment over (s,t] is λ(t−s), so subtracting λt compensates the drift.`,
+    explanation: m`The conditional mean increment over $(s,t]$ is $\lambda(t-s)$, so subtracting $\lambda t$ compensates the drift.`,
   },
   {
     id: "process-020", category: "Stochastic Processes",
@@ -309,7 +309,7 @@ export default [
       m`It has constant expectation.`,
     ],
     correctAnswer: 1,
-    explanation: m`Conditional Jensen gives E[Mₙ₊₁²|Fₙ]≥Mₙ². Equality need not hold, since new conditional variance can accumulate.`,
+    explanation: m`Conditional Jensen gives $E[M_{n+1}^2\mid \mathcal F_n]\ge M_n^2$. Equality need not hold, since new conditional variance can accumulate.`,
   },
   {
     id: "process-021", category: "Stochastic Processes",
@@ -358,7 +358,7 @@ export default [
       "$st$"
     ],
     "correctAnswer": 0,
-    "explanation": "Write Wₜ=Wₛ+(Wₜ−Wₛ). The increment is independent of Wₛ, so the covariance is Var(Wₛ)=s."
+    "explanation": "Write $W_t=W_s+(W_t-W_s)$. The increment is independent of $W_s$, so the covariance is $\\operatorname{Var}(W_s)=s$."
   },
   {
     id: "process-024", category: "Stochastic Processes",
@@ -366,9 +366,9 @@ export default [
     questionType: "definition_recognition",
     prompt: m`Which condition defines a real Gaussian process, allowing degenerate normal distributions?`,
     answers: [
-      m`Every single Xₜ is normally distributed.`,
-      m`Every finite vector (Xₜ₁,…,Xₜₖ) is jointly Gaussian.`,
-      m`Every increment Xₜ−Xₛ is independent of Xₛ.`,
+      m`Every single $X_t$ is normally distributed.`,
+      m`Every finite vector $(X_{t_1},\ldots,X_{t_k})$ is jointly Gaussian.`,
+      m`Every increment $X_t-X_s$ is independent of $X_s$.`,
       m`The covariance depends only on the time difference.`,
     ],
     correctAnswer: 1,
@@ -386,7 +386,7 @@ export default [
       m`$\pi_i\lambda_i=\pi_{i-1}\mu_{i-1}$.`,
     ],
     correctAnswer: 2,
-    explanation: m`Balance across the edge between i and i+1 equates forward birth flow to backward death flow. Normalisation and nonexplosion matter for a stationary probability law.`,
+    explanation: m`Balance across the edge between $i$ and $i+1$ equates forward birth flow to backward death flow. Normalisation and nonexplosion matter for a stationary probability law.`,
   },
   {
     id: "process-026", category: "Stochastic Processes",
@@ -410,13 +410,13 @@ export default [
     "questionType": "true_false_conceptual",
     "prompt": "Let $U$ be uniform on $(0,1)$, $X_t=0$, and $Y_t=1_{\\{t=U\\}}$ for $t\\in(0,1)$. Which statement holds?",
     "answers": [
-      "X and Y are modifications but are not indistinguishable.",
-      "X and Y are indistinguishable but are not modifications.",
-      "X and Y have different one-dimensional marginals.",
-      "X and Y fail to be modifications at every fixed time."
+      "$X$ and $Y$ are modifications but are not indistinguishable.",
+      "$X$ and $Y$ are indistinguishable but are not modifications.",
+      "$X$ and $Y$ have different one-dimensional marginals.",
+      "$X$ and $Y$ fail to be modifications at every fixed time."
     ],
     "correctAnswer": 0,
-    "explanation": "For each fixed t, P(U=t)=0, so Xₜ=Yₜ almost surely. But each path of Y has a spike at its random time U; there is no single full-probability event of equality for all times.",
+    "explanation": "For each fixed $t$, $P(U=t)=0$, so $X_t=Y_t$ almost surely. But each path of $Y$ has a spike at its random time $U$; there is no single full-probability event of equality for all times.",
     "knowledgeIds": [
       "def-process-versions"
     ]
@@ -434,7 +434,7 @@ export default [
       m`The increments $M_{n+1}-M_n$ converge to zero a.s.`,
     ],
     correctAnswer: 1,
-    explanation: m`Uniform integrability is the missing control needed to upgrade almost sure convergence to L1 convergence. L1 boundedness alone does not prevent loss of mass in the limit.`,
+    explanation: m`Uniform integrability is the missing control needed to upgrade almost sure convergence to $L^1$ convergence. $L^1$ boundedness alone does not prevent loss of mass in the limit.`,
   },
   {
     "id": "process-029",
@@ -442,7 +442,7 @@ export default [
     "subcategory": "Birth-death processes",
     "difficulty": "hard",
     "questionType": "theorem_conditions",
-    "prompt": "A pure-birth process starts at 0 and has rates $\\lambda_n\\in(0,\\infty)$. Which condition is equivalent to nonexplosion almost surely?",
+    "prompt": "A pure-birth process starts at $0$ and has rates $\\lambda_n\\in(0,\\infty)$. Which condition is equivalent to nonexplosion almost surely?",
     "answers": [
       "$\\sum_{n=0}^\\infty\\lambda_n<\\infty$.",
       "$\\lambda_n\\to\\infty$.",
@@ -450,7 +450,7 @@ export default [
       "$\\sum_{n=0}^\\infty1/\\lambda_n<\\infty$."
     ],
     "correctAnswer": 2,
-    "explanation": "The explosion time is a sum of independent exponential holding times with means 1/λₙ. For these holding times it is infinite almost surely exactly when the reciprocal-rate series diverges.",
+    "explanation": "The explosion time is a sum of independent exponential holding times with means $1/\\lambda_n$. For these holding times it is infinite almost surely exactly when the reciprocal-rate series diverges.",
     "knowledgeIds": [
       "result-pure-birth-explosion"
     ]
@@ -467,12 +467,12 @@ export default [
     "questionType": "counterexample_recognition",
     "prompt": "Let $W$ be standard Brownian motion, $T>0$, and $\\mathcal G_t=\\sigma(W_s:s\\le t)\\vee\\sigma(W_T)$ for $0\\le t\\le T$. What happens under this enlargement?",
     "answers": [
-      "W remains a G-martingale because its marginal distributions are unchanged.",
-      "W ceases to be G-adapted because terminal information is added.",
-      "W becomes a G-martingale with independent future increments.",
-      "W is G-adapted but is not a G-martingale."
+      "$W$ remains a $\\mathcal G$-martingale because its marginal distributions are unchanged.",
+      "$W$ ceases to be $\\mathcal G$-adapted because terminal information is added.",
+      "$W$ becomes a $\\mathcal G$-martingale with independent future increments.",
+      "$W$ is $\\mathcal G$-adapted but is not a $\\mathcal G$-martingale."
     ],
     "correctAnswer": 3,
-    "explanation": "The terminal value is known at time zero. In particular E[W_T|G₀]=W_T rather than W₀=0, so the martingale property is lost despite adaptedness."
+    "explanation": "The terminal value is known at time zero. In particular $E[W_T\\mid \\mathcal G_0]=W_T$ rather than $W_0=0$, so the martingale property is lost despite adaptedness."
   },
 ] satisfies MultipleChoiceQuestion[];

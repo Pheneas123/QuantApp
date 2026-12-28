@@ -120,7 +120,7 @@ try {
       if (result === 'unsure') await page.getByRole('button', { name: 'Not sure', exact: true }).click();
       else {
         const canonical = result === 'correct' ? q.correctAnswer : (q.correctAnswer + 1) % 4;
-        await page.locator('.answer').filter({ has: page.getByText(q.answers[canonical], { exact: true }) }).click();
+        await page.locator(`.answer[data-answer-index="${canonical}"]`).click();
         assert.deepEqual(await page.locator('.answer > span:nth-child(2)').allTextContents(), order);
         await page.getByRole('button', { name: 'Submit', exact: true }).click();
         assert.equal((await history()).at(-1).selectedAnswer, canonical);

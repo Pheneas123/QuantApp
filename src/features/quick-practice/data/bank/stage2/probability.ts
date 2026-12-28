@@ -8,12 +8,12 @@ export default [
     "subcategory": "Conditional probability",
     "difficulty": "medium",
     "questionType": "short_calculation",
-    "prompt": "A condition has prior probability $1/5$. Given condition status, two test results are independent. Each test has sensitivity $4/5$ and false-positive probability $1/5$. After one positive and one negative result, what is the posterior probability of the condition?",
+    "prompt": "A condition has prior probability $1/5$. Conditional on whether the condition is present, the results of two tests are independent. Each test has sensitivity $4/5$ and false-positive probability $1/5$. After one positive and one negative result, what is the posterior probability of the condition?",
     "answers": [
-      "1/5",
-      "1/2",
-      "4/5",
-      "1/17"
+      "$1/5$",
+      "$1/2$",
+      "$4/5$",
+      "$1/17$"
     ],
     "correctAnswer": 0,
     "explanation": "The likelihood of this ordered pair is $(4/5)(1/5)=4/25$ with the condition and $(1/5)(4/5)=4/25$ without it. Equal likelihoods leave the prior unchanged. Conditional independence justifies multiplying within each status; it does not make the tests independent marginally.",
@@ -38,7 +38,7 @@ export default [
     "subcategory": "Conditional probability",
     "difficulty": "medium",
     "questionType": "short_calculation",
-    "prompt": "Box A has one red and two blue balls; box B has three red and three blue balls. Scheme I chooses uniformly among all nine balls. Scheme II chooses a box uniformly, then a ball uniformly from that box. Given a red ball, what is the pair $(P_I(B\\mid R),P_{II}(B\\mid R))$?",
+    "prompt": "Box $A$ contains one red and two blue balls, and box $B$ contains three red and three blue balls. Scheme I chooses uniformly among all nine balls. Scheme II chooses a box uniformly and then a ball uniformly from that box. Let $R$ be the event that the chosen ball is red. What is the pair $(P_{\\mathrm I}(B\\mid R),P_{\\mathrm{II}}(B\\mid R))$?",
     "answers": [
       "$(2/3,2/3)$",
       "$(3/4,3/5)$",
@@ -46,7 +46,7 @@ export default [
       "$(3/5,3/4)$"
     ],
     "correctAnswer": 1,
-    "explanation": "Scheme I makes the four red balls equally likely, of which three are in B. Scheme II has red contributions $(1/2)(1/3)=1/6$ and $(1/2)(1/2)=1/4$, so B has posterior $(1/4)/(1/6+1/4)=3/5$. Uniform boxes and uniform balls induce different priors.",
+    "explanation": "Scheme I makes the four red balls equally likely, of which three are in $B$. Scheme II has red contributions $(1/2)(1/3)=1/6$ and $(1/2)(1/2)=1/4$, so $B$ has posterior $(1/4)/(1/6+1/4)=3/5$. Uniform boxes and uniform balls induce different priors.",
     "objectiveIds": [
       "lo-probability-conditional-probability"
     ],
@@ -68,7 +68,7 @@ export default [
     "subcategory": "Independence",
     "difficulty": "medium",
     "questionType": "short_calculation",
-    "prompt": "Independent fair bits $U,V$ are conditioned on $C=\\{U+V\\ge1\\}$. What is $(P(U=1,V=1\\mid C),P(U=1\\mid C)P(V=1\\mid C))$?",
+    "prompt": "Let $U$ and $V$ be independent fair bits, and condition on the event $C=\\{U+V\\ge1\\}$. What is the pair $(P(U=1,V=1\\mid C),\\,P(U=1\\mid C)P(V=1\\mid C))$?",
     "answers": [
       "$(1/3,1/3)$",
       "$(1/2,1/4)$",
@@ -76,7 +76,7 @@ export default [
       "$(1/4,1/4)$"
     ],
     "correctAnswer": 2,
-    "explanation": "The conditional sample space is {(1,0),(0,1),(1,1)}, with equal probabilities. The joint probability is 1/3 and each marginal is 2/3, giving product 4/9. Conditioning can destroy independence even when the original variables are independent.",
+    "explanation": "The conditional sample space is $\\{(1,0),(0,1),(1,1)\\}$, with equal probabilities. The joint probability is $1/3$ and each marginal is $2/3$, giving product $4/9$. Conditioning can destroy independence even when the original variables are independent.",
     "objectiveIds": [
       "lo-probability-independence"
     ],
@@ -89,7 +89,7 @@ export default [
       "application"
     ],
     "hints": [
-      "Remove (0,0), then enumerate the remaining outcomes."
+      "Remove $(0,0)$, then enumerate the remaining outcomes."
     ]
   },
   {
@@ -98,7 +98,7 @@ export default [
     "subcategory": "Random variables",
     "difficulty": "medium",
     "questionType": "short_calculation",
-    "prompt": "Let $U\\sim U(0,1)$ and $Y=\\max(0,2U-1)$. What are $P(Y=0)$ and $P(Y\\le y)$ for $0<y<1$?",
+    "prompt": "Let $U$ be uniform on $(0,1)$ and let $Y=\\max(0,2U-1)$. What are $P(Y=0)$ and $P(Y\\le y)$ for $0<y<1$?",
     "answers": [
       "$0$ and $y$",
       "$1/2$ and $y/2$",
@@ -106,7 +106,7 @@ export default [
       "$1/2$ and $(1+y)/2$"
     ],
     "correctAnswer": 3,
-    "explanation": "All U≤1/2 map to zero, creating an atom of mass 1/2. For 0<y<1, Y≤y iff U≤(1+y)/2, whose probability is (1+y)/2. A density on (0,1) alone would miss the atom.",
+    "explanation": "All $U\\le1/2$ map to zero, creating an atom of mass $1/2$. For $0<y<1$, $Y\\le y$ if and only if $U\\le(1+y)/2$, whose probability is $(1+y)/2$. A density on $(0,1)$ alone would miss the atom.",
     "objectiveIds": [
       "lo-probability-random-variables"
     ],
@@ -129,13 +129,13 @@ export default [
     "questionType": "short_calculation",
     "prompt": "Independent counts $X\\sim\\operatorname{Poisson}(2)$ and $Y\\sim\\operatorname{Poisson}(3)$ are observed to satisfy $X+Y=2$. What is $P(X=0\\mid X+Y=2)$?",
     "answers": [
-      "9/25",
-      "3/5",
-      "4/25",
-      "9/50"
+      "$9/25$",
+      "$3/5$",
+      "$4/25$",
+      "$9/50$"
     ],
     "correctAnswer": 0,
-    "explanation": "Conditioning independent Poisson counts on their total yields Binomial(2,2/5) for X. Thus both events being assigned to Y has probability (3/5)²=9/25. The rates determine a share; they are not the conditional count itself.",
+    "explanation": "Conditioning independent Poisson counts on their total yields $\\operatorname{Binomial}(2,2/5)$ for $X$. Thus both events being assigned to $Y$ has probability $(3/5)^2=9/25$. The rates determine a share; they are not the conditional count itself.",
     "objectiveIds": [
       "lo-probability-common-distributions"
     ],
@@ -158,13 +158,13 @@ export default [
     "questionType": "short_calculation",
     "prompt": "Three balls are drawn uniformly without replacement from five red and five blue balls. What is the probability that all three are red?",
     "answers": [
-      "1/6",
-      "1/12",
-      "1/8",
-      "3/10"
+      "$1/6$",
+      "$1/12$",
+      "$1/8$",
+      "$3/10$"
     ],
     "correctAnswer": 1,
-    "explanation": "The conditional red probabilities are 5/10, 4/9 and 3/8; their product is 1/12. Using (1/2)³ incorrectly treats successive draws as independent. Equivalently, choose(5,3)/choose(10,3)=10/120.",
+    "explanation": "The conditional red probabilities are $5/10$, $4/9$ and $3/8$; their product is $1/12$. Using $(1/2)^3$ incorrectly treats successive draws as independent. Equivalently, $\\binom{5}{3}/\\binom{10}{3}=10/120$.",
     "objectiveIds": [
       "lo-probability-common-distributions"
     ],
@@ -187,13 +187,13 @@ export default [
     "questionType": "short_calculation",
     "prompt": "Three independent draws are made uniformly from five labels, with replacement. What is the expected number of distinct labels observed?",
     "answers": [
-      "9/5",
-      "64/25",
-      "61/25",
-      "3"
+      "$9/5$",
+      "$64/25$",
+      "$61/25$",
+      "$3$"
     ],
     "correctAnswer": 2,
-    "explanation": "Let I_j indicate that label j appears. Its absence probability is (4/5)³, so E[sum I_j]=5(1−(4/5)³)=61/25. The indicators are dependent, but linearity of expectation does not require their independence.",
+    "explanation": "Let $I_j$ indicate that label $j$ appears. Its absence probability is $(4/5)^3$, so $E\\left[\\sum_j I_j\\right]=5(1-(4/5)^3)=61/25$. The indicators are dependent, but linearity of expectation does not require their independence.",
     "objectiveIds": [
       "lo-probability-expectation"
     ],
@@ -215,7 +215,7 @@ export default [
     "subcategory": "Conditional expectation",
     "difficulty": "medium",
     "questionType": "short_calculation",
-    "prompt": "First draw $Q$ uniformly from {1/4,3/4}, then draw $X\\mid Q\\sim\\operatorname{Bernoulli}(Q)$. What is $(E[\\operatorname{Var}(X\\mid Q)],\\operatorname{Var}(E[X\\mid Q]),\\operatorname{Var}(X))$?",
+    "prompt": "First draw $Q$ uniformly from $\\{1/4,3/4\\}$, then draw $X\\mid Q\\sim\\operatorname{Bernoulli}(Q)$. What is $(E[\\operatorname{Var}(X\\mid Q)],\\operatorname{Var}(E[X\\mid Q]),\\operatorname{Var}(X))$?",
     "answers": [
       "$(1/4,0,1/4)$",
       "$(3/16,1/4,7/16)$",
@@ -223,7 +223,7 @@ export default [
       "$(3/16,1/16,1/4)$"
     ],
     "correctAnswer": 3,
-    "explanation": "Q(1−Q)=3/16 in both states. E[X|Q]=Q has mean 1/2 and variance 1/16. Total variance adds these terms to 1/4; ignoring variation of the conditional mean loses a component.",
+    "explanation": "$Q(1-Q)=3/16$ in both states. $E[X\\mid Q]=Q$ has mean $1/2$ and variance $1/16$. Total variance adds these terms to $1/4$; ignoring variation of the conditional mean loses a component.",
     "objectiveIds": [
       "lo-probability-conditional-expectation"
     ],
@@ -244,7 +244,7 @@ export default [
     "subcategory": "Generating functions",
     "difficulty": "medium",
     "questionType": "short_calculation",
-    "prompt": "A nonnegative integer variable N has PGF $G(s)=((1+s)/2)^3$. What are $P(N=2)$ and $E[N]$?",
+    "prompt": "A nonnegative integer-valued random variable $N$ has probability generating function $G(s)=((1+s)/2)^3$. What are $P(N=2)$ and $E[N]$?",
     "answers": [
       "$3/8$ and $3/2$",
       "$1/8$ and $3/2$",
@@ -252,7 +252,7 @@ export default [
       "$3/4$ and $1/2$"
     ],
     "correctAnswer": 0,
-    "explanation": "Expanding the polynomial gives coefficient 3/8 on s². Differentiating gives G′(1)=3/2. A coefficient extracts a probability; a derivative at one extracts a factorial moment, not that same probability.",
+    "explanation": "Expanding the polynomial gives coefficient $3/8$ on $s^2$. Differentiating gives $G'(1)=3/2$. A coefficient extracts a probability; a derivative at one extracts a factorial moment, not that same probability.",
     "objectiveIds": [
       "lo-probability-generating-functions"
     ],
@@ -273,7 +273,7 @@ export default [
     "subcategory": "Generating functions",
     "difficulty": "medium",
     "questionType": "short_calculation",
-    "prompt": "$N\\sim\\operatorname{Poisson}(4)$. Conditional on N, independently retain each of its N items with probability 1/4. If K is the retained count, which is its PGF?",
+    "prompt": "Let $N\\sim\\operatorname{Poisson}(4)$. Conditional on $N$, each of the $N$ items is retained independently with probability $1/4$. What is the probability generating function of the number $K$ of retained items?",
     "answers": [
       "$\\exp(4(s/4-1))$",
       "$\\exp(s-1)$",
@@ -281,7 +281,7 @@ export default [
       "$(3+s)/4$"
     ],
     "correctAnswer": 1,
-    "explanation": "E[s^K|N]=(3/4+s/4)^N. Substitution in the Poisson PGF exp(4(z−1)) yields exp(s−1), identifying Poisson(1). Retaining a quarter of a random count is not rounding N/4.",
+    "explanation": "$E[s^K\\mid N]=(3/4+s/4)^N$. Substitution in the Poisson probability generating function $\\exp(4(z-1))$ yields $\\exp(s-1)$, identifying $\\operatorname{Poisson}(1)$. Retaining a quarter of a random count is not rounding $N/4$.",
     "objectiveIds": [
       "lo-probability-generating-functions"
     ],
@@ -303,15 +303,15 @@ export default [
     "subcategory": "Laws of large numbers",
     "difficulty": "medium",
     "questionType": "counterexample_recognition",
-    "prompt": "Independent standard Cauchy variables have characteristic function $\\varphi(t)=e^{-|t|}$. What does the characteristic function of their average show?",
+    "prompt": "Let $X_1,\\ldots,X_n$ be independent standard Cauchy variables, each with characteristic function $\\varphi(t)=e^{-|t|}$. What does the characteristic function of their average $\\bar X_n$ show?",
     "answers": [
-      "The average has variance 1/n and therefore tends to zero.",
-      "The average is exactly normal for n≥2.",
+      "The average has variance $1/n$ and therefore tends to zero.",
+      "The average is exactly normal for $n\\ge2$.",
       "Every average has the same Cauchy law, so it does not converge in probability to zero.",
       "The average converges in probability to zero by independence alone."
     ],
     "correctAnswer": 2,
-    "explanation": "Independence gives φ_average(t)=∏exp(−|t|/n)=exp(−|t|). Thus P(|average|>1)=1/2 for every n. The Cauchy distribution has no finite absolute first moment, so the usual i.i.d. strong law is inapplicable.",
+    "explanation": "Independence gives $\\varphi_{\\bar X_n}(t)=\\prod_{i=1}^n\\exp(-|t|/n)=\\exp(-|t|)$. Thus $P(|\\bar X_n|>1)=1/2$ for every $n$. The Cauchy distribution has no finite absolute first moment, so the usual i.i.d. strong law is inapplicable.",
     "objectiveIds": [
       "lo-probability-laws-of-large-numbers"
     ],
@@ -333,15 +333,15 @@ export default [
     "subcategory": "Central limit theorem",
     "difficulty": "easy",
     "questionType": "short_calculation",
-    "prompt": "$S\\sim\\operatorname{Binomial}(400,1/2)$. Using the classical normal approximation and ignoring continuity correction, approximate $P(S>220)$. Use $\\Phi(2)=0.9772$.",
+    "prompt": "Let $S\\sim\\operatorname{Binomial}(400,1/2)$. Using the normal approximation without a continuity correction, what is the approximate value of $P(S>220)$? Use $\\Phi(2)=0.9772$.",
     "answers": [
-      "0.9772",
-      "0.1587",
-      "0.5",
-      "0.0228"
+      "$0.9772$",
+      "$0.1587$",
+      "$0.5$",
+      "$0.0228$"
     ],
     "correctAnswer": 3,
-    "explanation": "The mean is 200 and standard deviation sqrt(400×1/2×1/2)=10. The threshold has z-score 2, giving upper tail 1−Φ(2)=0.0228. This is an approximation, not an exact binomial identity; the variance is not the standard deviation.",
+    "explanation": "The mean is $200$ and standard deviation $\\sqrt{400\\times1/2\\times1/2}=10$. The threshold has $z$-score $2$, giving upper tail $1-\\Phi(2)=0.0228$. This is an approximation, not an exact binomial identity; the variance is not the standard deviation.",
     "objectiveIds": [
       "lo-probability-central-limit-theorem"
     ],
@@ -362,15 +362,15 @@ export default [
     "subcategory": "Concentration inequalities",
     "difficulty": "medium",
     "questionType": "short_calculation",
-    "prompt": "For independent observations in [0,1], two-sided Hoeffding gives $P(|\\bar X-E\\bar X|\\ge0.1)\\le2e^{-0.02n}$. What is the smallest integer n for which this bound is at most 0.05? Use $\\log40\\approx3.688879$.",
+    "prompt": "For $n$ independent observations in $[0,1]$ with sample mean $\\bar X$, the two-sided Hoeffding inequality gives $P(|\\bar X-E\\bar X|\\ge0.1)\\le2e^{-0.02n}$. What is the smallest integer $n$ for which this bound is at most $0.05$? Use $\\log40\\approx3.688879$.",
     "answers": [
-      "185",
-      "184",
-      "92",
-      "370"
+      "$185$",
+      "$184$",
+      "$92$",
+      "$370$"
     ],
     "correctAnswer": 0,
-    "explanation": "We need exp(−0.02n)≤1/40, or n≥log(40)/0.02≈184.44395. Rounding up gives 185. Dropping the two-sided factor or rounding down fails the requested guarantee.",
+    "explanation": "We need $\\exp(-0.02n)\\le1/40$, or $n\\ge\\log(40)/0.02\\approx184.44395$. Rounding up gives $185$. Dropping the factor of two or rounding down fails the requested guarantee.",
     "objectiveIds": [
       "lo-probability-concentration-inequalities"
     ],
