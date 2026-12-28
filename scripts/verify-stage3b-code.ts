@@ -1,5 +1,10 @@
 // Independent constructions and computations; no learner-provided code is executed.
 import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { textSegments } from '../src/components/textSegments';
 import { stage3bQuestions } from '../src/features/quick-practice/data/bank/stage3b';
 const checked=new Set<string>();
 const q=(id:string)=>{const item=stage3bQuestions.find(q=>q.id==='s3b-'+id);assert.ok(item,id);return item;};
@@ -327,5 +332,42 @@ answer('calc-absolute-value-decomposition','$\\int_0^t\\operatorname{sgn}(W_s)\\
 {let m=0;const n=20000,h=1/n;for(let i=0;i<n;i++){const f=(t:number,y:number)=>y+2*t,t=i*h,k1=f(t,m),k2=f(t+h/2,m+h/2*k1);m+=h*k2;}close(m,2*(Math.E-2),1e-7);}answer('calc-affine-sde-second-moment','$2(e-2)$');
 close(gauss(z=>((z*z-1)/2)**2),1/2,1e-7);close(Math.min(...range(101).map(i=>(((i-50)/10)**2-1)/2)),-1/2);answer('calc-skewed-ito-integral','$1/2$ and $-1/2$');
 
+// Programming: compile and run the authored C++20 and Python snippets, then test the diagnosed faults.
+function run(cmd:string,args:string[],ok=true){const r=spawnSync(cmd,args,{encoding:'utf8',timeout:30000});assert.ifError(r.error);assert.equal(r.status===0,ok,r.stderr);return ok?r.stdout.trim():r.stderr;}
+const codeOf=(id:string)=>textSegments(q(id).prompt).find(s=>s.kind==='code')!.text;
+const scratch=mkdtempSync(join(tmpdir(),'quant-stage3b-'));
+try{
+ const headers=['algorithm','cstddef','iostream','memory','numeric','ranges','utility','vector'].map(h=>`#include <${h}>\n`).join('');
+ const compile=(name:string,code:string,flags:string[]=[],ok=true)=>{const src=join(scratch,name+'.cpp'),bin=join(scratch,name);writeFileSync(src,headers+code);const log=run('g++',['-std=c++20','-pedantic-errors',...flags,src,'-o',bin],ok);return ok?bin:log;};
+ for(const id of ['prog-switch-fallthrough','prog-signed-unsigned-comparison','prog-accumulate-initial-type','prog-structured-binding-copy','prog-lazy-transform-view'])answer(id,run(compile(id,codeOf(id)),[]));
+ const wrap=(s:string)=>`int main() {\n${s}\n}`,sort=codeOf('prog-sort-comparator-contract');
+ // libstdc++ debug mode detects the reflexive comparator; the strict version passes.
+ assert.match(run(compile('cmp-bad',wrap(sort),['-D_GLIBCXX_DEBUG']),[],false),/irreflexive/i);run(compile('cmp-good',wrap(sort.replace('a <= b','a < b')),['-D_GLIBCXX_DEBUG']),[]);
+ answer('prog-sort-comparator-contract','The comparator returns true for equal elements, so the behaviour is undefined.');
+ const member=codeOf('prog-member-initialisation-order')+'\nint main() { S s(4); return s.a; }';assert.match(compile('member',member,['-O1','-Wall','-Werror'],false),/reorder|uninitialized/);
+ answer('prog-member-initialisation-order','a is initialised first, from the still uninitialised b.');
+ const base=codeOf('prog-nonvirtual-destructor');assert.match(run(compile('dtor-bad',base,['-g','-fsanitize=address']),[],false),/new-delete-type-mismatch/);
+ run(compile('dtor-good',base.replace('struct Base {','struct Base {\n virtual ~Base() = default;'),['-g','-fsanitize=address']),[]);
+ answer('prog-nonvirtual-destructor','Base has no virtual destructor, so destroying p has undefined behaviour.');
+ const loop=codeOf('prog-unsigned-countdown'),setup='std::vector<int> v{4, 5, 6};\n';
+ assert.match(run(compile('loop-bad',wrap(setup+loop.replace('v[i]','v.at(i)'))),[],false),/out_of_range/);
+ assert.equal(run(compile('loop-good',wrap(setup+'int s = 0;\nfor (std::size_t i = v.size(); i-- > 0;) { s += v.at(i); }\nstd::cout << s;')),[]),'15');
+ answer('prog-unsigned-countdown','The condition is always true, and the loop then reads outside v.');
+ const python=(code:string,ok=true)=>run('python3',['-I','-c',code],ok);
+ for(const id of ['prog-for-else-no-break','prog-equal-numeric-keys','prog-repeated-row-alias','prog-elementwise-versus-matmul','prog-uint8-array-wraparound','prog-remove-during-iteration'])answer(id,python(codeOf(id)));
+ assert.match(python(codeOf('prog-unbound-local'),false),/print\(x\)[\s\S]*UnboundLocalError|UnboundLocalError/);answer('prog-unbound-local','It raises UnboundLocalError at print(x).');
+ const forms=q('prog-one-minus-cosine').answers;
+ assert.deepEqual(JSON.parse(python(`import math, json\nx = 1e-9\nprint(json.dumps([abs(v - 0.5) < 1e-12 for v in [${forms.join(', ')}]]))`)),[false,false,false,true]);answer('prog-one-minus-cosine',forms[3]);
+}finally{rmSync(scratch,{recursive:true,force:true});}
+{const T=(n:number):number=>n===1?1:2*T(n/2)+n*n;for(const n of [64,1024,65536]){close(T(n)/n**2,2-1/n,1e-9);}}answer('prog-quadratic-merge-recurrence','$\\Theta(n^2)$');
+{const edges:[string,string,number][]=[['s','a',2],['s','b',3],['b','a',-2],['a','c',1]],V=['s','a','b','c'];
+ const start=()=>Object.fromEntries(V.map(v=>[v,v==='s'?0:Infinity])) as Record<string,number>;
+ // Both tie-breaking orders, with finalised vertices never changed.
+ for(const order of [V,[...V].reverse()]){const d=start(),done=new Set<string>();while(done.size<4){const u=order.filter(v=>!done.has(v)).reduce((a,b)=>d[b]<d[a]?b:a);done.add(u);for(const [x,y,w] of edges)if(x===u&&!done.has(y))d[y]=Math.min(d[y],d[u]+w);}assert.equal(d.c,3);}
+ const b=start();for(let i=0;i<V.length;i++)for(const [x,y,w] of edges)b[y]=Math.min(b[y],b[x]+w);assert.equal(b.c,2);}
+answer('prog-dijkstra-negative-edge','3 and 2');
+for(const [d,M] of [[1e-16,1],[1e-6,4]]){const bound=(h:number)=>M*h/2+2*d/h,h=2*Math.sqrt(d/M);close(bound(h)/(2*Math.sqrt(d*M)),1);for(const f of [.5,.9,1.1,2,2*Math.sqrt(d/M)])assert.ok(bound(h*f)>bound(h));}
+answer('prog-finite-difference-step','$2\\sqrt{\\delta/M}$');
+
 assert.equal(checked.size,stage3bQuestions.length);
-console.log(`PASS: ${checked.size}/${stage3bQuestions.length} Stage 3B keys cross-checked by enumeration, exact sums, quadrature or explicit laws. Limit theorems and statements over all laws rest on the derivations in the ledger; finite checks are supplementary.`);
+console.log(`PASS: ${checked.size}/${stage3bQuestions.length} Stage 3B keys cross-checked by enumeration, exact sums, quadrature, explicit laws or compiled and executed code. Limit theorems and statements over all laws rest on the derivations in the ledger; finite checks are supplementary.`);

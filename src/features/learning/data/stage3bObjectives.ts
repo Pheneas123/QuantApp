@@ -221,5 +221,120 @@ export const stage3bObjectives = [
       "result-backward-equation"
     ],
     "prerequisiteIds": []
+  },
+  {
+    "id": "lo-cpp-conversions-control-flow",
+    "category": "Programming",
+    "subcategories": [
+      "C++ fundamentals"
+    ],
+    "description": "Trace C++ switch statements and comparisons between signed and unsigned integers.",
+    "knowledgeIds": [
+      "prog-switch-fallthrough",
+      "prog-signed-unsigned"
+    ],
+    "prerequisiteIds": []
+  },
+  {
+    "id": "lo-cpp-algorithm-contracts",
+    "category": "Programming",
+    "subcategories": [
+      "C++ STL and algorithms"
+    ],
+    "description": "Check accumulator types and comparator requirements for standard algorithms.",
+    "knowledgeIds": [
+      "prog-algorithm-contracts"
+    ],
+    "prerequisiteIds": []
+  },
+  {
+    "id": "lo-cpp-object-construction",
+    "category": "Programming",
+    "subcategories": [
+      "C++ object-oriented programming and memory"
+    ],
+    "description": "Diagnose member initialisation order and deletion through a base pointer.",
+    "knowledgeIds": [
+      "prog-member-order",
+      "prog-polymorphic-deletion"
+    ],
+    "prerequisiteIds": []
+  },
+  {
+    "id": "lo-cpp-ranges-bindings",
+    "category": "Programming",
+    "subcategories": [
+      "Modern C++"
+    ],
+    "description": "Trace structured bindings and lazily evaluated range views.",
+    "knowledgeIds": [
+      "prog-structured-bindings",
+      "prog-lazy-views"
+    ],
+    "prerequisiteIds": []
+  },
+  {
+    "id": "lo-python-scope-control",
+    "category": "Programming",
+    "subcategories": [
+      "Python fundamentals"
+    ],
+    "description": "Trace Python local scope and loop else clauses.",
+    "knowledgeIds": [
+      "prog-python-loop-else",
+      "prog-python-local-scope"
+    ],
+    "prerequisiteIds": []
+  },
+  {
+    "id": "lo-python-containers-aliasing",
+    "category": "Programming",
+    "subcategories": [
+      "Python data structures"
+    ],
+    "description": "Predict key matching in dictionaries and aliasing in repeated lists.",
+    "knowledgeIds": [
+      "prog-python-dict-keys",
+      "prog-python-repetition"
+    ],
+    "prerequisiteIds": []
+  },
+  {
+    "id": "lo-numpy-dtypes-products",
+    "category": "Programming",
+    "subcategories": [
+      "NumPy and scientific Python"
+    ],
+    "description": "Distinguish elementwise and matrix products and predict integer result types.",
+    "knowledgeIds": [
+      "prog-numpy-products",
+      "prog-numpy-integer-dtypes"
+    ],
+    "prerequisiteIds": []
+  },
+  {
+    "id": "lo-shortest-path-conditions",
+    "category": "Programming",
+    "subcategories": [
+      "Algorithms and complexity"
+    ],
+    "description": "Trace Dijkstra’s algorithm and identify when its assumptions fail.",
+    "knowledgeIds": [
+      "prog-dijkstra-condition"
+    ],
+    "prerequisiteIds": []
+  },
+  {
+    "id": "lo-numerical-error-control",
+    "category": "Programming",
+    "subcategories": [
+      "Numerical and quantitative programming"
+    ],
+    "description": "Balance truncation and rounding error and remove cancellation from formulas.",
+    "knowledgeIds": [
+      "prog-finite-difference-error",
+      "prog-cancellation-identities"
+    ],
+    "prerequisiteIds": []
   }
 ] satisfies LearningObjective[];
