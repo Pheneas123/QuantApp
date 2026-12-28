@@ -384,5 +384,173 @@ export default [
     "tags": [
       "stage-3b"
     ]
+  },
+  {
+    "id": "result-gambler-ruin",
+    "name": "Exit from an interval by a simple random walk",
+    "type": "key_result",
+    "category": "Stochastic Processes",
+    "subcategory": "Random walks",
+    "statement": "For independent steps +1 with probability p and −1 with probability $q=1-p$, a walk from i with absorbing barriers 0 and N reaches N first with probability $(1-r^i)/(1-r^N)$, $r=q/p$, if $p\\ne q$, and $i/N$ if $p=q$. For the fair walk the expected number of steps is $i(N-i)$. These follow from first-step equations with boundary values.",
+    "assumptions": "Integers $0\\le i\\le N$ with N≥1 and $0<p<1$. With only one barrier the fair walk has infinite expected hitting time.",
+    "tags": [
+      "stage-3b"
+    ]
+  },
+  {
+    "id": "result-walk-reflection",
+    "name": "Maximum of a simple symmetric random walk",
+    "type": "key_result",
+    "category": "Stochastic Processes",
+    "subcategory": "Random walks",
+    "statement": "For a simple symmetric walk from 0 and an integer $a\\ge1$, $P(\\max_{k\\le n}S_k\\ge a)=P(S_n\\ge a)+P(S_n>a)$. Reflecting after the first visit to a pairs paths ending below a with paths ending above a; paths ending exactly at a are counted once.",
+    "assumptions": "Fair independent ±1 steps and an integer level. For Brownian motion the endpoint has zero probability of equalling the level, so the two terms coincide.",
+    "tags": [
+      "stage-3b"
+    ]
+  },
+  {
+    "id": "result-brownian-scaling",
+    "name": "Brownian scaling",
+    "type": "key_result",
+    "category": "Stochastic Processes",
+    "subcategory": "Brownian motion",
+    "statement": "For $c>0$, $B_s=c^{-1}W_{c^2s}$ is a standard Brownian motion whenever W is. Consequently the first hitting time $T_a$ of level $a>0$ has the law of $a^2T_1$, and $\\max_{s\\le t}W_s$ has the law of $\\sqrt t\\max_{s\\le1}W_s$.",
+    "assumptions": "Standard Brownian motion started at zero. The equalities are in law, not for each path.",
+    "tags": [
+      "stage-3b"
+    ]
+  },
+  {
+    "id": "result-brownian-bridge",
+    "name": "Brownian values conditioned on an endpoint",
+    "type": "key_result",
+    "category": "Stochastic Processes",
+    "subcategory": "Brownian motion",
+    "statement": "For $0<s<T$, $W_s$ given $W_T=x$ is normal with mean $sx/T$ and variance $s(T-s)/T$. On [0,1], the bridge $B_t=W_t-tW_1$ is centred Gaussian with $\\operatorname{Cov}(B_s,B_t)=\\min(s,t)-st$ and is independent of $W_1$.",
+    "assumptions": "Standard Brownian motion from zero; joint Gaussianity converts zero covariance into independence.",
+    "tags": [
+      "stage-3b"
+    ]
+  },
+  {
+    "id": "result-brownian-exit",
+    "name": "Exit of Brownian motion from an interval",
+    "type": "key_result",
+    "category": "Stochastic Processes",
+    "subcategory": "Brownian motion",
+    "statement": "Let W start at 0 and τ be its first exit time from $(-a,b)$ with $a,b>0$. Then $P(W_\\tau=b)=a/(a+b)$ and $E[\\tau]=ab$. The first identity uses the bounded stopped martingale $W_{t\\wedge\\tau}$; the second uses $W_t^2-t$ at bounded times followed by monotone and bounded convergence.",
+    "assumptions": "Finite a and b. The hitting time of a single level is finite almost surely but has infinite mean.",
+    "tags": [
+      "stage-3b"
+    ]
+  },
+  {
+    "id": "result-gaussian-process-regression",
+    "name": "Conditional means in a Gaussian process",
+    "type": "key_result",
+    "category": "Stochastic Processes",
+    "subcategory": "Gaussian processes",
+    "statement": "For a centred Gaussian process, the conditional mean of $X_t$ given finitely many values is the linear combination whose error is uncorrelated with each of them. The error is then independent of the observations. For covariance $e^{-|t-s|}$ and times $r<s<t$, $E[X_t\\mid X_r,X_s]=e^{-(t-s)}X_s$, so the older value adds nothing.",
+    "assumptions": "Joint Gaussianity and a nonsingular observation covariance for uniqueness of coefficients. For other covariances older values generally matter.",
+    "tags": [
+      "stage-3b"
+    ]
+  },
+  {
+    "id": "result-birth-death-hitting",
+    "name": "Descent times and extinction in birth–death chains",
+    "type": "key_result",
+    "category": "Stochastic Processes",
+    "subcategory": "Birth-death processes",
+    "statement": "With constant birth rate λ and death rate $\\mu>\\lambda$, the expected time to descend one level is $1/(\\mu-\\lambda)$, from the first-jump equation $h=\\frac1{\\lambda+\\mu}+\\frac\\lambda{\\lambda+\\mu}2h$. If each of n individuals independently splits at rate λ and dies at rate μ, the extinction probability is 1 when $\\lambda\\le\\mu$ and $(\\mu/\\lambda)^n$ when $\\lambda>\\mu$.",
+    "assumptions": "λ,μ>0 and independent exponential clocks. The first formula requires level-independent rates; the second requires independent individuals.",
+    "tags": [
+      "stage-3b"
+    ]
+  },
+  {
+    "id": "result-levy-sums",
+    "name": "Sums of independent Lévy processes",
+    "type": "key_result",
+    "category": "Stochastic Processes",
+    "subcategory": "Levy processes",
+    "statement": "A sum of independent Lévy processes is a Lévy process. With drift b, Brownian coefficient σ and an independent Poisson process N of rate λ, $X_t=bt+\\sigma W_t+N_t$ has mean $(b+\\lambda)t$ and variance $(\\sigma^2+\\lambda)t$. For any Lévy process with finite variance, mean and variance are proportional to t.",
+    "assumptions": "Independent components started at zero with finite second moments for the moment formulas.",
+    "tags": [
+      "stage-3b"
+    ]
+  },
+  {
+    "id": "result-infinite-divisibility",
+    "name": "Laws of a Lévy process at a fixed time",
+    "type": "key_result",
+    "category": "Stochastic Processes",
+    "subcategory": "Levy processes",
+    "statement": "If X is a Lévy process with $X_0=0$, then for every n, $X_1$ is a sum of n independent identically distributed increments. Its law is therefore infinitely divisible. A bounded nonconstant random variable is never infinitely divisible: if $X_1$ lies in an interval of length L, each of n increments lies in an interval of length $L/n$, so $\\operatorname{Var}(X_1)\\le L^2/(4n)$ for every n.",
+    "assumptions": "Stationary independent increments. Normal, Poisson, compound Poisson and gamma laws are infinitely divisible.",
+    "tags": [
+      "stage-3b"
+    ]
+  },
+  {
+    "id": "result-poisson-superposition",
+    "name": "Merging and marking Poisson processes",
+    "type": "key_result",
+    "category": "Stochastic Processes",
+    "subcategory": "Poisson processes",
+    "statement": "The sum of independent Poisson processes with rates $\\lambda_1,\\ldots,\\lambda_m$ is Poisson with rate $\\lambda=\\sum_i\\lambda_i$. Successive events of the merged process are independently of type i with probability $\\lambda_i/\\lambda$, independently of the event times. The order of types can thus be studied as independent trials.",
+    "assumptions": "Independent homogeneous Poisson processes with total positive rate.",
+    "tags": [
+      "stage-3b"
+    ]
+  },
+  {
+    "id": "result-poisson-inspection",
+    "name": "Gap around a fixed time in a Poisson process",
+    "type": "key_result",
+    "category": "Stochastic Processes",
+    "subcategory": "Poisson processes",
+    "statement": "For a rate-λ Poisson process and fixed t, the time to the next event is Exp(λ), and the time back to the last event, or to 0 if there is none, has mean $(1-e^{-\\lambda t})/\\lambda$; the two are independent. The mean length of the interval covering t is therefore $(2-e^{-\\lambda t})/\\lambda$, which tends to $2/\\lambda$, twice the mean of a typical gap.",
+    "assumptions": "Homogeneous process and a fixed inspection time. Longer gaps are more likely to cover a given time.",
+    "tags": [
+      "stage-3b"
+    ]
+  },
+  {
+    "id": "result-inhomogeneous-poisson",
+    "name": "Poisson processes with a time-varying rate",
+    "type": "key_result",
+    "category": "Stochastic Processes",
+    "subcategory": "Poisson processes",
+    "statement": "An inhomogeneous Poisson process with locally integrable rate $\\lambda(t)\\ge0$ has independent increments, and its count in (s,t] is Poisson with mean $\\int_s^t\\lambda(u)\\,du$. In particular the probability of no event in (s,t] is $\\exp(-\\int_s^t\\lambda(u)\\,du)$.",
+    "assumptions": "Deterministic locally integrable rate. Increments are independent but need not be stationary.",
+    "tags": [
+      "stage-3b"
+    ]
+  },
+  {
+    "id": "result-graph-walk-return",
+    "name": "Random walk on a graph and return times",
+    "type": "key_result",
+    "category": "Stochastic Processes",
+    "subcategory": "Markov chains",
+    "statement": "The simple random walk on a finite connected undirected graph satisfies detailed balance with weights equal to the vertex degrees, so $\\pi_v=\\deg(v)/\\sum_u\\deg(u)$. For any finite irreducible chain, the expected return time to a state v is $1/\\pi_v$.",
+    "assumptions": "Finite connected graph, moves to uniformly chosen neighbours. Aperiodicity is not needed for these two statements.",
+    "tags": [
+      "stage-3b"
+    ]
+  },
+  {
+    "id": "result-jump-chain-time-average",
+    "name": "Time averages and visit averages",
+    "type": "key_result",
+    "category": "Stochastic Processes",
+    "subcategory": "Continuous-time Markov chains",
+    "statement": "For a finite irreducible continuous-time chain with exit rates $q_i>0$, let ν be the stationary law of its jump chain. The long-run fraction of visits to i is $\\nu_i$, while the long-run fraction of time in i is $\\pi_i=(\\nu_i/q_i)/\\sum_j\\nu_j/q_j$. The two laws agree exactly when all exit rates are equal.",
+    "assumptions": "Finite state space, irreducibility and positive exit rates.",
+    "tags": [
+      "stage-3b"
+    ]
   }
 ] satisfies KnowledgeObject[];

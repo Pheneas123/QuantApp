@@ -369,5 +369,126 @@ export const stage3bMappings: Record<string, ItemMapping> = {
       "lo-measure-theory-product-measures"
     ],
     "familyId": "s3b-measure-diagonal-joint-law"
+  },
+  "s3b-process-biased-ruin": {
+    "objectiveIds": [
+      "lo-random-walk-ruin-maximum"
+    ],
+    "familyId": "s3b-process-biased-ruin"
+  },
+  "s3b-process-fair-walk-duration": {
+    "objectiveIds": [
+      "lo-random-walk-ruin-maximum"
+    ],
+    "familyId": "s3b-process-fair-walk-duration"
+  },
+  "s3b-process-discrete-walk-maximum": {
+    "objectiveIds": [
+      "lo-random-walk-ruin-maximum"
+    ],
+    "familyId": "s3b-process-discrete-walk-maximum"
+  },
+  "s3b-process-hitting-time-scaling": {
+    "objectiveIds": [
+      "lo-brownian-scaling-exit"
+    ],
+    "familyId": "s3b-process-hitting-time-scaling"
+  },
+  "s3b-process-midpoint-given-endpoint": {
+    "objectiveIds": [
+      "lo-gaussian-process-conditioning"
+    ],
+    "familyId": "s3b-process-midpoint-given-endpoint"
+  },
+  "s3b-process-two-sided-exit": {
+    "objectiveIds": [
+      "lo-brownian-scaling-exit",
+      "lo-stochastic-processes-stopping-times"
+    ],
+    "familyId": "s3b-process-two-sided-exit"
+  },
+  "s3b-process-ou-conditional-mean": {
+    "objectiveIds": [
+      "lo-gaussian-process-conditioning"
+    ],
+    "familyId": "s3b-process-ou-conditional-mean"
+  },
+  "s3b-process-bridge-independence": {
+    "objectiveIds": [
+      "lo-gaussian-process-conditioning"
+    ],
+    "familyId": "s3b-process-bridge-independence"
+  },
+  "s3b-process-single-server-queue": {
+    "objectiveIds": [
+      "lo-stochastic-processes-birth-death-processes"
+    ],
+    "familyId": "s3b-process-single-server-queue"
+  },
+  "s3b-process-time-to-empty": {
+    "objectiveIds": [
+      "lo-birth-death-hitting"
+    ],
+    "familyId": "s3b-process-time-to-empty"
+  },
+  "s3b-process-branching-extinction": {
+    "objectiveIds": [
+      "lo-birth-death-hitting"
+    ],
+    "familyId": "s3b-process-branching-extinction"
+  },
+  "s3b-process-mixed-levy-moments": {
+    "objectiveIds": [
+      "lo-stochastic-processes-levy-processes"
+    ],
+    "familyId": "s3b-process-mixed-levy-moments"
+  },
+  "s3b-process-bounded-increment-law": {
+    "objectiveIds": [
+      "lo-stochastic-processes-levy-processes"
+    ],
+    "familyId": "s3b-process-bounded-increment-law"
+  },
+  "s3b-process-brownian-at-poisson-times": {
+    "objectiveIds": [
+      "lo-stochastic-processes-levy-processes"
+    ],
+    "familyId": "s3b-process-brownian-at-poisson-times"
+  },
+  "s3b-process-race-of-streams": {
+    "objectiveIds": [
+      "lo-poisson-superposition-inspection"
+    ],
+    "familyId": "s3b-process-race-of-streams"
+  },
+  "s3b-process-interval-around-inspection": {
+    "objectiveIds": [
+      "lo-poisson-superposition-inspection"
+    ],
+    "familyId": "s3b-process-interval-around-inspection"
+  },
+  "s3b-process-time-varying-rate": {
+    "objectiveIds": [
+      "lo-stochastic-processes-poisson-processes"
+    ],
+    "familyId": "s3b-process-time-varying-rate"
+  },
+  "s3b-process-reflected-information": {
+    "objectiveIds": [
+      "lo-stochastic-processes-filtrations"
+    ],
+    "familyId": "s3b-process-reflected-information"
+  },
+  "s3b-process-graph-return-time": {
+    "objectiveIds": [
+      "lo-stochastic-processes-markov-chains"
+    ],
+    "familyId": "s3b-process-graph-return-time"
+  },
+  "s3b-process-time-versus-visits": {
+    "objectiveIds": [
+      "lo-stochastic-processes-continuous-time-markov-chains"
+    ],
+    "familyId": "s3b-process-time-versus-visits"
   }
 };

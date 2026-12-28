@@ -2961,5 +2961,987 @@
       "thm-tonelli"
     ],
     "difficulty": "medium"
+  },
+  {
+    "id": "s3b-process-biased-ruin",
+    "difficultyRationale": "Requires a boundary-value recursion and a geometric sum.",
+    "verificationBasis": "Let $h(i)$ be the probability from $i$, with $h(0)=0$ and $h(3)=1$. From $h(i)=\\frac23h(i+1)+\\frac13h(i-1)$, successive differences halve: $h(i+1)-h(i)=\\frac12(h(i)-h(i-1))$. Hence $h(1)=\\frac1{1+1/2+1/4}=\\frac47$. The symmetric walk would give $1/3$, and $2/3$ is only the probability of the first step going up.",
+    "overlapReview": "The absorption-with-holding item has one transient state; this one has two interior states and a biased walk.",
+    "objectiveReview": "Directly assesses: lo-random-walk-ruin-maximum. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. References: result-gambler-ruin; the full derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3b-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "$4/7$",
+        "accepted": true,
+        "review": "1/(1+1/2+1/4)."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "$1/3$",
+        "accepted": false,
+        "review": "Value for the symmetric walk."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "$2/3$",
+        "accepted": false,
+        "review": "Only the first-step probability."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "$3/7$",
+        "accepted": false,
+        "review": "Probability of stopping at 0 instead."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Finite and numerical checks support the recorded argument; they do not prove limit theorems or statements over all laws.",
+    "sources": [
+      "Explicit derivation in this record; executable checks in scripts/verify-stage3b-code.ts"
+    ],
+    "assumptionsChecked": "Independent steps; absorbing boundaries at 0 and 3; start at 1.",
+    "objectiveIds": [
+      "lo-random-walk-ruin-maximum"
+    ],
+    "familyId": "s3b-process-biased-ruin",
+    "knowledgeIds": [
+      "result-gambler-ruin"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "s3b-process-fair-walk-duration",
+    "difficultyRationale": "One standard recursion with a simple quadratic solution.",
+    "verificationBasis": "The expected duration $d(i)$ satisfies $d(0)=d(5)=0$ and $d(i)=1+\\frac12(d(i-1)+d(i+1))$. The solution is $d(i)=i(5-i)$, so $d(2)=2\\cdot3=6$. The infinite expectation belongs to hitting a single level with no second barrier.",
+    "overlapReview": "process-bounded-walk-square supplies the expected time; here it must be found.",
+    "objectiveReview": "Directly assesses: lo-random-walk-ruin-maximum. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. References: result-gambler-ruin; the full derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3b-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "$5$",
+        "accepted": false,
+        "review": "Distance between the barriers, not the expected time."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "$6$",
+        "accepted": true,
+        "review": "2(5-2)."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "$10$",
+        "accepted": false,
+        "review": "Product of the start and the upper barrier."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "$\\infty$",
+        "accepted": false,
+        "review": "True for one-sided hitting, not for a bounded interval."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Finite and numerical checks support the recorded argument; they do not prove limit theorems or statements over all laws.",
+    "sources": [
+      "Explicit derivation in this record; executable checks in scripts/verify-stage3b-code.ts"
+    ],
+    "assumptionsChecked": "Fair independent steps; two finite barriers make the expected time finite.",
+    "objectiveIds": [
+      "lo-random-walk-ruin-maximum"
+    ],
+    "familyId": "s3b-process-fair-walk-duration",
+    "knowledgeIds": [
+      "result-gambler-ruin"
+    ],
+    "difficulty": "easy"
+  },
+  {
+    "id": "s3b-process-discrete-walk-maximum",
+    "difficultyRationale": "Requires the reflection argument with a discrete correction term.",
+    "verificationBasis": "Reflecting a path after its first visit to 2 pairs paths that end below 2 with paths that end above 2. Therefore the probability is $P(S_4\\ge2)+P(S_4>2)=\\frac5{16}+\\frac1{16}=\\frac38$. Doubling $P(S_4\\ge2)$ gives $5/8$ and counts paths ending exactly at 2 twice; unlike Brownian motion, the walk has positive probability of ending at the level.",
+    "overlapReview": "The Brownian reflection item has no mass at the barrier; this discrete version needs the endpoint correction.",
+    "objectiveReview": "Directly assesses: lo-random-walk-ruin-maximum. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. References: result-walk-reflection; the full derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3b-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "$5/16$",
+        "accepted": false,
+        "review": "Counts only paths ending at or above 2."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "$5/8$",
+        "accepted": false,
+        "review": "Counts paths ending at 2 twice."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "$3/8$",
+        "accepted": true,
+        "review": "(5+1)/16."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "$1/4$",
+        "accepted": false,
+        "review": "Probability of ending exactly at 2."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Finite and numerical checks support the recorded argument; they do not prove limit theorems or statements over all laws.",
+    "sources": [
+      "Explicit derivation in this record; executable checks in scripts/verify-stage3b-code.ts"
+    ],
+    "assumptionsChecked": "Fair independent steps; four steps; integer barrier 2.",
+    "objectiveIds": [
+      "lo-random-walk-ruin-maximum"
+    ],
+    "familyId": "s3b-process-discrete-walk-maximum",
+    "knowledgeIds": [
+      "result-walk-reflection"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "s3b-process-hitting-time-scaling",
+    "difficultyRationale": "Requires transferring a hitting event through a change of scale.",
+    "verificationBasis": "The process $B_s=a^{-1}W_{a^2s}$ is again standard Brownian motion. It reaches 1 at time $s$ exactly when $W$ reaches $a$ at time $a^2s$, so $T_a=a^2T_1^B$, where $T_1^B$ has the law of $T_1$. Doubling the distance therefore multiplies typical hitting times by four, not by two.",
+    "overlapReview": "Existing Brownian items recall covariance, path variation and reflection; none uses scaling.",
+    "objectiveReview": "Directly assesses: lo-brownian-scaling-exit. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. References: result-brownian-scaling; the full derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3b-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "$T_a$ has the law of $a\\,T_1$",
+        "accepted": false,
+        "review": "Scales time like space."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "$T_a$ has the law of $\\sqrt a\\,T_1$",
+        "accepted": false,
+        "review": "Inverts the space-time exponent."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "$T_a$ has the law of $T_1+a$",
+        "accepted": false,
+        "review": "A shift does not preserve the scaling of the process."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "$T_a$ has the law of $a^2T_1$",
+        "accepted": true,
+        "review": "Time scales with the square of distance."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Finite and numerical checks support the recorded argument; they do not prove limit theorems or statements over all laws.",
+    "sources": [
+      "Explicit derivation in this record; executable checks in scripts/verify-stage3b-code.ts"
+    ],
+    "assumptionsChecked": "a>0; Brownian motion starts at zero and hits each level almost surely.",
+    "objectiveIds": [
+      "lo-brownian-scaling-exit"
+    ],
+    "familyId": "s3b-process-hitting-time-scaling",
+    "knowledgeIds": [
+      "result-brownian-scaling"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "s3b-process-midpoint-given-endpoint",
+    "difficultyRationale": "Requires conditioning backwards in time on a Gaussian pair.",
+    "verificationBasis": "The pair is jointly Gaussian with $\\operatorname{Cov}(W_1,W_2)=1$ and $\\operatorname{Var}(W_2)=2$. The conditional mean is $\\frac12\\cdot3=\\frac32$ and the conditional variance is $1-\\frac{1^2}2=\\frac12$. Knowing the endpoint shifts the mean and also reduces the uncertainty. The value $N(3,1)$ would describe $W_2$ given $W_1=3$.",
+    "overlapReview": "Existing items condition forwards through the martingale property; none conditions on a future value.",
+    "objectiveReview": "Directly assesses: lo-gaussian-process-conditioning. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. References: result-brownian-bridge; the full derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3b-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "$N(3/2,1/2)$",
+        "accepted": true,
+        "review": "Mean 3/2 and variance 1-1/2."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "$N(3/2,1)$",
+        "accepted": false,
+        "review": "Omits the reduction in variance."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "$N(3,1)$",
+        "accepted": false,
+        "review": "Reverses past and future."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "$N(0,1)$",
+        "accepted": false,
+        "review": "Ignores the information."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Finite and numerical checks support the recorded argument; they do not prove limit theorems or statements over all laws.",
+    "sources": [
+      "Explicit derivation in this record; executable checks in scripts/verify-stage3b-code.ts"
+    ],
+    "assumptionsChecked": "Joint Gaussianity; W starts at zero.",
+    "objectiveIds": [
+      "lo-gaussian-process-conditioning"
+    ],
+    "familyId": "s3b-process-midpoint-given-endpoint",
+    "knowledgeIds": [
+      "result-brownian-bridge"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "s3b-process-two-sided-exit",
+    "difficultyRationale": "Uses two martingales and a limiting argument to find two quantities.",
+    "verificationBasis": "The stopped process is bounded, so optional stopping gives $0=E[W_\\tau]=2p-(1-p)$ and $p=\\frac13$. Applying it to $W_t^2-t$ at $\\tau\\wedge n$ and letting $n\\to\\infty$ gives $E[\\tau]=E[W_\\tau^2]=\\frac13\\cdot4+\\frac23\\cdot1=2$. The nearer barrier is hit more often, with probability $2/3$.",
+    "overlapReview": "Existing optional-stopping items test hypotheses or a discrete walk; none computes a Brownian exit law.",
+    "objectiveReview": "Directly assesses: lo-brownian-scaling-exit, lo-stochastic-processes-stopping-times. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. References: result-brownian-exit; the full derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3b-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "$(1/2,2)$",
+        "accepted": false,
+        "review": "Ignores the asymmetric distances."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "$(1/3,2)$",
+        "accepted": true,
+        "review": "p=1/3 and E[τ]=4/3+2/3."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "$(1/3,1)$",
+        "accepted": false,
+        "review": "Gives the wrong second moment of the exit position."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "$(2/3,2)$",
+        "accepted": false,
+        "review": "Assigns the probability of the nearer barrier to the farther one."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Finite and numerical checks support the recorded argument; they do not prove limit theorems or statements over all laws.",
+    "sources": [
+      "Explicit derivation in this record; executable checks in scripts/verify-stage3b-code.ts"
+    ],
+    "assumptionsChecked": "Finite interval containing the start; the exit time is integrable.",
+    "objectiveIds": [
+      "lo-brownian-scaling-exit",
+      "lo-stochastic-processes-stopping-times"
+    ],
+    "familyId": "s3b-process-two-sided-exit",
+    "knowledgeIds": [
+      "result-brownian-exit"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "s3b-process-ou-conditional-mean",
+    "difficultyRationale": "Requires verifying orthogonality to two observations.",
+    "verificationBasis": "The candidate $e^{-1}X_1$ leaves the residual $R=X_2-e^{-1}X_1$. Then $\\operatorname{Cov}(R,X_1)=e^{-1}-e^{-1}=0$ and $\\operatorname{Cov}(R,X_0)=e^{-2}-e^{-1}e^{-1}=0$. Joint Gaussianity makes $R$ independent of $(X_0,X_1)$, so the conditional mean is $e^{-1}\\cdot2$. Once $X_1$ is known, the older value $X_0$ adds nothing for this covariance.",
+    "overlapReview": "Existing Gaussian items test joint normality and positivity; the Stochastic Calculus item finds this covariance but does not condition.",
+    "objectiveReview": "Directly assesses: lo-gaussian-process-conditioning. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. References: result-gaussian-process-regression; the full derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3b-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "$2$",
+        "accepted": false,
+        "review": "Omits decay of correlation over one unit of time."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "$2e^{-1}+e^{-2}$",
+        "accepted": false,
+        "review": "Adds both predictors as if the observations were uncorrelated."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "$2e^{-1}$",
+        "accepted": true,
+        "review": "Residual is uncorrelated with both observations."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "$e^{-2}$",
+        "accepted": false,
+        "review": "Uses only the older observation."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Finite and numerical checks support the recorded argument; they do not prove limit theorems or statements over all laws.",
+    "sources": [
+      "Explicit derivation in this record; executable checks in scripts/verify-stage3b-code.ts"
+    ],
+    "assumptionsChecked": "Centred jointly Gaussian process with the stated covariance.",
+    "objectiveIds": [
+      "lo-gaussian-process-conditioning"
+    ],
+    "familyId": "s3b-process-ou-conditional-mean",
+    "knowledgeIds": [
+      "result-gaussian-process-regression"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "s3b-process-bridge-independence",
+    "difficultyRationale": "Requires a variance and a process-level independence argument.",
+    "verificationBasis": "$\\operatorname{Var}(W_{1/2}-\\frac12W_1)=\\frac12-2\\cdot\\frac12\\cdot\\frac12+\\frac14=\\frac14$. For each $t$, $\\operatorname{Cov}(B_t,W_1)=t-t\\cdot1=0$. Every finite collection from $B$ together with $W_1$ is jointly Gaussian, so zero covariances give independence of the whole process from $W_1$. The subtraction removes exactly the part of the path explained by its endpoint.",
+    "overlapReview": "The calculus item on this process finds its quadratic variation; this one concerns its covariance with the endpoint.",
+    "objectiveReview": "Directly assesses: lo-gaussian-process-conditioning. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. References: result-brownian-bridge; the full derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3b-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "$1/4$; dependent",
+        "accepted": false,
+        "review": "Covariances with the endpoint vanish."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "$1/2$; independent",
+        "accepted": false,
+        "review": "Omits the cross term and endpoint variance."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "$1/2$; dependent",
+        "accepted": false,
+        "review": "Both parts are wrong."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "$1/4$; independent",
+        "accepted": true,
+        "review": "Variance 1/4 and zero covariance under joint Gaussianity."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Finite and numerical checks support the recorded argument; they do not prove limit theorems or statements over all laws.",
+    "sources": [
+      "Explicit derivation in this record; executable checks in scripts/verify-stage3b-code.ts"
+    ],
+    "assumptionsChecked": "All variables are linear functions of one Gaussian process.",
+    "objectiveIds": [
+      "lo-gaussian-process-conditioning"
+    ],
+    "familyId": "s3b-process-bridge-independence",
+    "knowledgeIds": [
+      "result-brownian-bridge"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "s3b-process-single-server-queue",
+    "difficultyRationale": "Combines balance, normalisation and a moment.",
+    "verificationBasis": "Local balance gives $2\\pi_n=3\\pi_{n+1}$, so $\\pi_n=\\pi_0(2/3)^n$. Normalising gives $\\pi_0=1-\\frac23=\\frac13$. The mean of this geometric law is $\\frac{2/3}{1-2/3}=2$. The utilisation $2/3$ is the probability of being above 0, not of being at 0, and not the mean.",
+    "overlapReview": "The immigration–death item has state-dependent death rates and a Poisson law; constant rates give a geometric law here.",
+    "objectiveReview": "Directly assesses: lo-stochastic-processes-birth-death-processes. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. References: result-birth-death-balance; the full derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3b-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "$1/3$ and $2$",
+        "accepted": true,
+        "review": "Geometric law with ratio 2/3."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "$2/3$ and $2$",
+        "accepted": false,
+        "review": "Swaps the empty and busy probabilities."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "$1/3$ and $2/3$",
+        "accepted": false,
+        "review": "Reports the utilisation as the mean."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "$1/2$ and $1$",
+        "accepted": false,
+        "review": "Corresponds to ratio 1/2."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Finite and numerical checks support the recorded argument; they do not prove limit theorems or statements over all laws.",
+    "sources": [
+      "Explicit derivation in this record; executable checks in scripts/verify-stage3b-code.ts"
+    ],
+    "assumptionsChecked": "Birth rate is below the death rate, so the masses are summable; rates are bounded, so there is no explosion.",
+    "objectiveIds": [
+      "lo-stochastic-processes-birth-death-processes"
+    ],
+    "familyId": "s3b-process-single-server-queue",
+    "knowledgeIds": [
+      "result-birth-death-balance"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "s3b-process-time-to-empty",
+    "difficultyRationale": "Requires a first-jump equation using repetition across levels.",
+    "verificationBasis": "From 1 the mean holding time is $\\frac1{1+3}=\\frac14$. With probability $\\frac14$ the chain moves to 2, and it must then descend one level twice, taking $2h$ on average because the rates do not depend on the level. Hence $h=\\frac14+\\frac14(2h)$, so $h=\\frac12$. This equals $\\frac1{3-1}$; the value $\\frac13$ ignores births.",
+    "overlapReview": "Existing birth–death items concern stationary laws and explosion; none finds a hitting time.",
+    "objectiveReview": "Directly assesses: lo-birth-death-hitting. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. References: result-birth-death-hitting; the full derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3b-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "$1/3$",
+        "accepted": false,
+        "review": "Mean death time with no births."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "$1/4$",
+        "accepted": false,
+        "review": "Mean of the first holding time only."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "$1/2$",
+        "accepted": true,
+        "review": "Solution of h=1/4+h/2."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "$1$",
+        "accepted": false,
+        "review": "Twice the solution."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Finite and numerical checks support the recorded argument; they do not prove limit theorems or statements over all laws.",
+    "sources": [
+      "Explicit derivation in this record; executable checks in scripts/verify-stage3b-code.ts"
+    ],
+    "assumptionsChecked": "Level-independent rates; finiteness is supplied and also follows from downward drift.",
+    "objectiveIds": [
+      "lo-birth-death-hitting"
+    ],
+    "familyId": "s3b-process-time-to-empty",
+    "knowledgeIds": [
+      "result-birth-death-hitting"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "s3b-process-branching-extinction",
+    "difficultyRationale": "Requires a quadratic, root selection and independence across founders.",
+    "verificationBasis": "With $n$ individuals the total rates are $2n$ and $n$, so each jump is up with probability $\\frac23$ and down with probability $\\frac13$, whatever $n\\ge1$ is. If $x$ is the extinction probability from one individual, then $x=\\frac13+\\frac23x^2$, with roots 1 and $\\frac12$. Upward drift selects the smaller root. Independent family lines give $x^3=\\frac18$.",
+    "overlapReview": "No existing item treats extinction; the pure-birth items concern explosion.",
+    "objectiveReview": "Directly assesses: lo-birth-death-hitting. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. References: result-birth-death-hitting; the full derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3b-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "$1/2$",
+        "accepted": false,
+        "review": "Extinction probability from one individual."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "$1/8$",
+        "accepted": true,
+        "review": "(1/2)³."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "$1/3$",
+        "accepted": false,
+        "review": "Probability that the first jump is a death."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "$0$",
+        "accepted": false,
+        "review": "A positive extinction probability remains despite growth on average."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Finite and numerical checks support the recorded argument; they do not prove limit theorems or statements over all laws.",
+    "sources": [
+      "Explicit derivation in this record; executable checks in scripts/verify-stage3b-code.ts"
+    ],
+    "assumptionsChecked": "Independent individuals with constant rates; 0 is absorbing; linear rates do not explode.",
+    "objectiveIds": [
+      "lo-birth-death-hitting"
+    ],
+    "familyId": "s3b-process-branching-extinction",
+    "knowledgeIds": [
+      "result-birth-death-hitting"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "s3b-process-mixed-levy-moments",
+    "difficultyRationale": "Adds the moments of independent standard components.",
+    "verificationBasis": "The means add: $2t+0+4t=6t$. By independence the variances add: $9t$ from $3W_t$ and $4t$ from $N_t$, giving $13t$. The deterministic drift adds to the mean only. Both moments grow linearly in $t$, as they must for a Lévy process with finite variance.",
+    "overlapReview": "The compound-Poisson item finds jump moments; this one combines drift, a diffusion part and a jump part.",
+    "objectiveReview": "Directly assesses: lo-stochastic-processes-levy-processes. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. References: result-levy-sums; the full derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3b-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "$2t$ and $13t$",
+        "accepted": false,
+        "review": "Omits the mean of the Poisson part."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "$6t$ and $7t$",
+        "accepted": false,
+        "review": "Uses 3 rather than 9 for the Brownian variance."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "$6t$ and $15t$",
+        "accepted": false,
+        "review": "Counts the drift 2t as variance."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "$6t$ and $13t$",
+        "accepted": true,
+        "review": "2+4 and 9+4 per unit time."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Finite and numerical checks support the recorded argument; they do not prove limit theorems or statements over all laws.",
+    "sources": [
+      "Explicit derivation in this record; executable checks in scripts/verify-stage3b-code.ts"
+    ],
+    "assumptionsChecked": "Independence of W and N; finite second moments.",
+    "objectiveIds": [
+      "lo-stochastic-processes-levy-processes"
+    ],
+    "familyId": "s3b-process-mixed-levy-moments",
+    "knowledgeIds": [
+      "result-levy-sums"
+    ],
+    "difficulty": "easy"
+  },
+  {
+    "id": "s3b-process-bounded-increment-law",
+    "difficultyRationale": "Requires a support argument, a variance bound and a limit over partitions.",
+    "verificationBasis": "For each $n$, $X_1$ is a sum of $n$ i.i.d. increments $Y$. If $0\\le X_1\\le1$ almost surely, each $Y$ lies in $[0,1/n]$ almost surely; otherwise all $n$ increments could simultaneously exceed $1/n$, or all be negative, with positive probability. Hence $\\operatorname{Var}(Y)\\le\\frac1{4n^2}$ and $\\operatorname{Var}(X_1)\\le\\frac1{4n}$ for every $n$, so $X_1$ would be constant. The uniform law has variance $\\frac1{12}$. Laws of $X_1$ must be infinitely divisible.",
+    "overlapReview": "Existing Lévy items recall the definition or test stationarity of increments; none restricts the possible laws at a fixed time.",
+    "objectiveReview": "Directly assesses: lo-stochastic-processes-levy-processes. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. References: result-infinite-divisibility; the full derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3b-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "Yes, by taking independent uniform increments.",
+        "accepted": false,
+        "review": "Sums of independent uniforms are not uniform."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "No: a sum of $n$ bounded i.i.d. increments has variance tending to 0 as $n$ grows.",
+        "accepted": true,
+        "review": "The variance bound 1/(4n) contradicts 1/12."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "Yes, because every law is the law of some Lévy process at time 1.",
+        "accepted": false,
+        "review": "Bounded nonconstant laws are excluded."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "No, because $X_1$ must be normal or Poisson.",
+        "accepted": false,
+        "review": "Compound Poisson and many other laws are possible."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Finite and numerical checks support the recorded argument; they do not prove limit theorems or statements over all laws.",
+    "sources": [
+      "Explicit derivation in this record; executable checks in scripts/verify-stage3b-code.ts"
+    ],
+    "assumptionsChecked": "Stationary independent increments over equal subintervals; the bound holds for every n.",
+    "objectiveIds": [
+      "lo-stochastic-processes-levy-processes"
+    ],
+    "familyId": "s3b-process-bounded-increment-law",
+    "knowledgeIds": [
+      "result-infinite-divisibility"
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "s3b-process-brownian-at-poisson-times",
+    "difficultyRationale": "Requires identifying a random time change and an atom in a mixture.",
+    "verificationBasis": "Between Poisson events $X$ is constant, and at each event it jumps by an independent $N(0,1)$ increment, so $X$ is a compound Poisson process. The event $X_1=0$ has probability $P(N_1=0)=e^{-2}$, because any positive number of normal jumps has a continuous sum. Although $\\operatorname{Var}(X_1)=E[N_1]=2$, the law is a mixture with an atom at 0, not $N(0,2)$.",
+    "overlapReview": "The nonlinear-clock item uses a deterministic clock and loses stationarity; a Poisson clock keeps the Lévy property.",
+    "objectiveReview": "Directly assesses: lo-stochastic-processes-levy-processes. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. References: result-compound-poisson; the full derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3b-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "$X$ has continuous paths.",
+        "accepted": false,
+        "review": "Paths jump at Poisson events."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "$X_1\\sim N(0,2)$.",
+        "accepted": false,
+        "review": "Matches the variance but misses the atom at zero."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "$P(X_1=0)=e^{-2}$.",
+        "accepted": true,
+        "review": "Exactly the event of no Poisson event by time 1."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "$P(X_1=0)=0$.",
+        "accepted": false,
+        "review": "No event has positive probability."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Finite and numerical checks support the recorded argument; they do not prove limit theorems or statements over all laws.",
+    "sources": [
+      "Explicit derivation in this record; executable checks in scripts/verify-stage3b-code.ts"
+    ],
+    "assumptionsChecked": "Independence of W and N; W evaluated at integer times.",
+    "objectiveIds": [
+      "lo-stochastic-processes-levy-processes"
+    ],
+    "familyId": "s3b-process-brownian-at-poisson-times",
+    "knowledgeIds": [
+      "result-compound-poisson"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "s3b-process-race-of-streams",
+    "difficultyRationale": "Requires superposition, independent marks and an exact stopping condition.",
+    "verificationBasis": "In the merged process of rate 5, each event is independently of type A with probability $\\frac25$ and of type B with probability $\\frac35$. The required order is A, A, B, with probability $(\\frac25)^2\\cdot\\frac35=\\frac{12}{125}$. The value $\\frac4{25}$ is the probability of at least two type A events before the first B.",
+    "overlapReview": "The Probability item on Poisson competition conditions on a total count; this one concerns the order of events.",
+    "objectiveReview": "Directly assesses: lo-poisson-superposition-inspection. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. References: result-poisson-superposition; the full derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3b-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "$12/125$",
+        "accepted": true,
+        "review": "Order A, A, B."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "$4/25$",
+        "accepted": false,
+        "review": "Does not require the third event to be B."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "$18/125$",
+        "accepted": false,
+        "review": "Uses one A and two B factors."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "$36/125$",
+        "accepted": false,
+        "review": "Counts every arrangement of two A and one B."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Finite and numerical checks support the recorded argument; they do not prove limit theorems or statements over all laws.",
+    "sources": [
+      "Explicit derivation in this record; executable checks in scripts/verify-stage3b-code.ts"
+    ],
+    "assumptionsChecked": "Independent homogeneous processes; simultaneous events have probability zero.",
+    "objectiveIds": [
+      "lo-poisson-superposition-inspection"
+    ],
+    "familyId": "s3b-process-race-of-streams",
+    "knowledgeIds": [
+      "result-poisson-superposition"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "s3b-process-interval-around-inspection",
+    "difficultyRationale": "Requires separate forward and backward laws and explains a counterintuitive bias.",
+    "verificationBasis": "By independent increments the time from $t$ to the next event is $\\operatorname{Exp}(\\lambda)$, with mean $1/\\lambda$. Looking back, the time since the last event exceeds $s<t$ exactly when there is no event in $(t-s,t]$, which has probability $e^{-\\lambda s}$, so its mean is $\\int_0^te^{-\\lambda s}ds=\\frac{1-e^{-\\lambda t}}\\lambda$. The sum tends to $\\frac2\\lambda$. A fixed time is more likely to fall in a long gap, so the covering gap is longer on average than a typical one.",
+    "overlapReview": "Existing Poisson items cover counts and conditional counts; none treats the gap around a fixed time.",
+    "objectiveReview": "Directly assesses: lo-poisson-superposition-inspection. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. References: result-poisson-inspection; the full derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3b-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "$1/\\lambda$",
+        "accepted": false,
+        "review": "Mean of a typical gap, ignoring length bias."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "$1/(2\\lambda)$",
+        "accepted": false,
+        "review": "Mean distance to an end if the gap were typical and t its uniform point."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "$3/\\lambda$",
+        "accepted": false,
+        "review": "Overcounts one exponential part."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "$2/\\lambda$",
+        "accepted": true,
+        "review": "Two parts, each with limiting mean 1/λ."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Finite and numerical checks support the recorded argument; they do not prove limit theorems or statements over all laws.",
+    "sources": [
+      "Explicit derivation in this record; executable checks in scripts/verify-stage3b-code.ts"
+    ],
+    "assumptionsChecked": "Homogeneous rate λ>0; fixed observation time independent of the process.",
+    "objectiveIds": [
+      "lo-poisson-superposition-inspection"
+    ],
+    "familyId": "s3b-process-interval-around-inspection",
+    "knowledgeIds": [
+      "result-poisson-inspection"
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "s3b-process-time-varying-rate",
+    "difficultyRationale": "One integral followed by a standard probability.",
+    "verificationBasis": "The count in $(1,2]$ is Poisson with mean $\\int_1^22t\\,dt=4-1=3$, so the probability of zero events is $e^{-3}$. Using the rate at the left or right endpoint alone gives $e^{-2}$ or $e^{-4}$. The value $3e^{-3}$ is the probability of exactly one event.",
+    "overlapReview": "All existing Poisson items have a constant rate; the nonlinear-clock item asks about increments, not probabilities.",
+    "objectiveReview": "Directly assesses: lo-stochastic-processes-poisson-processes. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. References: result-inhomogeneous-poisson; the full derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3b-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "$e^{-2}$",
+        "accepted": false,
+        "review": "Uses the rate at time 1."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "$e^{-3}$",
+        "accepted": true,
+        "review": "Integrated rate 3."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "$e^{-4}$",
+        "accepted": false,
+        "review": "Uses the rate at time 2."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "$3e^{-3}$",
+        "accepted": false,
+        "review": "Probability of exactly one event."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Finite and numerical checks support the recorded argument; they do not prove limit theorems or statements over all laws.",
+    "sources": [
+      "Explicit derivation in this record; executable checks in scripts/verify-stage3b-code.ts"
+    ],
+    "assumptionsChecked": "Independent increments with integrated intensity as mean.",
+    "objectiveIds": [
+      "lo-stochastic-processes-poisson-processes"
+    ],
+    "familyId": "s3b-process-time-varying-rate",
+    "knowledgeIds": [
+      "result-inhomogeneous-poisson"
+    ],
+    "difficulty": "easy"
+  },
+  {
+    "id": "s3b-process-reflected-information",
+    "difficultyRationale": "Requires a symmetry argument and the meaning of measurability with respect to coarser information.",
+    "verificationBasis": "The paths $S$ and $-S$ have the same law and produce the same absolute values. Hence $E[S_n\\mid\\mathcal G_n]=E[-S_n\\mid\\mathcal G_n]$, so the conditional mean is 0. If $S_n$ were $\\mathcal G_n$-measurable it would equal its conditional mean and vanish almost surely. That is false: $P(S_1=\\pm1)=1$, and $P(S_n\\ne0)>0$ for every $n\\ge1$. The smaller filtration records distance but never the sign.",
+    "overlapReview": "The enlargement item adds information to a filtration; this one removes it.",
+    "objectiveReview": "Directly assesses: lo-stochastic-processes-filtrations. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. References: def-adapted-process, def-conditional-expectation; the full derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3b-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "$S_n$ is $\\mathcal G_n$-measurable.",
+        "accepted": false,
+        "review": "The sign cannot be recovered from absolute values."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "$|S_n|$ is not $\\mathcal G_n$-measurable.",
+        "accepted": false,
+        "review": "It is one of the generators."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "$S_n$ is not $\\mathcal G_n$-measurable, and $E[S_n\\mid\\mathcal G_n]=0$.",
+        "accepted": true,
+        "review": "Reflection symmetry gives conditional mean zero."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "$E[S_n\\mid\\mathcal G_n]=|S_n|$.",
+        "accepted": false,
+        "review": "Would require S_n to be nonnegative."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Finite and numerical checks support the recorded argument; they do not prove limit theorems or statements over all laws.",
+    "sources": [
+      "Explicit derivation in this record; executable checks in scripts/verify-stage3b-code.ts"
+    ],
+    "assumptionsChecked": "Fair steps and start at zero, so the reflected path has the same law.",
+    "objectiveIds": [
+      "lo-stochastic-processes-filtrations"
+    ],
+    "familyId": "s3b-process-reflected-information",
+    "knowledgeIds": [
+      "def-adapted-process",
+      "def-conditional-expectation"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "s3b-process-graph-return-time",
+    "difficultyRationale": "Combines reversibility on a graph with the return-time formula.",
+    "verificationBasis": "For a random walk on a connected graph, the stationary probability of a vertex is its degree divided by the sum of degrees. The degrees of A, B, C, D are 3, 2, 2, 1, with sum 8, so $\\pi_D=\\frac18$. For an irreducible finite chain the expected return time to a state is $1/\\pi$, giving 8. A uniform stationary law would give 4, but it is not stationary because the degrees differ.",
+    "overlapReview": "Existing chain items compute stationary laws of given matrices; none uses return times or graph structure.",
+    "objectiveReview": "Directly assesses: lo-stochastic-processes-markov-chains. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. References: result-graph-walk-return; the full derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3b-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "$4$",
+        "accepted": false,
+        "review": "Assumes a uniform stationary law."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "$8$",
+        "accepted": true,
+        "review": "Reciprocal of 1/8."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "$7$",
+        "accepted": false,
+        "review": "Expected time from A to D, omitting the first step."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "$2$",
+        "accepted": false,
+        "review": "Shortest possible return, not the mean."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Finite and numerical checks support the recorded argument; they do not prove limit theorems or statements over all laws.",
+    "sources": [
+      "Explicit derivation in this record; executable checks in scripts/verify-stage3b-code.ts"
+    ],
+    "assumptionsChecked": "Connected finite undirected graph with simple edges.",
+    "objectiveIds": [
+      "lo-stochastic-processes-markov-chains"
+    ],
+    "familyId": "s3b-process-graph-return-time",
+    "knowledgeIds": [
+      "result-graph-walk-return"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "s3b-process-time-versus-visits",
+    "difficultyRationale": "Requires distinguishing two long-run averages for the same process.",
+    "verificationBasis": "Visits alternate, so half of them are to state 0. The mean stay is 1 in state 0 and $\\frac14$ in state 1, so the fraction of time in state 0 is $\\frac1{1+1/4}=\\frac45$. The stationary law of the chain weights the visit frequencies by mean holding times. It differs from the stationary law of the jump chain whenever the exit rates differ.",
+    "overlapReview": "The transient two-state item finds a probability at time t; this one compares time averages with visit averages.",
+    "objectiveReview": "Directly assesses: lo-stochastic-processes-continuous-time-markov-chains. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. References: result-jump-chain-time-average; the full derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3b-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "$4/5$ of the time and $1/2$ of the visits",
+        "accepted": true,
+        "review": "Mean stays 1 and 1/4; alternating visits."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "$1/2$ of the time and $1/2$ of the visits",
+        "accepted": false,
+        "review": "Ignores the different holding times."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "$1/5$ of the time and $1/2$ of the visits",
+        "accepted": false,
+        "review": "Weights by exit rates instead of mean stays."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "$4/5$ of the time and $4/5$ of the visits",
+        "accepted": false,
+        "review": "Applies the time weights to visits."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Finite and numerical checks support the recorded argument; they do not prove limit theorems or statements over all laws.",
+    "sources": [
+      "Explicit derivation in this record; executable checks in scripts/verify-stage3b-code.ts"
+    ],
+    "assumptionsChecked": "Finite irreducible chain with positive exit rates.",
+    "objectiveIds": [
+      "lo-stochastic-processes-continuous-time-markov-chains"
+    ],
+    "familyId": "s3b-process-time-versus-visits",
+    "knowledgeIds": [
+      "result-jump-chain-time-average"
+    ],
+    "difficulty": "medium"
   }
 ]

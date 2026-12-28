@@ -248,5 +248,40 @@ answer('measure-singular-continuous-law','It has no atoms, yet it is carried by 
 // n diagonal squares of side 1/n cover the diagonal with total area 1/n.
 for(const n of [10,1000])close(n*(1/n)**2,1/n);answer('measure-diagonal-joint-law','It is singular to $\\lambda^2$, although both marginals have densities.');
 
+// Stochastic Processes. Small boundary-value systems are solved by iteration to convergence.
+const solve=(n:number,step:(h:number[],i:number)=>number,iters=4000)=>{let h=Array(n).fill(0);for(let t=0;t<iters;t++)h=h.map((_,i)=>step(h,i));return h;};
+close(solve(4,(h,i)=>i===0?0:i===3?1:2/3*h[i+1]+1/3*h[i-1])[1],4/7);answer('process-biased-ruin','$4/7$');
+close(solve(6,(h,i)=>i%5===0?0:1+(h[i-1]+h[i+1])/2)[2],6);answer('process-fair-walk-duration','$6$');
+{const maxima=range(16).map(m=>{let s=0,top=0;for(let i=0;i<4;i++){s+=(m>>i)&1?1:-1;top=Math.max(top,s);}return top;});close(maxima.filter(x=>x>=2).length/16,3/8);}
+answer('process-discrete-walk-maximum','$3/8$');
+// P(T_a≤t)=2(1-Φ(a/√t)); compare with the law of a²T_1 and with each other candidate.
+{const cdfT=(a:number,t:number)=>2*(1-Phi(a/Math.sqrt(t)));for(const a of [.5,2,3])for(const t of [.7,4,9]){close(cdfT(a,t),cdfT(1,t/a**2),1e-9);assert.ok(Math.abs(cdfT(a,t)-cdfT(1,t/a))>1e-3);}}
+answer('process-hitting-time-scaling','$T_a$ has the law of $a^2T_1$');
+// Conditional law from the joint density ratio p(x)p(3-x)/p₂(3).
+{const joint=(x:number)=>normal(x)*normal(3-x),z=integrate(joint,-10,13,20000),m=integrate(x=>x*joint(x),-10,13,20000)/z;close(m,1.5,1e-8);close(integrate(x=>(x-m)**2*joint(x),-10,13,20000)/z,.5,1e-8);}
+answer('process-midpoint-given-endpoint','$N(3/2,1/2)$');
+// Embedded fair walk with mesh 1/k: exit probability is exact; duration/k² equals ab.
+for(const k of [1,2,4]){const n=3*k+1;close(solve(n,(h,i)=>i===0?0:i===n-1?1:(h[i-1]+h[i+1])/2)[k],1/3,1e-9);close(solve(n,(h,i)=>i===0||i===n-1?0:1+(h[i-1]+h[i+1])/2)[k]/k**2,2,1e-8);}
+answer('process-two-sided-exit','$(1/3,2)$');
+{const r=Math.exp(-1),r2=r*r,det=1-r*r,a=(r2-r*r)/det,b=(r-r*r2)/det;close(a*1+b*2,2*r);}answer('process-ou-conditional-mean','$2e^{-1}$');
+{const cov=(s:number,t:number)=>Math.min(s,t);close(cov(.5,.5)-2*.5*cov(.5,1)+.25,.25);for(const t of [.1,.5,.9])close(cov(t,1)-t*cov(1,1),0);}answer('process-bridge-independence','$1/4$; independent');
+{const w=range(400).map(n=>(2/3)**n),z=sum(w);close(w[0]/z,1/3);close(sum(w.map((x,n)=>n*x))/z,2);}answer('process-single-server-queue','$1/3$ and $2$');
+{const n=60,h=solve(n,(h,i)=>i===0?0:1/4+3/4*h[i-1]+1/4*(i===n-1?h[i]:h[i+1]),6000);close(h[1],1/2,1e-9);}answer('process-time-to-empty','$1/2$');
+{let x=0;for(let i=0;i<500;i++)x=1/3+2/3*x*x;close(x**3,1/8);const n=80,h=solve(n,(h,i)=>i===0?1:i===n-1?0:2/3*h[i+1]+1/3*h[i-1]);close(h[3],1/8);}answer('process-branching-extinction','$1/8$');
+{const l=4,ks=range(60),fac=(k:number)=>Math.exp(-l+k*Math.log(l)-sum(range(k,1).map(Math.log))),m=sum(ks.map(k=>k*fac(k))),v=sum(ks.map(k=>k*k*fac(k)))-m*m;close(2+m,6);close(9+v,13);}answer('process-mixed-levy-moments','$6t$ and $13t$');
+for(const n of [4,40,400])assert.ok(1/(4*n)<1/12);// contradicts the uniform variance once n>3
+answer('process-bounded-increment-law','No: a sum of $n$ bounded i.i.d. increments has variance tending to 0 as $n$ grows.');
+// Mixture CDF jump at zero: only the zero-count component is discontinuous.
+{const weights=range(40).map(k=>poisson(2,k)),cdfX=(x:number)=>sum(weights.map((w,k)=>w*(k===0?(x>=0?1:0):Phi(x/Math.sqrt(k)))));close(cdfX(0)-cdfX(-1e-9),Math.exp(-2),1e-7);}
+answer('process-brownian-at-poisson-times','$P(X_1=0)=e^{-2}$.');
+// Condition on the first B time s: Poisson(2s) type A count, integrated against its density.
+close(integrate(s=>Math.exp(-2*s)*(2*s)**2/2*3*Math.exp(-3*s),0,20,20000),12/125,1e-7);answer('process-race-of-streams','$12/125$');
+for(const [l,t] of [[1,30],[2,15]]){const age=integrate(s=>Math.exp(-l*s),0,t,20000),ahead=integrate(s=>Math.exp(-l*s),0,40/l,20000);close(age+ahead,2/l,1e-5);}answer('process-interval-around-inspection','$2/\\lambda$');
+{const n=20000,h=1/n;let p=1;for(let i=0;i<n;i++)p*=1-2*(1+(i+.5)*h)*h;assert.ok(Math.abs(p-Math.exp(-3))<1e-4);}answer('process-time-varying-rate','$e^{-3}$');
+{const groups=new Map<string,number[]>();for(const m of range(32)){let s=0;const seen:number[]=[];for(let i=0;i<5;i++){s+=(m>>i)&1?1:-1;seen.push(Math.abs(s));}const key=seen.join();groups.set(key,[...groups.get(key)??[],s]);}for(const g of groups.values()){close(sum(g),0);assert.ok(new Set(g).size>1);}}
+answer('process-reflected-information','$S_n$ is not $\\mathcal G_n$-measurable, and $E[S_n\\mid\\mathcal G_n]=0$.');
+{const nbr=[[1,2,3],[0,2],[0,1],[0]],h=solve(4,(h,i)=>i===3?0:1+sum(nbr[i].map(j=>h[j]))/nbr[i].length);close(1+h[0],8,1e-9);}answer('process-graph-return-time','$8$');
+{const pi=[4/5,1/5];close(pi[0]*1,pi[1]*4);close(sum(pi),1);const visits=[pi[0]*1,pi[1]*4];close(visits[0]/sum(visits),1/2);}answer('process-time-versus-visits','$4/5$ of the time and $1/2$ of the visits');
+
 assert.equal(checked.size,stage3bQuestions.length);
 console.log(`PASS: ${checked.size}/${stage3bQuestions.length} Stage 3B keys cross-checked by enumeration, exact sums, quadrature or explicit laws. Limit theorems and statements over all laws rest on the derivations in the ledger; finite checks are supplementary.`);
