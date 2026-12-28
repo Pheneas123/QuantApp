@@ -14,20 +14,15 @@ import { parseAttempts } from '../src/features/quick-practice/progress';
 import { updateSchedule, objectiveEvidence, type ReviewEvent } from '../src/features/learning/scheduling';
 const baseline = JSON.parse(readFileSync('tests/fixtures/stage3a-baseline.json','utf8'));
 const ledger = JSON.parse(readFileSync('tests/fixtures/stage3a-review-ledger.json','utf8'));
+// Question wording, answers and keys are frozen by content/question-validation.json instead.
 const hash=(value:unknown)=>createHash('sha256').update(JSON.stringify(value)).digest('hex');
-// Finance hints and Reference links were added after these baselines; every other field must still match.
-const withoutStudyAids = (record: { id: string; category?: string } | undefined) => {
- if (record?.category !== 'Finance' || !record.id.startsWith('fin-')) return record;
- const { hints: _hints, knowledgeIds: _knowledgeIds, ...original } = record as Record<string, unknown>;
- return original;
-};
-test('Stage 3A preserves every complete baseline record and mapping, including all 450 MCQs',()=>{
+test('Stage 3A preserves every baseline Reference, objective and question mapping',()=>{
  assert.equal(stage3aQuestions.length,35);assert.equal(questions.length,625);
  assert.deepEqual(categories.map(c=>questions.filter(q=>q.category===c).length),[75,75,75,75,75,100,75,75]);
  assert.deepEqual(categories.map(c=>stage3aQuestions.filter(q=>q.category===c).length),[5,5,5,5,5,0,5,5]);
- assert.equal(Object.keys(baseline.questions).length,450);
- for(const [key,records] of Object.entries({questions,knowledge,objectives,guidedProblems,writtenProblems})) {
-  for(const [id,expected] of Object.entries(baseline[key]))assert.equal(hash(withoutStudyAids(records.find(r=>r.id===id))),expected,key+'/'+id);
+ assert.equal(Object.keys(baseline.mappings).length,450);
+ for(const [key,records] of Object.entries({knowledge,objectives})) {
+  for(const [id,expected] of Object.entries(baseline[key]))assert.equal(hash(records.find(r=>r.id===id)),expected,key+'/'+id);
  }
  for(const [id,expected]of Object.entries(baseline.mappings))assert.equal(hash(quickMappings[id]),expected,id);
  assert.equal(guidedProblems.length,6);assert.equal(writtenProblems.length,6);assert.equal(objectives.length,144);

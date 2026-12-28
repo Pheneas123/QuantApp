@@ -45,7 +45,7 @@ export default [
   {
     id: 'fin-portfolio-sharpe', category: 'Finance', subcategory: 'Portfolio theory and asset pricing', difficulty: 'medium', questionType: 'short_calculation',
     prompt: 'A portfolio’s annual expected return is 10%, the annual risk-free rate is 2%, and annual excess-return volatility is 16%. What is its Sharpe ratio?',
-    answers: ['0.625', '2', '0.5', '0.125'], correctAnswer: 2,
+    answers: ['$0.625$', '$2$', '$0.5$', '$0.125$'], correctAnswer: 2,
     explanation: m`Sharpe ratio is expected excess return divided by excess-return standard deviation: $(0.10-0.02)/0.16=0.5$. All inputs use the same horizon. It measures excess reward per unit of total volatility, unlike a ratio based on benchmark-relative tracking error.`,
     knowledgeIds: ['def-performance-ratios'],
     hints: ['Subtract the risk-free rate before dividing.', 'Divide by the volatility of excess returns.'],
@@ -53,7 +53,7 @@ export default [
   {
     id: 'fin-portfolio-information-ratio', category: 'Finance', subcategory: 'Portfolio theory and asset pricing', difficulty: 'medium', questionType: 'short_calculation',
     prompt: 'A manager has expected annual return 2 percentage points above a benchmark and annual tracking error 4%. What is the information ratio?',
-    answers: ['2', '0.25', '8', '0.5'], correctAnswer: 3,
+    answers: ['$2$', '$0.25$', '$8$', '$0.5$'], correctAnswer: 3,
     explanation: m`Information ratio is expected active return divided by tracking error, the standard deviation of portfolio-minus-benchmark returns. Thus $0.02/0.04=0.5$. Subtracting the risk-free rate would answer a different question.`,
     knowledgeIds: ['def-performance-ratios'],
     hints: ['The return stated is already measured relative to the benchmark.', 'Divide it by the volatility of benchmark-relative returns.'],
@@ -74,10 +74,10 @@ export default [
     "questionType": "short_calculation",
     "prompt": "In a one-factor excess-return model $R=\\beta F+\\varepsilon$, $\\beta=1.5$, $\\operatorname{Var}(F)=0.04$, $\\operatorname{Var}(\\varepsilon)=0.01$ and $\\operatorname{Cov}(F,\\varepsilon)=0$. What is $\\operatorname{Var}(R)$?",
     "answers": [
-      "0.07",
-      "0.10",
-      "0.05",
-      "0.025"
+      "$0.07$",
+      "$0.10$",
+      "$0.05$",
+      "$0.025$"
     ],
     "correctAnswer": 1,
     "explanation": "Variance is $\\beta^2\\operatorname{Var}(F)+\\operatorname{Var}(\\varepsilon)+2\\beta\\operatorname{Cov}(F,\\varepsilon)$. Here $1.5^2(0.04)+0.01=0.10$. Beta is squared in the variance contribution; residual risk does not vanish for a single asset.",

@@ -13,3 +13,10 @@ export function textSegments(text: string): TextSegment[] {
   if (offset < text.length || !segments.length) segments.push({ kind: 'text', text: text.slice(offset) });
   return segments;
 }
+
+/** Split prose into literal `inline code` and everything else. A backtick without a partner stays text. */
+export function inlineSegments(text: string): TextSegment[] {
+  return text.split(/(`[^`\n]+`)/).filter(Boolean).map(part => /^`[^`\n]+`$/.test(part)
+    ? { kind: 'code', text: part.slice(1, -1) }
+    : { kind: 'text', text: part });
+}

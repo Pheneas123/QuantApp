@@ -37,7 +37,7 @@ export default [
   {
     id: 'fin-forwards-dividend-yield', category: 'Finance', subcategory: 'Forwards and futures', difficulty: 'medium', questionType: 'short_calculation',
     prompt: m`An equity index has spot level 200, continuous risk-free rate $r=0.04$ and continuous dividend yield $q=0.01$. Under frictionless carry pricing, what is its two-year forward level to two decimal places?`,
-    answers: ['216.66', '212.37', '206.00', '188.35'], correctAnswer: 1,
+    answers: ['$216.66$', '$212.37$', '$206.00$', '$188.35$'], correctAnswer: 1,
     explanation: m`Reinvested dividends reduce net financing cost. The forward level is $F_{0,T}=S_0e^{(r-q)T}=200e^{(0.04-0.01)2}=212.37$. The continuous yield and rate are assumed constant over the two years.`,
     knowledgeIds: ['result-cost-of-carry'],
     hints: ['Dividends received offset part of the financing cost.', 'Use the net continuous rate over the full two years.'],

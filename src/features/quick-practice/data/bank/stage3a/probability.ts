@@ -15,7 +15,7 @@ export default [
       "Yes, with $c=1$."
     ],
     "correctAnswer": 2,
-    "explanation": "If $c=0$, countable additivity gives $P(\\mathbb N)=\\sum_{n\\ge1}0=0$. If $c>0$, choose an integer $m>1/c$; the first $m$ points have mass $mc>1$. Nonnegativity excludes $c<0$. Hence there is no uniform probability on a countably infinite set with this sigma-algebra.",
+    "explanation": "If $c=0$, countable additivity gives $P(\\mathbb N)=\\sum_{n\\ge1}0=0$. If $c>0$, choose an integer $m>1/c$; the first $m$ points have mass $mc>1$. Nonnegativity excludes $c<0$. Hence there is no uniform probability on a countably infinite set with this $\\sigma$-algebra.",
     "objectiveIds": [
       "lo-probability-probability-spaces"
     ],
@@ -50,8 +50,8 @@ export default [
       "def-mutual-independence"
     ],
     "hints": [
-      "Which sigma-algebras contain the event A?",
-      "Apply independence to A paired with itself."
+      "Which $\\sigma$-algebras contain the event $A$?",
+      "Apply independence to $A$ paired with itself."
     ],
     "familyId": "s3a-prob-self-information"
   },
@@ -61,7 +61,7 @@ export default [
     "subcategory": "Random variables",
     "difficulty": "medium",
     "questionType": "short_calculation",
-    "prompt": "Let $X\\sim\\operatorname{Bernoulli}(p)$ with $0<p<1$ and let $F_X(x)=P(X\\le x)$. Which is the law of $F_X(X)$?",
+    "prompt": "Let $X\\sim\\operatorname{Bernoulli}(p)$ with $0<p<1$ and let $F_X(x)=P(X\\le x)$. What is the law of $F_X(X)$?",
     "answers": [
       "Uniform on $(0,1)$.",
       "Bernoulli$(p)$.",
@@ -77,7 +77,7 @@ export default [
       "def-pushforward-measure"
     ],
     "hints": [
-      "Evaluate the CDF at each possible value of X.",
+      "Evaluate the CDF at each possible value of $X$.",
       "Keep the original probability mass attached to each transformed value."
     ],
     "familyId": "s3a-prob-discrete-pit"
@@ -90,13 +90,13 @@ export default [
     "questionType": "implication",
     "prompt": "Let $U$ be uniform on $(0,1)$ and $B$ an independent fair bit. Put $Y=U$ when $B=0$ and $Y=1-U$ when $B=1$. Which statement is correct?",
     "answers": [
-      "Y is independent of B, but Y is not independent of U.",
-      "Y is independent of both B and U.",
-      "Y is independent of U, but not of B.",
-      "Y is independent of neither B nor U."
+      "$Y$ is independent of $B$, but $Y$ is not independent of $U$.",
+      "$Y$ is independent of both $B$ and $U$.",
+      "$Y$ is independent of $U$, but not of $B$.",
+      "$Y$ is independent of neither $B$ nor $U$."
     ],
     "correctAnswer": 0,
-    "explanation": "Conditionally on either value of $B$, $Y$ is uniform, so its law does not depend on $B$. However, $P(Y=U)=1/2$: the B=0 branch gives equality, while the B=1 branch requires U=1/2, a null event. Independent continuous uniforms have zero probability of equality, so $Y$ and $U$ are dependent despite each being uniform.",
+    "explanation": "Conditionally on either value of $B$, $Y$ is uniform, so its law does not depend on $B$. However, $P(Y=U)=1/2$: the $B=0$ branch gives equality, while the $B=1$ branch requires $U=1/2$, a null event. Independent continuous uniforms have zero probability of equality, so $Y$ and $U$ are dependent despite each being uniform.",
     "objectiveIds": [
       "lo-probability-random-variables",
       "lo-probability-independence"
@@ -105,8 +105,8 @@ export default [
       "def-pushforward-measure"
     ],
     "hints": [
-      "Compare the conditional laws of Y given the two bit values.",
-      "Compare the probability of Y=U with that of two independent continuous uniforms."
+      "Compare the conditional laws of $Y$ given the two bit values.",
+      "Compare the probability of $Y=U$ with that of two independent continuous uniforms."
     ],
     "familyId": "s3a-prob-random-reflection"
   },

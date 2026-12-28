@@ -66,10 +66,10 @@ export default [
     "questionType": "short_calculation",
     "prompt": "A default-free two-year annual-coupon bond costs £100 and pays £5 at year 1 and £105 at year 2. The one-year discount factor is 0.96. What two-year discount factor is implied, to four decimal places?",
     "answers": [
-      "0.9067",
-      "0.9524",
-      "0.9600",
-      "0.9500"
+      "$0.9067$",
+      "$0.9524$",
+      "$0.9600$",
+      "$0.9500$"
     ],
     "correctAnswer": 0,
     "explanation": "Bootstrapping isolates the unknown final discount factor: $100=5(0.96)+105D(2)$. Therefore $D(2)=(100-4.8)/105=0.906666\\ldots$. This uses the earlier date’s known discount factor rather than assigning one common factor to all payments.",

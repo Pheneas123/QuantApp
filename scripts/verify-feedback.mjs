@@ -36,7 +36,7 @@ try {
       await page.keyboard.press('u');
       await page.keyboard.press('2');
     } else {
-      await page.locator('.answer').filter({has:page.getByText(result==='correct'?'1 and 5.':'2 and 10.',{exact:true})}).click();
+      await page.locator(`.answer[data-answer-index="${result==='correct'?0:1}"]`).click();
       await page.keyboard.press('Enter');
     }
     await page.locator('.explanation .katex').first().waitFor();

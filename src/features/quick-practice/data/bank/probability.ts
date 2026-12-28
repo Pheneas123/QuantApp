@@ -8,10 +8,10 @@ export default [
     questionType: "short_calculation",
     prompt: m`Independent events satisfy $P(A)=0.4$ and $P(B)=0.5$. What is $P(A\cap B)$?`,
     answers: [
-      m`0.9`,
-      m`0.2`,
-      m`0.1`,
-      m`0.7`,
+      m`$0.9$`,
+      m`$0.2$`,
+      m`$0.1$`,
+      m`$0.7$`,
     ],
     correctAnswer: 1,
     explanation: m`Independence gives $P(A\cap B)=P(A)P(B)=0.2$. Addition without subtracting the intersection instead concerns a union.`,
@@ -20,7 +20,7 @@ export default [
     id: "prob-002", category: "Probability",
     subcategory: "Conditional probability", difficulty: "easy",
     questionType: "short_calculation",
-    prompt: m`A fair six-sided die is rolled. Given that the outcome is even, what is the probability it exceeds 3?`,
+    prompt: m`A fair six-sided die is rolled. Given that the outcome is even, what is the probability that it exceeds $3$?`,
     answers: [
       m`$1/2$`,
       m`$1/3$`,
@@ -28,7 +28,7 @@ export default [
       m`$1/6$`,
     ],
     correctAnswer: 2,
-    explanation: m`The conditional sample space is {2,4,6}, with equally likely outcomes. Two of its three outcomes exceed 3.`,
+    explanation: m`The conditional sample space is $\{2,4,6\}$, with equally likely outcomes. Two of its three outcomes exceed $3$.`,
   },
   {
     id: "prob-003", category: "Probability",
@@ -58,7 +58,7 @@ export default [
       m`$Y$ is $\mathcal G$-measurable, integrable, and $E[Y1_A]=E[X1_A]$ for all $A\in\mathcal F$.`,
     ],
     correctAnswer: 1,
-    explanation: m`The defining integral identities are tested on the conditioning sigma-algebra, and the candidate must be measurable with respect to that sigma-algebra. Matching only the total mean is insufficient.`,
+    explanation: m`The defining integral identities are tested on the conditioning $\sigma$-algebra, and the candidate must be measurable with respect to that $\sigma$-algebra. Matching only the total mean is insufficient.`,
   },
   {
     id: "prob-005", category: "Probability",
@@ -88,7 +88,7 @@ export default [
       m`The family $\{X_n:n\ge1\}$ is uniformly integrable.`,
     ],
     correctAnswer: 3,
-    explanation: m`Uniform integrability prevents mass escaping into rare large values. Together with convergence in probability it gives L1 convergence, and an L1-convergent sequence is uniformly integrable.`,
+    explanation: m`Uniform integrability prevents mass escaping into rare large values. Together with convergence in probability it gives $L^1$ convergence, and an $L^1$-convergent sequence is uniformly integrable.`,
   },
   {
     id: "prob-007", category: "Probability",
@@ -118,7 +118,7 @@ export default [
       m`$X^{-1}(\{x\})\in\mathcal F$ for every real $x$.`,
     ],
     correctAnswer: 1,
-    explanation: m`Inverse images of all left half-lines being measurable is equivalent to Borel measurability. Measurability of singleton fibers alone does not suffice on general spaces.`,
+    explanation: m`Inverse images of all left half-lines being measurable is equivalent to Borel measurability. Measurability of singleton fibres alone does not suffice on general spaces.`,
   },
   {
     id: "prob-009", category: "Probability",
@@ -146,7 +146,7 @@ export default [
       m`$\frac{P(B\mid A)P(A)}{P(B)}$`,
     ],
     correctAnswer: 3,
-    explanation: m`Write the joint probability in two ways: P(A∩B)=P(B|A)P(A)=P(A|B)P(B).`,
+    explanation: m`Write the joint probability in two ways: $P(A\cap B)=P(B\mid A)P(A)=P(A\mid B)P(B)$.`,
   },
   {
     id: "prob-011", category: "Probability",
@@ -160,7 +160,7 @@ export default [
       m`$P(X>s+t\mid X>s)=1-e^{-\lambda t}$.`,
     ],
     correctAnswer: 0,
-    explanation: m`The exponential tail ratio cancels the elapsed time s. The remaining waiting time has the original exponential law.`,
+    explanation: m`The exponential tail ratio cancels the elapsed time $s$. The remaining waiting time has the original exponential law.`,
   },
   {
     id: "prob-012", category: "Probability",
@@ -217,7 +217,7 @@ export default [
       m`$E[X\mid\mathcal G]=X$ almost surely.`,
     ],
     correctAnswer: 0,
-    explanation: m`Conditioning an already conditioned variable on less information gives the conditional expectation onto the smaller sigma-algebra. This is the tower property.`,
+    explanation: m`Conditioning an already conditioned variable on less information gives the conditional expectation onto the smaller $\sigma$-algebra. This is the tower property.`,
   },
   {
     id: "prob-016", category: "Probability",
@@ -231,7 +231,7 @@ export default [
       m`$E[N^s]$`,
     ],
     correctAnswer: 1,
-    explanation: m`The coefficient of s^k in the probability generating function is P(N=k). Exponentials instead define moment or characteristic functions.`,
+    explanation: m`The coefficient of $s^k$ in the probability generating function is $P(N=k)$. Exponentials instead define moment or characteristic functions.`,
   },
   {
     id: "prob-017", category: "Probability",
@@ -239,9 +239,9 @@ export default [
     questionType: "property_recognition",
     prompt: m`Let $\varphi_X(t)=E[e^{itX}]$ for real $X$. Which statement holds for every distribution of $X$?`,
     answers: [
-      m`It is finite only when X has finite mean.`,
-      m`It uniquely determines X only when X has a density.`,
-      m`It is defined for every real t and uniquely determines the law.`,
+      m`It is finite only when $X$ has finite mean.`,
+      m`It uniquely determines $X$ only when $X$ has a density.`,
+      m`It is defined for every real $t$ and uniquely determines the law.`,
       m`It determines the law only when every moment exists.`,
     ],
     correctAnswer: 2,
@@ -266,7 +266,7 @@ export default [
     id: "prob-019", category: "Probability",
     subcategory: "Concentration inequalities", difficulty: "easy",
     questionType: "theorem_recall",
-    prompt: m`If $X$ has mean $\mu$ and finite variance $\sigma^2$, Chebyshev's inequality gives which bound for $a>0$?`,
+    prompt: m`If $X$ has mean $\mu$ and finite variance $\sigma^2$, Chebyshev’s inequality gives which bound for $a>0$?`,
     answers: [
       m`$P(|X-\mu|\ge a)\le \sigma^2/a^2$.`,
       m`$P(|X-\mu|\ge a)\le \sigma^2/a$.`,
@@ -274,18 +274,18 @@ export default [
       m`$P(|X-\mu|\ge a)\le \sigma^2/(2a^2)$.`,
     ],
     correctAnswer: 0,
-    explanation: m`Apply Markov's inequality to the nonnegative variable (X−μ)² with threshold a².`,
+    explanation: m`Apply Markov’s inequality to the nonnegative variable $(X-\mu)^2$ with threshold $a^2$.`,
   },
   {
     id: "prob-020", category: "Probability",
     subcategory: "Concentration inequalities", difficulty: "medium",
     questionType: "theorem_conditions",
-    prompt: m`Hoeffding's inequality states $P(\sum_i(X_i-EX_i)\ge t)\le\exp(-2t^2/\sum_i(b_i-a_i)^2)$ for $t>0$. Which hypotheses justify this form when $a_i<b_i$?`,
+    prompt: m`Hoeffding’s inequality states $P(\sum_i(X_i-EX_i)\ge t)\le\exp(-2t^2/\sum_i(b_i-a_i)^2)$ for $t>0$. Which hypotheses justify this form when $a_i<b_i$?`,
     answers: [
-      m`Pairwise uncorrelated observations with variances bounded by (bᵢ−aᵢ)².`,
-      m`Independent observations with aᵢ≤Xᵢ≤bᵢ almost surely.`,
-      m`Identically distributed observations with means between aᵢ and bᵢ.`,
-      m`Arbitrarily dependent observations with aᵢ≤Xᵢ≤bᵢ almost surely.`,
+      m`Pairwise uncorrelated observations with variances bounded by $(b_i-a_i)^2$.`,
+      m`Independent observations with $a_i\le X_i\le b_i$ almost surely.`,
+      m`Identically distributed observations with means between $a_i$ and $b_i$.`,
+      m`Arbitrarily dependent observations with $a_i\le X_i\le b_i$ almost surely.`,
     ],
     correctAnswer: 1,
     explanation: m`This version uses independence and deterministic almost sure bounds. Variance information or boundedness without independence does not justify its stated exponential bound.`,
@@ -322,7 +322,7 @@ export default [
       "$E[(X-Y)Z]=0$ for every $Z\\in L^2(\\mathcal G)$."
     ],
     "correctAnswer": 3,
-    "explanation": "The error is orthogonal to the closed subspace of G-measurable square-integrable variables. Orthogonality to the whole space would force X=Y."
+    "explanation": "The error is orthogonal to the closed subspace of $\\mathcal G$-measurable square-integrable variables. Orthogonality to the whole space would force $X=Y$."
   },
   {
     "id": "prob-023",
@@ -373,7 +373,7 @@ export default [
       "$s_n^{-1}\\sum_k E[|X_{n,k}|1_{\\{|X_{n,k}|>\\varepsilon s_n\\}}]\\to1$."
     ],
     "correctAnswer": 2,
-    "explanation": "Lindeberg controls the contribution of large individual terms to the total variance. Under this condition the row sum divided by sₙ converges in distribution to a standard normal.",
+    "explanation": "Lindeberg controls the contribution of large individual terms to the total variance. Under this condition the row sum divided by $s_n$ converges in distribution to a standard normal.",
     "knowledgeIds": [
       "thm-lindeberg-feller"
     ]

@@ -9,13 +9,13 @@ export default [
     "questionType": "implication",
     "prompt": "Events satisfy $P(A)=0.7$, $P(B)=0.6$ and $P(C)=0.8$. Nothing is known about their dependence. What is the smallest possible value of $P(A\\cap B\\cap C)$?",
     "answers": [
-      "0",
-      "0.336",
-      "0.1",
-      "0.6"
+      "$0$",
+      "$0.336$",
+      "$0.1$",
+      "$0.6$"
     ],
     "correctAnswer": 2,
-    "explanation": "The complements have probabilities 0.3, 0.4 and 0.2. The union bound gives $P(A^c\\cup B^c\\cup C^c)\\le0.9$, so the intersection has probability at least 0.1. Disjoint complements attain this, for example three disjoint subintervals of $[0,1]$ under the uniform law. The product 0.336 assumes independence, and 0.6 is the largest possible value.",
+    "explanation": "The complements have probabilities $0.3$, $0.4$ and $0.2$. The union bound gives $P(A^c\\cup B^c\\cup C^c)\\le0.9$, so the intersection has probability at least $0.1$. Disjoint complements attain this, for example three disjoint subintervals of $[0,1]$ under the uniform law. The product $0.336$ assumes independence, and $0.6$ is the largest possible value.",
     "objectiveIds": [
       "lo-probability-probability-spaces"
     ],
@@ -50,7 +50,7 @@ export default [
       "result-density-branches"
     ],
     "hints": [
-      "For each y, list the preimages that lie inside the support of X.",
+      "For each $y$, list the preimages that lie inside the support of $X$.",
       "Add one Jacobian term per admissible preimage."
     ],
     "familyId": "s3b-prob-two-branch-density"
@@ -88,7 +88,7 @@ export default [
     "subcategory": "Conditional probability",
     "difficulty": "medium",
     "questionType": "short_calculation",
-    "prompt": "A prize is uniformly placed behind one of three doors and you choose door 1. Host I knows the location and always opens an unchosen door without the prize, choosing uniformly if both qualify. Host II opens one of the two unchosen doors uniformly, without knowledge. In each case you see door 3 opened with no prize. What is $(P_I(\\text{prize at }1),P_{II}(\\text{prize at }1))$ given this observation?",
+    "prompt": "A prize is uniformly placed behind one of three doors and you choose door $1$. Host I knows the location and always opens an unchosen door without the prize, choosing uniformly if both qualify. Host II opens one of the two unchosen doors uniformly, without knowledge. In each case you see door $3$ opened with no prize. What is $(P_I(\\text{prize at }1),P_{II}(\\text{prize at }1))$ given this observation?",
     "answers": [
       "$(1/3,1/3)$",
       "$(1/3,1/2)$",
@@ -96,7 +96,7 @@ export default [
       "$(1/2,1/3)$"
     ],
     "correctAnswer": 1,
-    "explanation": "For prize locations 1, 2, 3, the likelihoods of seeing door 3 opened empty are $(1/2,1,0)$ for Host I and $(1/2,1/2,0)$ for Host II. With equal priors the posterior of door 1 is $\\frac{1/2}{3/2}=1/3$ for Host I and $\\frac{1/2}{1}=1/2$ for Host II. The visible evidence is identical; the mechanism producing it changes the likelihood.",
+    "explanation": "For prize locations $1$, $2$, $3$, the likelihoods of seeing door $3$ opened empty are $(1/2,1,0)$ for Host I and $(1/2,1/2,0)$ for Host II. With equal priors the posterior of door $1$ is $\\frac{1/2}{3/2}=1/3$ for Host I and $\\frac{1/2}{1}=1/2$ for Host II. The visible evidence is identical; the mechanism producing it changes the likelihood.",
     "objectiveIds": [
       "lo-probability-conditional-probability"
     ],
@@ -117,10 +117,10 @@ export default [
     "questionType": "short_calculation",
     "prompt": "An urn holds one red and one blue ball. A ball is drawn uniformly, then returned together with one extra ball of the same colour. A second ball is drawn uniformly. Given that the second ball is red, what is the probability that the first was red?",
     "answers": [
-      "1/2",
-      "1/3",
-      "3/4",
-      "2/3"
+      "$1/2$",
+      "$1/3$",
+      "$3/4$",
+      "$2/3$"
     ],
     "correctAnswer": 3,
     "explanation": "$P(R_1R_2)=\\frac12\\cdot\\frac23=\\frac13$ and $P(B_1R_2)=\\frac12\\cdot\\frac13=\\frac16$, so $P(R_2)=\\frac12$. Therefore $P(R_1\\mid R_2)=\\frac{1/3}{1/2}=\\frac23$. The first draw is not affected by the second, but observing the second still carries information about it. The value $1/3$ is the joint probability before dividing.",
@@ -144,13 +144,13 @@ export default [
     "questionType": "short_calculation",
     "prompt": "Independent $X$ and $Y$ take values in $\\{1,2,\\ldots\\}$ with $P(X=k)=(1/2)^k$ and $P(Y=k)=\\frac13(2/3)^{k-1}$. What is $P(X=Y)$?",
     "answers": [
-      "0",
-      "1/4",
-      "1/6",
-      "1/3"
+      "$0$",
+      "$1/4$",
+      "$1/6$",
+      "$1/3$"
     ],
     "correctAnswer": 1,
-    "explanation": "These are first-success times with success probabilities $1/2$ and $1/3$. A tie at $k$ has probability $(\\frac12\\cdot\\frac23)^{k-1}\\cdot\\frac12\\cdot\\frac13=\\frac16(\\frac13)^{k-1}$. Summing the geometric series gives $\\frac{1/6}{1-1/3}=\\frac14$. The value $1/6$ counts only a tie at the first trial; the value 0 would suit independent continuous times.",
+    "explanation": "These are first-success times with success probabilities $1/2$ and $1/3$. A tie at $k$ has probability $(\\frac12\\cdot\\frac23)^{k-1}\\cdot\\frac12\\cdot\\frac13=\\frac16(\\frac13)^{k-1}$. Summing the geometric series gives $\\frac{1/6}{1-1/3}=\\frac14$. The value $1/6$ counts only a tie at the first trial; the value $0$ would suit independent continuous times.",
     "objectiveIds": [
       "lo-independent-order-comparison"
     ],
@@ -158,8 +158,8 @@ export default [
       "result-geometric-competition"
     ],
     "hints": [
-      "Find the probability that both equal a fixed k.",
-      "Sum over k and identify the common ratio."
+      "Find the probability that both equal a fixed $k$.",
+      "Sum over $k$ and identify the common ratio."
     ],
     "familyId": "s3b-prob-geometric-tie"
   },
@@ -171,10 +171,10 @@ export default [
     "questionType": "short_calculation",
     "prompt": "Let $M$ be the median of three independent uniform variables on $(0,1)$. What is $P(M\\le1/4)$?",
     "answers": [
-      "5/32",
-      "9/64",
-      "1/4",
-      "1/64"
+      "$5/32$",
+      "$9/64$",
+      "$1/4$",
+      "$1/64$"
     ],
     "correctAnswer": 0,
     "explanation": "The median is at most $1/4$ exactly when at least two of the three values are. That count is Binomial$(3,1/4)$, so the probability is $3(\\frac14)^2\\frac34+(\\frac14)^3=\\frac9{64}+\\frac1{64}=\\frac5{32}$. The value $9/64$ omits the case in which all three are below $1/4$. Although $E[M]=1/2$ like a single uniform, the median is more concentrated.",
@@ -204,7 +204,7 @@ export default [
       "$(1/2,\\infty)$"
     ],
     "correctAnswer": 2,
-    "explanation": "Integrating the tail gives $E[X]=\\int_0^\\infty(1+x)^{-2}dx=1$. Also $E[X^2]=\\int_0^\\infty2x(1+x)^{-2}dx$, whose integrand behaves like $2/x$ at infinity, so the integral diverges. A finite mean therefore does not guarantee a finite second moment.",
+    "explanation": "Integrating the tail gives $E[X]=\\int_0^\\infty(1+x)^{-2}\\,dx=1$. Also $E[X^2]=\\int_0^\\infty2x(1+x)^{-2}\\,dx$, whose integrand behaves like $2/x$ at infinity, so the integral diverges. A finite mean therefore does not guarantee a finite second moment.",
     "objectiveIds": [
       "lo-probability-expectation"
     ],
@@ -213,7 +213,7 @@ export default [
     ],
     "hints": [
       "Express both moments as integrals of the tail probability.",
-      "Compare the second integrand with a simple power for large x."
+      "Compare the second integrand with a simple power for large $x$."
     ],
     "familyId": "s3b-prob-tail-moments"
   },
@@ -223,7 +223,7 @@ export default [
     "subcategory": "Expectation",
     "difficulty": "medium",
     "questionType": "short_calculation",
-    "prompt": "A uniformly random permutation of 10 labelled items has $N$ fixed points. What is $(E[N],\\operatorname{Var}(N))$?",
+    "prompt": "A uniformly random permutation of $10$ labelled items has $N$ fixed points. What is $(E[N],\\operatorname{Var}(N))$?",
     "answers": [
       "$(1,1)$",
       "$(1,9/10)$",
@@ -294,8 +294,8 @@ export default [
       "result-moment-generating-function"
     ],
     "hints": [
-      "Compute the nth moment through the normal variable Z.",
-      "For t>0, compare the growth of the two terms in the exponent."
+      "Compute the $n$th moment through the normal variable $Z$.",
+      "For $t>0$, compare the growth of the two terms in the exponent."
     ],
     "familyId": "s3b-prob-moments-without-mgf"
   },
@@ -387,7 +387,7 @@ export default [
     "subcategory": "Central limit theorem",
     "difficulty": "medium",
     "questionType": "short_calculation",
-    "prompt": "Let $S_n$ be a sum of $n$ i.i.d. variables with mean 0 and variance 4. Using $\\Phi(1)=0.8413$ and $\\Phi(1/2)=0.6915$, what are the limits of $P(S_n>2\\sqrt n)$ and $P(S_n>0.01n)$?",
+    "prompt": "Let $S_n$ be a sum of $n$ i.i.d. variables with mean $0$ and variance $4$. Using $\\Phi(1)=0.8413$ and $\\Phi(1/2)=0.6915$, what are the limits of $P(S_n>2\\sqrt n)$ and $P(S_n>0.01n)$?",
     "answers": [
       "$0.3085$ and $0$",
       "$0.1587$ and $0.1587$",
@@ -395,7 +395,7 @@ export default [
       "$0$ and $0$"
     ],
     "correctAnswer": 2,
-    "explanation": "The standard deviation of $S_n$ is $2\\sqrt n$, so the CLT gives $P(S_n>2\\sqrt n)\\to1-\\Phi(1)=0.1587$. The second threshold is $0.005\\sqrt n$ standard deviations, which grows without bound; equivalently, $P(S_n/n>0.01)\\to0$ by the weak law. Using the variance 4 in place of the standard deviation 2 gives the incorrect $0.3085$.",
+    "explanation": "The standard deviation of $S_n$ is $2\\sqrt n$, so the CLT gives $P(S_n>2\\sqrt n)\\to1-\\Phi(1)=0.1587$. The second threshold is $0.005\\sqrt n$ standard deviations, which grows without bound; equivalently, $P(S_n/n>0.01)\\to0$ by the weak law. Using the variance $4$ in place of the standard deviation $2$ gives the incorrect $0.3085$.",
     "objectiveIds": [
       "lo-probability-central-limit-theorem"
     ],
@@ -423,7 +423,7 @@ export default [
       "No limiting law exists, since Lindeberg’s condition fails"
     ],
     "correctAnswer": 1,
-    "explanation": "The PGF of $\\sum_kB_{n,k}$ is $(1+\\frac{s-1}n)^n\\to e^{s-1}$, the Poisson$(1)$ PGF, so $T_n\\Rightarrow N-1$. Lindeberg’s condition fails: with $s_n^2=1-1/n$, for $0<\\varepsilon<1$ a single success contributes a jump near 1, which exceeds $\\varepsilon s_n$ for large $n$, and these jumps carry variance tending to one. Failure excludes this normal theorem, not every limit law.",
+    "explanation": "The PGF of $\\sum_kB_{n,k}$ is $(1+\\frac{s-1}n)^n\\to e^{s-1}$, the Poisson$(1)$ PGF, so $T_n\\Rightarrow N-1$. Lindeberg’s condition fails: with $s_n^2=1-1/n$, for $0<\\varepsilon<1$ a single success contributes a jump near $1$, which exceeds $\\varepsilon s_n$ for large $n$, and these jumps carry variance tending to one. Failure excludes this normal theorem, not every limit law.",
     "objectiveIds": [
       "lo-probability-central-limit-theorem",
       "lo-probability-generating-functions"
@@ -444,7 +444,7 @@ export default [
     "subcategory": "Central limit theorem",
     "difficulty": "hard",
     "questionType": "implication",
-    "prompt": "Let $X_i$ be i.i.d. with mean 0 and variance 1, and let $Z_n=n^{-1/2}\\sum_{i=1}^nX_i$. What is the limiting law of $Z_{2n}-Z_n$? Here $N(m,v)$ has variance $v$.",
+    "prompt": "Let $X_i$ be i.i.d. with mean $0$ and variance $1$, and let $Z_n=n^{-1/2}\\sum_{i=1}^nX_i$. What is the limiting law of $Z_{2n}-Z_n$? Here $N(m,v)$ has variance $v$.",
     "answers": [
       "The point mass at $0$",
       "$N(0,2)$",
@@ -462,7 +462,7 @@ export default [
       "def-convergence-probability"
     ],
     "hints": [
-      "Split the first 2n variables into two independent blocks.",
+      "Split the first $2n$ variables into two independent blocks.",
       "Collect the coefficient of the shared first block before adding variances."
     ],
     "familyId": "s3b-prob-clt-not-in-probability"
@@ -490,7 +490,7 @@ export default [
     ],
     "hints": [
       "Check which hypothesis of Markov’s inequality is missing.",
-      "Can a rare negative value offset a very likely value of 10?"
+      "Can a rare negative value offset a very likely value of $10$?"
     ],
     "familyId": "s3b-prob-markov-needs-nonnegative"
   },
@@ -517,7 +517,7 @@ export default [
     ],
     "hints": [
       "Minimise the exponent rather than the exponential itself.",
-      "Set the derivative with respect to λ to zero and check its sign."
+      "Set the derivative with respect to $\\lambda$ to zero and check its sign."
     ],
     "familyId": "s3b-prob-poisson-chernoff"
   },
@@ -527,15 +527,15 @@ export default [
     "subcategory": "Concentration inequalities",
     "difficulty": "hard",
     "questionType": "implication",
-    "prompt": "Over all real random variables with mean 0 and variance 1, what is the largest possible value of $P(X\\ge2)$?",
+    "prompt": "Over all real random variables with mean $0$ and variance $1$, what is the largest possible value of $P(X\\ge2)$?",
     "answers": [
-      "1/4",
-      "1/8",
-      "1/5",
-      "1/2"
+      "$1/4$",
+      "$1/8$",
+      "$1/5$",
+      "$1/2$"
     ],
     "correctAnswer": 2,
-    "explanation": "For $b\\ge0$, the event $X\\ge2$ implies $(X+b)^2\\ge(2+b)^2$, so $P(X\\ge2)\\le\\frac{1+b^2}{(2+b)^2}$. At $b=1/2$ this equals $\\frac{5/4}{25/4}=\\frac15$. The bound is attained by $X=2$ with probability $1/5$ and $X=-1/2$ with probability $4/5$, which has mean 0 and variance $\\frac45+\\frac15=1$. Chebyshev’s $1/4$ bounds both tails together and is not sharp for one tail.",
+    "explanation": "For $b\\ge0$, the event $X\\ge2$ implies $(X+b)^2\\ge(2+b)^2$, so $P(X\\ge2)\\le\\frac{1+b^2}{(2+b)^2}$. At $b=1/2$ this equals $\\frac{5/4}{25/4}=\\frac15$. The bound is attained by $X=2$ with probability $1/5$ and $X=-1/2$ with probability $4/5$, which has mean $0$ and variance $\\frac45+\\frac15=1$. Chebyshev’s $1/4$ bounds both tails together and is not sharp for one tail.",
     "objectiveIds": [
       "lo-tail-bound-derivation"
     ],
@@ -543,7 +543,7 @@ export default [
       "result-markov-type-bounds"
     ],
     "hints": [
-      "Shift X by a nonnegative constant before squaring.",
+      "Shift $X$ by a nonnegative constant before squaring.",
       "Optimise the shift, then look for a two-point law giving equality."
     ],
     "familyId": "s3b-prob-sharp-one-sided-bound"

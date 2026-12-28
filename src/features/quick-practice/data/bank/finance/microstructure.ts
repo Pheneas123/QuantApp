@@ -73,10 +73,10 @@ export default [
     "questionType": "short_calculation",
     "prompt": "At the best prices, bid depth is $B=900$ shares and ask depth is $A=300$. Using imbalance $I=(B-A)/(B+A)$, what is $I$?",
     "answers": [
-      "−0.5",
-      "2",
-      "0.25",
-      "0.5"
+      "$-0.5$",
+      "$2$",
+      "$0.25$",
+      "$0.5$"
     ],
     "correctAnswer": 3,
     "explanation": "Substitution gives $I=(900-300)/(900+300)=600/1200=0.5$. Positive imbalance means more displayed bid depth under this definition. It is a signal, not a guarantee that prices will rise.",

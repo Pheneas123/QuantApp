@@ -10,13 +10,13 @@ export default [
     questionType: "short_calculation",
     prompt: m`Four equally likely outcomes have $X$ values $0,2,4,6$. Let $\mathcal G$ reveal only whether the outcome lies in the first pair or the second pair. What are the two corresponding values of $E[X\mid\mathcal G]$?`,
     answers: [
-      m`1 and 5.`,
-      m`2 and 10.`,
-      m`3 and 3.`,
-      m`0 and 4.`,
+      m`$1$ and $5$.`,
+      m`$2$ and $10$.`,
+      m`$3$ and $3$.`,
+      m`$0$ and $4$.`,
     ],
     correctAnswer: 0,
-    explanation: m`Conditioning averages within the observed cell: $(0+2)/2=1$ and $(4+6)/2=5$. The unconditional mean 3 discards the available information.`,
+    explanation: m`Conditioning averages within the observed cell: $(0+2)/2=1$ and $(4+6)/2=5$. The unconditional mean $3$ discards the available information.`,
     knowledgeIds: ["def-conditional-expectation", "prop-conditional-expectation-properties"],
   },
   {
@@ -33,7 +33,7 @@ export default [
       m`$Y$ has expectation zero.`,
     ],
     correctAnswer: 1,
-    explanation: m`A known factor can be taken outside conditioning. Boundedness ensures product integrability; independence does not make Y measurable with respect to the conditioning information.`,
+    explanation: m`A known factor can be taken outside conditioning. Boundedness ensures product integrability; independence does not make $Y$ measurable with respect to the conditioning information.`,
     knowledgeIds: ["prop-conditional-expectation-properties"],
   },
   {
@@ -67,7 +67,7 @@ export default [
       "$(1/2,U)$"
     ],
     "correctAnswer": 3,
-    "explanation": "Parity is independent of U, so the first conditioning gives 1/2 and further conditioning leaves it unchanged. Direct conditioning on U gives U. Neither sigma-algebra contains the other, so the tower rule cannot collapse them.",
+    "explanation": "Parity is independent of $U$, so the first conditioning gives $1/2$ and further conditioning leaves it unchanged. Direct conditioning on $U$ gives $U$. Neither $\\sigma$-algebra contains the other, so the tower rule cannot collapse them.",
     "knowledgeIds": [
       "def-conditional-expectation",
       "prop-conditional-expectation-properties"
@@ -87,7 +87,7 @@ export default [
       m`$P(|X_n-X|>1)\to0$.`,
     ],
     correctAnswer: 0,
-    explanation: m`Lᵖ convergence controls the pth moment of the difference. Matching moments or means does not control that difference; a single fixed probability threshold is also insufficient.`,
+    explanation: m`$L^p$ convergence controls the $p$th moment of the difference. Matching moments or means does not control that difference; a single fixed probability threshold is also insufficient.`,
     knowledgeIds: ["def-lp-convergence"],
   },
   {
@@ -121,7 +121,7 @@ export default [
       m`$X_n\to X$ in probability, but $X_n$ does not converge to $X$ a.s.`,
     ],
     correctAnswer: 2,
-    explanation: m`All the laws coincide, whereas $P(|X_n-X|>1/2)=1/2$ for every n. Distributional convergence does not specify how variables are coupled on a common space.`,
+    explanation: m`All the laws coincide, whereas $P(|X_n-X|>1/2)=1/2$ for every $n$. Distributional convergence does not specify how variables are coupled on a common space.`,
     knowledgeIds: ["def-convergence-distribution", "def-convergence-probability"],
   },
   {
@@ -138,7 +138,7 @@ export default [
       m`$N(0,1/4)$`,
     ],
     correctAnswer: 3,
-    explanation: m`Slutsky gives joint convergence to (Z,2), and division is continuous at a nonzero denominator. Thus the limit is Z/2, whose variance is 1/4. Separate marginal convergence to a random denominator would not suffice.`,
+    explanation: m`Slutsky gives joint convergence to $(Z,2)$, and division is continuous at a nonzero denominator. Thus the limit is $Z/2$, whose variance is $1/4$. Separate marginal convergence to a random denominator would not suffice.`,
     knowledgeIds: ["thm-slutsky", "thm-continuous-mapping"],
   },
   {
@@ -155,7 +155,7 @@ export default [
       m`$0\le f_n(x)\le 1$.`,
     ],
     correctAnswer: 0,
-    explanation: m`The bound $f_n(x)\le1/(nx^2)\le x^{-2}$ is uniform in n and integrates to 1. The x⁻¹ and constant bounds are not integrable on this domain; n x⁻² is not a single envelope.`,
+    explanation: m`The bound $f_n(x)\le1/(nx^2)\le x^{-2}$ is uniform in $n$ and integrates to $1$. The $x^{-1}$ and constant bounds are not integrable on this domain; $n$ $x^{-2}$ is not a single envelope.`,
     knowledgeIds: ["thm-dominated-convergence"],
   },
   {
@@ -189,7 +189,7 @@ export default [
       m`$\sup_x|f_n(x)-f(x)|\to0$.`,
     ],
     correctAnswer: 2,
-    explanation: m`Nonnegativity, a.e. convergence and equal total mass give L¹ convergence. They do not guarantee uniform, L² or relative-entropy convergence. The assumption that the limit also integrates to one matters.`,
+    explanation: m`Nonnegativity, a.e. convergence and equal total mass give $L^1$ convergence. They do not guarantee uniform, $L^2$ or relative-entropy convergence. The assumption that the limit also integrates to one matters.`,
     knowledgeIds: ["lemma-scheffe"],
   },
   {
@@ -200,13 +200,13 @@ export default [
     questionType: "theorem_conditions",
     prompt: m`For real integrable $f_n$, which additional hypothesis guarantees $\int\limsup_n f_n\,d\mu\ge\limsup_n\int f_n\,d\mu$ as an extended-integral inequality?`,
     answers: [
-      m`$f_n\ge g$ a.e. for every n, with one $g\in L^1$.`,
+      m`$f_n\ge g$ a.e. for every $n$, with one $g\in L^1$.`,
       m`$\sup_n\int|f_n|\,d\mu<\infty$, with no common envelope.`,
       m`$f_n\to0$ a.e., with no common envelope.`,
-      m`$f_n\le g$ a.e. for every n, with one $g\in L^1$.`,
+      m`$f_n\le g$ a.e. for every $n$, with one $g\in L^1$.`,
     ],
     correctAnswer: 3,
-    explanation: m`Fatou applied to g−fₙ yields the upper-limit inequality. A lower envelope gives a lower-limit result, and bounded integral norms or a.e. convergence alone allow mass to escape.`,
+    explanation: m`Fatou applied to $g-f_n$ yields the upper-limit inequality. A lower envelope gives a lower-limit result, and bounded integral norms or a.e. convergence alone allow mass to escape.`,
     knowledgeIds: ["lemma-reverse-fatou"],
   },
   {
@@ -223,7 +223,7 @@ export default [
       m`$(\mu\otimes\nu)(A\times B)=\mu(A)\nu(T\setminus B)$.`,
     ],
     correctAnswer: 0,
-    explanation: m`The product measure multiplies the masses of the two coordinate events. Its domain is the sigma-algebra generated by rectangles, not just the collection of rectangles itself.`,
+    explanation: m`The product measure multiplies the masses of the two coordinate events. Its domain is the $\sigma$-algebra generated by rectangles, not just the collection of rectangles itself.`,
     knowledgeIds: ["def-product-measure"],
   },
   {
@@ -235,12 +235,12 @@ export default [
     prompt: m`For $f(x,y)=(x-y)e^{-x-y}$ on $(0,\infty)^2$, which statement correctly justifies interchanging the integrals and gives their value?`,
     answers: [
       m`The value is undefined; sign changes prevent either order.`,
-      m`The value is 0; Fubini applies because $\iint|f|<\infty$.`,
-      m`The value is 0; Tonelli applies directly because $f\ge0$.`,
-      m`The value is 1; Fubini applies because $\iint|f|<\infty$.`,
+      m`The value is $0$; Fubini applies because $\iint|f|<\infty$.`,
+      m`The value is $0$; Tonelli applies directly because $f\ge0$.`,
+      m`The value is $1$; Fubini applies because $\iint|f|<\infty$.`,
     ],
     correctAnswer: 1,
-    explanation: m`Use $|x-y|\le x+y$ to bound the absolute integral by 2. Fubini applies, and the x and y terms each integrate to 1, giving zero. Tonelli applies to the nonnegative bound, not directly to f.`,
+    explanation: m`Use $|x-y|\le x+y$ to bound the absolute integral by $2$. Fubini applies, and the $x$ and $y$ terms each integrate to $1$, giving zero. Tonelli applies to the nonnegative bound, not directly to $f$.`,
     knowledgeIds: ["thm-fubini", "thm-tonelli"],
   },
   {
@@ -274,7 +274,7 @@ export default [
       m`$1/12$`,
     ],
     correctAnswer: 3,
-    explanation: m`The event is that the nonnegative submartingale M² reaches 36. The maximal inequality bounds its probability by $E[M_N^2]/36=1/12$. The L² norm inequality with constant 4 gives a different, weaker bound here.`,
+    explanation: m`The event is that the nonnegative submartingale $M^2$ reaches $36$. The maximal inequality bounds its probability by $E[M_N^2]/36=1/12$. The $L^2$ norm inequality with constant $4$ gives a different, weaker bound here.`,
     knowledgeIds: ["thm-doob-maximal", "thm-doob-lp"],
   },
   {
@@ -283,7 +283,7 @@ export default [
     subcategory: "Martingales",
     difficulty: "hard",
     questionType: "counterexample_recognition",
-    prompt: m`For independent fair coin tosses, let $M_0=1$ and $M_n=2^n1_{\{\text{first n tosses are heads}\}}$. Which convergence statement holds in the natural filtration?`,
+    prompt: m`For independent fair coin tosses, let $M_0=1$ and $M_n=2^n1_{\{\text{first }n\text{ tosses are heads}\}}$. Which convergence statement holds in the natural filtration?`,
     answers: [
       m`$M_n\to0$ a.s., but not in $L^1$; the family is not UI.`,
       m`$M_n\to0$ in $L^1$, but not a.s.; the family is UI.`,
@@ -291,7 +291,7 @@ export default [
       m`$M_n\to0$ a.s. and in $L^1$; the family is not UI.`,
     ],
     correctAnswer: 0,
-    explanation: m`A tail eventually occurs with probability one, after which M stays zero. Yet $E|M_n|=2^n2^{-n}=1$. The martingale is bounded in L¹, which gives a.s. convergence but not uniform integrability or L¹ convergence.`,
+    explanation: m`A tail eventually occurs with probability one, after which $M$ stays zero. Yet $E|M_n|=2^n2^{-n}=1$. The martingale is bounded in $L^1$, which gives a.s. convergence but not uniform integrability or $L^1$ convergence.`,
     knowledgeIds: ["thm-martingale-convergence-discrete", "thm-ui-martingale-closure"],
   },
   {
@@ -308,7 +308,7 @@ export default [
       m`$\{\tau\le n\}=\bigcup_{k=n}^{\infty}\{X_k\in B\}$.`,
     ],
     correctAnswer: 1,
-    explanation: m`The process has hit by n exactly when at least one of the first n+1 observations lies in B. All those events are measurable at time n by adaptedness and the filtration property.`,
+    explanation: m`The process has hit by $n$ exactly when at least one of the first $n+1$ observations lies in $B$. All those events are measurable at time $n$ by adaptedness and the filtration property.`,
     knowledgeIds: ["def-stopping-time"],
   },
   {
@@ -325,7 +325,7 @@ export default [
       m`$A\cup\{\tau\le t\}\in\mathcal F_t$ for every $t\ge0$.`,
     ],
     correctAnswer: 2,
-    explanation: m`The intersection tests what can be decided at time t on the event that stopping has already occurred. Mere ambient measurability does not encode information available by that time.`,
+    explanation: m`The intersection tests what can be decided at time $t$ on the event that stopping has already occurred. Mere ambient measurability does not encode information available by that time.`,
     knowledgeIds: ["def-stopped-sigma-algebra"],
   },
   {
@@ -334,7 +334,7 @@ export default [
     subcategory: "Stopping times",
     difficulty: "medium",
     questionType: "short_calculation",
-    prompt: m`For a simple symmetric walk $S_0=0$, let $T=\min(\inf\{n:|S_n|=2\},3)$. The walk reaches a barrier at time 2 with probability 1/2, so $E[T]=5/2$. What is $E[S_T^2]$?`,
+    prompt: m`For a simple symmetric walk $S_0=0$, let $T=\min(\inf\{n:|S_n|=2\},3)$. The walk reaches a barrier at time $2$ with probability $1/2$, so $E[T]=5/2$. What is $E[S_T^2]$?`,
     answers: [
       m`$2$`,
       m`$3$`,
@@ -342,7 +342,7 @@ export default [
       m`$5/2$`,
     ],
     correctAnswer: 3,
-    explanation: m`The martingale $S_n^2-n$ starts at zero. Since T≤3, bounded optional stopping gives $E[S_T^2-T]=0$. No unbounded stopping-time limit is being taken.`,
+    explanation: m`The martingale $S_n^2-n$ starts at zero. Since $T\le3$, bounded optional stopping gives $E[S_T^2-T]=0$. No unbounded stopping-time limit is being taken.`,
     knowledgeIds: ["thm-optional-stopping", "def-martingale"],
   },
   {
@@ -353,13 +353,13 @@ export default [
     questionType: "theorem_conditions",
     prompt: m`Let $M$ be a càdlàg martingale on a filtration satisfying the usual conditions, and $S\le T$ a.s. finite stopping times. Which additional hypothesis guarantees $M_T\in L^1$ and $E[M_T\mid\mathcal F_S]=M_S$?`,
     answers: [
-      m`$T\le K$ a.s. for a deterministic finite K.`,
-      m`$E[T]<\infty$, with no further control of M.`,
+      m`$T\le K$ a.s. for a deterministic finite $K$.`,
+      m`$E[T]<\infty$, with no further control of $M$.`,
       m`$\sup_{t\ge0}E|M_t|<\infty$, with no stopping bound.`,
       m`$M_t\to M_\infty$ a.s. for an integrable limit.`,
     ],
     correctAnswer: 0,
-    explanation: m`Bounded continuous-time optional sampling applies to a càdlàg true martingale. For the coin-toss doubling martingale held constant between integers, the first tail has finite mean stopping time but loses the initial mean; L¹ boundedness and an integrable a.s. limit do not repair this.`,
+    explanation: m`Bounded continuous-time optional sampling applies to a càdlàg true martingale. For the coin-toss doubling martingale held constant between integers, the first tail has finite mean stopping time but loses the initial mean; $L^1$ boundedness and an integrable a.s. limit do not repair this.`,
     knowledgeIds: ["thm-optional-sampling-continuous", "thm-ui-martingale-closure"],
   },
   {
@@ -393,7 +393,7 @@ export default [
       m`$2t$`,
     ],
     correctAnswer: 2,
-    explanation: m`The continuous finite-variation drift has zero quadratic variation and zero covariation with W. The Brownian coefficient is squared: $[2W]_t=4t$.`,
+    explanation: m`The continuous finite-variation drift has zero quadratic variation and zero covariation with $W$. The Brownian coefficient is squared: $[2W]_t=4t$.`,
     knowledgeIds: ["def-quadratic-variation", "thm-stochastic-integral-brackets"],
   },
   {
@@ -410,7 +410,7 @@ export default [
       m`$[M]_t=\int_0^t W_s^2\,ds$.`,
     ],
     correctAnswer: 3,
-    explanation: m`The bracket integrates the squared integrand pathwise. Its expectation is t²/2, but the bracket itself is random and is neither that expectation nor M².`,
+    explanation: m`The bracket integrates the squared integrand pathwise. Its expectation is $t^2/2$, but the bracket itself is random and is neither that expectation nor $M^2$.`,
     knowledgeIds: ["thm-stochastic-integral-brackets"],
   },
   {
@@ -444,7 +444,7 @@ export default [
       m`$2$`,
     ],
     correctAnswer: 1,
-    explanation: m`The integral has mean zero. Itô isometry gives $\int_0^2s^2ds=8/3$; squaring the ordinary integral of s would give the incorrect value 4.`,
+    explanation: m`The integral has mean zero. Itô isometry gives $\int_0^2s^2\,ds=8/3$; squaring the ordinary integral of $s$ would give the incorrect value $4$.`,
     knowledgeIds: ["thm-ito-isometry", "thm-ito-cross-isometry"],
   },
   {
@@ -453,12 +453,12 @@ export default [
     subcategory: "Ito integral",
     difficulty: "hard",
     questionType: "implication",
-    prompt: m`Let $Y$ be finite a.s., independent of Brownian motion $W$, with $E|Y|<\infty$ but $E[Y^2]=\infty$. Enlarge the Brownian filtration by Y at time zero and take its usual augmentation. For $M_t=\int_0^tY\,dW_s=YW_t$, which statement holds?`,
+    prompt: m`Let $Y$ be finite a.s., independent of Brownian motion $W$, with $E|Y|<\infty$ but $E[Y^2]=\infty$. Enlarge the Brownian filtration by $Y$ at time zero and take its usual augmentation. For $M_t=\int_0^tY\,dW_s=YW_t$, which statement holds?`,
     answers: [
-      m`M is a square-integrable martingale, but is not uniformly integrable on [0,1].`,
-      m`M is an adapted continuous process, but is not a local martingale.`,
-      m`M is an integrable martingale, but is not square-integrable for t>0.`,
-      m`M is a local martingale, but is not an integrable martingale for t>0.`,
+      m`$M$ is a square-integrable martingale, but is not uniformly integrable on $[0,1]$.`,
+      m`$M$ is an adapted continuous process, but is not a local martingale.`,
+      m`$M$ is an integrable martingale, but is not square-integrable for $t>0$.`,
+      m`$M$ is a local martingale, but is not an integrable martingale for $t>0$.`,
     ],
     correctAnswer: 2,
     explanation: m`Independence preserves Brownian increments in the enlarged filtration and gives the martingale identity for YW. Finite first moments give integrability, while $E[M_t^2]=tE[Y^2]=\infty$. Pathwise energy $tY^2$ is finite, but expected energy is not.`,
@@ -478,7 +478,7 @@ export default [
       m`$1_{\{W_a>0\}}1_{(a,b]}(s)$`,
     ],
     correctAnswer: 3,
-    explanation: m`The coefficient must be measurable at the left endpoint a. The other coefficients depend on genuinely future Brownian information and cannot be used as predictable elementary coefficients on this interval.`,
+    explanation: m`The coefficient must be measurable at the left endpoint $a$. The other coefficients depend on genuinely future Brownian information and cannot be used as predictable elementary coefficients on this interval.`,
     knowledgeIds: ["def-predictable-process", "def-ito-integral"],
   },
   {
@@ -487,7 +487,7 @@ export default [
     subcategory: "Local martingales",
     difficulty: "medium",
     questionType: "definition_recognition",
-    prompt: m`Under the usual conditions, which characterisation defines an adapted càdlàg local martingale M with integrable initial value?`,
+    prompt: m`Under the usual conditions, which characterisation defines an adapted càdlàg local martingale $M$ with integrable initial value?`,
     answers: [
       m`There are stopping times $\tau_n\uparrow\infty$ a.s. with each $M^{\tau_n}$ a martingale.`,
       m`There are stopping times $\tau_n\downarrow0$ a.s. with each $M^{\tau_n}$ a martingale.`,
@@ -504,15 +504,15 @@ export default [
     subcategory: "Local martingales",
     difficulty: "medium",
     questionType: "theorem_conditions",
-    prompt: m`Which condition on a càdlàg local martingale M guarantees it is a uniformly integrable martingale on $[0,\infty)$?`,
+    prompt: m`Which condition on a càdlàg local martingale $M$ guarantees it is a uniformly integrable martingale on $[0,\infty)$?`,
     answers: [
-      m`$M_t\ge0$ for all t a.s., with an integrable initial value.`,
-      m`$|M_t|\le C$ for all t a.s., for one deterministic finite C.`,
-      m`$\sup_{t\ge0}E|M_t|\le C$ for one deterministic finite C.`,
-      m`$E|M_t|<\infty$ for each fixed t, without a common bound.`,
+      m`$M_t\ge0$ for all $t$ a.s., with an integrable initial value.`,
+      m`$|M_t|\le C$ for all $t$ a.s., for one deterministic finite $C$.`,
+      m`$\sup_{t\ge0}E|M_t|\le C$ for one deterministic finite $C$.`,
+      m`$E|M_t|<\infty$ for each fixed $t$, without a common bound.`,
     ],
     correctAnswer: 1,
-    explanation: m`A common deterministic bound permits conditional dominated convergence through a localising sequence and makes the whole family UI. L¹ boundedness is weaker; nonnegative local martingales need only be supermartingales.`,
+    explanation: m`A common deterministic bound permits conditional dominated convergence through a localising sequence and makes the whole family UI. $L^1$ boundedness is weaker; nonnegative local martingales need only be supermartingales.`,
     knowledgeIds: ["thm-bounded-local-martingale", "def-local-martingale"],
   },
 ] satisfies MultipleChoiceQuestion[];

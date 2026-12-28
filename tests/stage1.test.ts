@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { plainAnswer } from '../scripts/answer-text.ts';
 import katex from 'katex';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
@@ -85,12 +86,12 @@ test('ML numeric choices agree with independent scalar and chain-rule calculatio
     ['ml-q-learning-update', 4 + 0.5 * (2 + 0.9 * 6 - 4)],
   ] as const) {
     const q = question(id);
-    assert.deepEqual(q.answers.flatMap((a, i) => Math.abs(Number(a) - expected) < 1e-10 ? [i] : []), [q.correctAnswer], id);
+    assert.deepEqual(q.answers.flatMap((a, i) => Math.abs(Number(plainAnswer(a)) - expected) < 1e-10 ? [i] : []), [q.correctAnswer], id);
   }
   const precision = question('ml-precision-recall');
-  assert.equal(precision.answers[precision.correctAnswer], `${18 / (18 + 6)} precision; ${(18 / (18 + 12)).toFixed(2)} recall`);
+  assert.equal(plainAnswer(precision.answers[precision.correctAnswer]), `${18 / (18 + 6)} precision; ${(18 / (18 + 12)).toFixed(2)} recall`);
   const imbalance = question('ml-accuracy-imbalance');
-  assert.equal(imbalance.answers[imbalance.correctAnswer], `${95 / 100 * 100}% accuracy; ${0 / 5 * 100}% recall`);
+  assert.equal(plainAnswer(imbalance.answers[imbalance.correctAnswer]).replaceAll('\\', ''), `${95 / 100 * 100}% accuracy; ${0 / 5 * 100}% recall`);
   const covariance = [[9, 0], [0, 1]];
   for (let k = 0; k < 100; k++) {
     const angle = k * Math.PI / 100;

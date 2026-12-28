@@ -7,7 +7,7 @@ export default [
     knowledgeIds: ['def-sigma-algebra'],
     subcategory: "Sigma-algebras", difficulty: "easy",
     questionType: "property_recognition",
-    prompt: m`Which closure property must every sigma-algebra have?`,
+    prompt: m`Which closure property must every $\sigma$-algebra have?`,
     answers: [
       m`Closure under arbitrary uncountable unions.`,
       m`Closure under taking every subset of each member.`,
@@ -15,7 +15,7 @@ export default [
       m`Closure under images of arbitrary functions.`,
     ],
     correctAnswer: 2,
-    explanation: m`Countable unions are part of the sigma-algebra axioms. Arbitrary unions and arbitrary subsets need not be measurable.`,
+    explanation: m`Countable unions are part of the $\sigma$-algebra axioms. Arbitrary unions and arbitrary subsets need not be measurable.`,
   },
   {
     id: "measure-002", category: "Measure Theory",
@@ -25,7 +25,7 @@ export default [
     prompt: m`Measurable functions satisfy $0\le f_n\uparrow f$. Which theorem directly gives $\int f_n\,d\mu\uparrow\int f\,d\mu$, allowing infinity?`,
     answers: [
       m`Dominated convergence theorem.`,
-      m`Fubini's theorem.`,
+      m`Fubini’s theorem.`,
       m`Radon–Nikodym theorem.`,
       m`Monotone convergence theorem.`,
     ],
@@ -37,7 +37,7 @@ export default [
     knowledgeIds: ['thm-radon-nikodym'],
     subcategory: "Radon-Nikodym theorem", difficulty: "medium",
     questionType: "theorem_recall",
-    prompt: m`Let $\mu,\nu$ be sigma-finite positive measures on the same measurable space and $\nu\ll\mu$. Which representation is guaranteed?`,
+    prompt: m`Let $\mu,\nu$ be $\sigma$-finite positive measures on the same measurable space and $\nu\ll\mu$. Which representation is guaranteed?`,
     answers: [
       m`$\nu(A)=\int_A f\,d\mu$ for some measurable $f\ge0$.`,
       m`$\mu(A)=\int_A f\,d\nu$ for some measurable $f\ge0$.`,
@@ -45,7 +45,7 @@ export default [
       m`$\nu(A)=\int_A f\,d\mu$ for some bounded measurable $f\ge0$.`,
     ],
     correctAnswer: 0,
-    explanation: m`Absolute continuity gives a nonnegative density relative to μ, unique μ-almost everywhere. Neither strict positivity nor boundedness is guaranteed.`,
+    explanation: m`Absolute continuity gives a nonnegative density relative to $\mu$, unique $\mu$-almost everywhere. Neither strict positivity nor boundedness is guaranteed.`,
   },
   {
     id: "measure-004", category: "Measure Theory",
@@ -60,14 +60,14 @@ export default [
       m`$f^{-1}(\{t\})\in\mathcal A$ for every $t\in T$.`,
     ],
     correctAnswer: 2,
-    explanation: m`Measurability is a condition on inverse images of every measurable target set. It is not generally equivalent to measurable images or measurable fibers.`,
+    explanation: m`Measurability is a condition on inverse images of every measurable target set. It is not generally equivalent to measurable images or measurable fibres.`,
   },
   {
     id: "measure-005", category: "Measure Theory",
     knowledgeIds: ['thm-dominated-convergence', 'prop-uniform-integrability'],
     subcategory: "Convergence theorems", difficulty: "medium",
     questionType: "counterexample_recognition",
-    prompt: m`On $(0,1)$ with Lebesgue measure, which sequence converges pointwise to zero but has integral 1 for every $n\ge1$?`,
+    prompt: m`On $(0,1)$ with Lebesgue measure, which sequence converges pointwise to zero but has integral $1$ for every $n\ge1$?`,
     answers: [
       m`$f_n(x)=1_{(0,1/n)}(x)$`,
       m`$f_n(x)=n^{-1}1_{(0,1/n)}(x)$`,
@@ -75,7 +75,7 @@ export default [
       m`$f_n(x)=n1_{(0,1/n)}(x)$`,
     ],
     correctAnswer: 3,
-    explanation: m`The sequence $n1_{(0,1/n)}$ has height $n$ and support of length $1/n$, so its integral is 1. Its pointwise convergence does not allow exchanging limit and integral without further control.`,
+    explanation: m`The sequence $n1_{(0,1/n)}$ has height $n$ and support of length $1/n$, so its integral is $1$. Its pointwise convergence does not allow exchanging limit and integral without further control.`,
     familyId: "escaping-mass",
   },
   {
@@ -88,10 +88,10 @@ export default [
       m`$\nu\ll\mu$, but no measurable density $d\nu/d\mu$ exists.`,
       m`$\nu\not\ll\mu$, because every singleton has $\nu$-measure zero.`,
       m`$\nu\ll\mu$, and $d\nu/d\mu=1$ gives a density.`,
-      m`$\nu\ll\mu$, and sigma-finiteness of $\mu$ guarantees a density.`,
+      m`$\nu\ll\mu$, and $\sigma$-finiteness of $\mu$ guarantees a density.`,
     ],
     correctAnswer: 0,
-    explanation: m`Only the empty set is $\mu$-null. A density would have to vanish at each singleton and hence everywhere, contradicting $\nu([0,1])=1$; counting measure here is not sigma-finite.`,
+    explanation: m`Only the empty set is $\mu$-null. A density would have to vanish at each singleton and hence everywhere, contradicting $\nu([0,1])=1$; counting measure here is not $\sigma$-finite.`,
   },
   {
     id: "measure-007", category: "Measure Theory",
@@ -100,13 +100,13 @@ export default [
     questionType: "definition_recall",
     prompt: m`What is $\sigma(\mathcal C)$ for a collection $\mathcal C$ of subsets of $S$?`,
     answers: [
-      m`The intersection of the sigma-algebras contained in C.`,
-      m`The intersection of all sigma-algebras on S containing C.`,
-      m`The union of all sigma-algebras on S containing C.`,
-      m`The collection of finite unions of members of C.`,
+      m`The intersection of the $\sigma$-algebras contained in $\mathcal C$.`,
+      m`The intersection of all $\sigma$-algebras on $S$ containing $\mathcal C$.`,
+      m`The union of all $\sigma$-algebras on $S$ containing $\mathcal C$.`,
+      m`The collection of finite unions of members of $\mathcal C$.`,
     ],
     correctAnswer: 1,
-    explanation: m`The intersection construction gives the smallest sigma-algebra containing C. Finite unions alone do not enforce complements or countable operations.`,
+    explanation: m`The intersection construction gives the smallest $\sigma$-algebra containing $\mathcal C$. Finite unions alone do not enforce complements or countable operations.`,
   },
   {
     id: "measure-008", category: "Measure Theory",
@@ -129,12 +129,12 @@ export default [
     prompt: m`For decreasing measurable sets $A_n\downarrow A$, which extra assumption guarantees $\mu(A_n)\downarrow\mu(A)$ for an arbitrary measure?`,
     answers: [
       m`$A_1$ is countably infinite.`,
-      m`$\mu$ is sigma-finite.`,
+      m`$\mu$ is $\sigma$-finite.`,
       m`$\mu(A_n)>0$ for every $n$.`,
       m`$\mu(A_1)<\infty$.`,
     ],
     correctAnswer: 3,
-    explanation: m`Finite measure of the first set permits subtraction from its measure. Sigma-finiteness alone is insufficient, as decreasing infinite tails under counting measure show.`,
+    explanation: m`Finite measure of the first set permits subtraction from its measure. $\sigma$-finiteness alone is insufficient, as decreasing infinite tails under counting measure show.`,
   },
   {
     id: "measure-010", category: "Measure Theory",
@@ -156,10 +156,10 @@ export default [
     questionType: "definition_recognition",
     prompt: m`Which condition defines completeness of a measure space $(S,\mathcal A,\mu)$?`,
     answers: [
-      m`Every countable subset of S is in A.`,
-      m`Every subset of every measurable μ-null set is in A.`,
-      m`Every subset of S having finite outer measure is in A.`,
-      m`Every μ-integrable function is bounded outside a null set.`,
+      m`Every countable subset of $S$ is in $\mathcal A$.`,
+      m`Every subset of every measurable $\mu$-null set is in $\mathcal A$.`,
+      m`Every subset of $S$ having finite outer measure is in $\mathcal A$.`,
+      m`Every $\mu$-integrable function is bounded outside a null set.`,
     ],
     correctAnswer: 1,
     explanation: m`Completeness includes all subsets of measurable null sets. It need not make every subset of a finite-measure set measurable.`,
@@ -183,7 +183,7 @@ export default [
     knowledgeIds: ['lemma-fatou'],
     subcategory: "Convergence theorems", difficulty: "easy",
     questionType: "theorem_recall",
-    prompt: m`For nonnegative measurable $f_n$, which inequality is Fatou's lemma?`,
+    prompt: m`For nonnegative measurable $f_n$, which inequality is Fatou’s lemma?`,
     answers: [
       m`$\limsup_n\int f_n\,d\mu\le\int\liminf_n f_n\,d\mu$.`,
       m`$\int\liminf_n f_n\,d\mu\ge\liminf_n\int f_n\,d\mu$.`,
@@ -206,13 +206,13 @@ export default [
       m`$\sup_n|f_n(x)|<\infty$ for almost every $x$.`,
     ],
     correctAnswer: 0,
-    explanation: m`Dominated convergence uses one integrable envelope, uniform in n. Individual integrability or uniformly bounded L1 norms does not provide that envelope.`,
+    explanation: m`Dominated convergence uses one integrable envelope, uniform in $n$. Individual integrability or uniformly bounded $L^1$ norms does not provide that envelope.`,
   },
   {
     id: "measure-015", category: "Measure Theory",
     subcategory: "Product measures", difficulty: "medium",
     questionType: "theorem_conditions",
-    prompt: m`On a product of sigma-finite measure spaces, which hypothesis lets Tonelli interchange iterated integrals of a measurable function without first proving integrability?`,
+    prompt: m`On a product of $\sigma$-finite measure spaces, which hypothesis lets Tonelli interchange iterated integrals of a measurable function without first proving integrability?`,
     answers: [
       m`The function is finite-valued.`,
       m`The function is nonnegative.`,
@@ -226,7 +226,7 @@ export default [
     id: "measure-016", category: "Measure Theory",
     subcategory: "Product measures", difficulty: "medium",
     questionType: "theorem_conditions",
-    prompt: m`For a real measurable $f$ on a product of sigma-finite spaces, which condition ensures Fubini's equality with finite integrals?`,
+    prompt: m`For a real measurable $f$ on a product of $\sigma$-finite spaces, which condition ensures Fubini’s equality with finite integrals?`,
     answers: [
       m`$\int f^+\,d(\mu\otimes\nu)=\infty$.`,
       m`$\int f^-\,d(\mu\otimes\nu)<\infty$ alone.`,
@@ -240,7 +240,7 @@ export default [
     id: "measure-017", category: "Measure Theory",
     subcategory: "Probability measures", difficulty: "medium",
     questionType: "theorem_conditions",
-    prompt: m`Probability measures $P,Q$ agree on a pi-system $\mathcal C$ containing $\Omega$. What further condition lets the pi-lambda theorem imply $P=Q$ on $\mathcal F$?`,
+    prompt: m`Probability measures $P,Q$ agree on a $\pi$-system $\mathcal C$ containing $\Omega$. What further condition lets the $\pi$–$\lambda$ theorem imply $P=Q$ on $\mathcal F$?`,
     answers: [
       m`$\mathcal C$ is countable.`,
       m`$\mathcal C$ contains every singleton.`,
@@ -248,7 +248,7 @@ export default [
       m`$\sigma(\mathcal C)=\mathcal F$.`,
     ],
     correctAnswer: 3,
-    explanation: m`Agreement on a generating pi-system extends to its generated sigma-algebra. The generating property is essential to identify the measures everywhere.`,
+    explanation: m`Agreement on a generating $\pi$-system extends to its generated $\sigma$-algebra. The generating property is essential to identify the measures everywhere.`,
   },
   {
     id: "measure-018", category: "Measure Theory",
@@ -257,10 +257,10 @@ export default [
     questionType: "theorem_recall",
     prompt: m`If real measurable functions $f_n$ converge pointwise to a finite function $f$, what necessarily follows?`,
     answers: [
-      m`f is measurable.`,
-      m`f is bounded.`,
-      m`f is integrable.`,
-      m`f is continuous.`,
+      m`$f$ is measurable.`,
+      m`$f$ is bounded.`,
+      m`$f$ is integrable.`,
+      m`$f$ is continuous.`,
     ],
     correctAnswer: 0,
     explanation: m`Pointwise limits preserve measurability through countable unions and intersections of level sets. They do not in general preserve continuity or integrability.`,
@@ -273,10 +273,10 @@ export default [
     "questionType": "counterexample_recognition",
     "prompt": "On $\\mathbb R$ with Lebesgue measure let $f_n=1_{[n,n+1]}$. Which statement about almost everywhere convergence and uniform convergence outside small sets is correct?",
     "answers": [
-      "$f_n\\to0$ uniformly on $\\mathbb R$, despite the integrals staying equal to 1.",
+      "$f_n\\to0$ uniformly on $\\mathbb R$, despite the integrals staying equal to $1$.",
       "$f_n\\to0$ a.e., but deleting a set of finite measure cannot make convergence uniform.",
       "$f_n$ fails to converge a.e., though it converges in measure.",
-      "$f_n\\to0$ uniformly after deleting a set of measure less than 1."
+      "$f_n\\to0$ uniformly after deleting a set of measure less than $1$."
     ],
     "correctAnswer": 1,
     "explanation": "Every point eventually leaves the moving interval. Uniform convergence on a complement would require deleting every sufficiently late interval, whose union has infinite measure; this shows why Egorov uses finite total measure.",
@@ -294,7 +294,7 @@ export default [
     "subcategory": "Radon-Nikodym theorem",
     "difficulty": "medium",
     "questionType": "property_recognition",
-    "prompt": "Let $\\lambda\\ll\\nu\\ll\\mu$ be finite positive measures, with $g=d\\lambda/d\\nu$ and $f=d\\nu/d\\mu$. Which formula gives $d\\lambda/d\\mu$? Use zero for the product where $f=0$.",
+    "prompt": "Let $\\lambda\\ll\\nu\\ll\\mu$ be finite positive measures, with $g=d\\lambda/d\\nu$ and $f=d\\nu/d\\mu$. Which formula gives $d\\lambda/d\\mu$? Take any product with $f$ to be zero where $f=0$.",
     "answers": [
       "$g/f$ $\\mu$-a.e.",
       "$f/g$ $\\mu$-a.e.",
@@ -302,6 +302,6 @@ export default [
       "$g+f$ $\\mu$-a.e."
     ],
     "correctAnswer": 2,
-    "explanation": "Substituting dν=f dμ into the integral of g gives the product density. Values of g on ν-null sets cannot affect the resulting μ-density where f is positive."
+    "explanation": "Substituting $d\\nu=f\\,d\\mu$ into the integral of $g$ gives the product density. Values of $g$ on $\\nu$-null sets cannot affect the resulting $\\mu$-density where $f$ is positive."
   },
 ] satisfies MultipleChoiceQuestion[];

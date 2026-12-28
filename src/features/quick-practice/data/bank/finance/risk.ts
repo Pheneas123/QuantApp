@@ -45,7 +45,7 @@ export default [
   {
     id: 'fin-risk-backtest-exceptions', category: 'Finance', subcategory: 'Financial risk management', difficulty: 'medium', questionType: 'short_calculation',
     prompt: 'A correctly calibrated continuous 99% daily VaR model is observed for 250 days. What is the expected number of exceedances, regardless of whether exceedances are independent?',
-    answers: ['0', '25', '2.5', '1'], correctAnswer: 2,
+    answers: ['$0$', '$25$', '$2.5$', '$1$'], correctAnswer: 2,
     explanation: m`Each day’s exceedance indicator has expectation 0.01, so linearity gives $E[\sum_{t=1}^{250}I_t]=250(0.01)=2.5$. Independence is needed for a binomial count distribution, not for this mean. The realised count must be an integer, but its expectation need not be.`,
     knowledgeIds: ['result-var-backtesting'],
     hints: ['What is the probability of an exceedance on one day?', 'Expectations add across days whether or not the days are independent.'],
@@ -53,7 +53,7 @@ export default [
   {
     id: 'fin-risk-garch', category: 'Finance', subcategory: 'Financial risk management', difficulty: 'medium', questionType: 'short_calculation',
     prompt: m`A GARCH(1,1) variance forecast uses $h_{t+1}=\omega+\alpha\varepsilon_t^2+\beta h_t$. With $\omega=0.00001$, $\alpha=0.1$, $\beta=0.85$, $\varepsilon_t=0.02$ and $h_t=0.0004$, what is $h_{t+1}$?`,
-    answers: ['0.00235', '0.00035', '0.00040', '0.00039'], correctAnswer: 3,
+    answers: ['$0.00235$', '$0.00035$', '$0.00040$', '$0.00039$'], correctAnswer: 3,
     explanation: m`Square the shock before weighting it: $0.00001+0.1(0.02)^2+0.85(0.0004)=0.00001+0.00004+0.00034=0.00039$. This is conditional variance, not volatility; volatility would be its square root.`,
     knowledgeIds: ['result-garch-forecast'],
     hints: ['The formula uses the squared shock, but $h_t$ is already a variance.', 'Calculate the three terms separately and count decimal places carefully.'],
@@ -91,7 +91,7 @@ export default [
   },
   {
     id: 'fin-risk-time-scaling', category: 'Finance', subcategory: 'Financial risk management', difficulty: 'hard', questionType: 'theorem_conditions',
-    prompt: 'Under which assumptions is scaling a zero-mean one-day loss quantile by the square root of 10 exact for a ten-day additive loss?',
+    prompt: "Under which assumptions is scaling a zero-mean one-day loss quantile by $\\sqrt{10}$ exact for a ten-day additive loss?",
     answers: ['Any loss process, provided the sample is large.', 'Perfectly correlated daily losses with arbitrary tails.', 'Independent identically distributed zero-mean Gaussian daily losses.', 'A GARCH process with known current variance, regardless of subsequent shocks.'], correctAnswer: 2,
     explanation: m`For independent daily Gaussian losses with mean zero and variance $\sigma^2$, their sum is Gaussian with variance $10\sigma^2$. Its quantile therefore scales by $\sqrt{10}$. Nonzero means scale linearly, while serial dependence, changing conditional volatility or non-Gaussian tails can invalidate this exact rule.`,
     knowledgeIds: ['result-normal-var-scaling'],

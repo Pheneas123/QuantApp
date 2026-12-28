@@ -46,7 +46,7 @@ export function validateObjectives(data: unknown): asserts data is LearningObjec
 }
 /** Conservative deterministic equivalence only; mathematical equivalence still needs review. */
 export function choiceIdentity(s: string) {
- const normal = s.trim().replace(/\$/g,'').replace(/\s+/g,' ');
+ const normal = s.trim().replace(/[$`]/g,'').replace(/\s+/g,' ');
  return /^[+-]?\d+(?:\.\d+)?$/.test(normal) ? String(Number(normal)) : normal;
 }
 export function validateProblems(data: unknown, mode: 'guided'|'written', objectives: readonly LearningObjective[]): asserts data is (GuidedProblem|WrittenProblem)[] {

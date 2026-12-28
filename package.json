@@ -9,6 +9,7 @@
     "preview": "vite preview --host 0.0.0.0",
     "test": "node --import tsx --test tests/*.test.ts",
     "validate:bank": "node --import tsx scripts/validate-bank.ts",
+    "review:questions": "node --import tsx scripts/review-questions.ts",
     "audit:bank": "node --import tsx scripts/audit-bank.ts",
     "test:pwa": "npm run build && node --import tsx scripts/verify-pwa.mjs",
     "test:setup": "npm run build && node --import tsx scripts/verify-session-setup.mjs",

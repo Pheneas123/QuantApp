@@ -16,13 +16,8 @@ import { parseAttempts } from '../src/features/quick-practice/progress';
 import { updateSchedule, objectiveEvidence, type ReviewEvent } from '../src/features/learning/scheduling';
 const baseline = JSON.parse(readFileSync('tests/fixtures/stage2-baseline.json', 'utf8'));
 const ledger = JSON.parse(readFileSync('tests/fixtures/stage2-review-ledger.json', 'utf8'));
+// Question wording, answers and keys are frozen by content/question-validation.json instead.
 const hash = (value: unknown) => createHash('sha256').update(JSON.stringify(value)).digest('hex');
-// Finance hints and Reference links were added after these baselines; every other field must still match.
-const withoutStudyAids = (record: { id: string; category?: string } | undefined) => {
- if (record?.category !== 'Finance' || !record.id.startsWith('fin-')) return record;
- const { hints: _hints, knowledgeIds: _knowledgeIds, ...original } = record as Record<string, unknown>;
- return original;
-};
 const q = (slug: string) => { const item = stage2Questions.find(q => q.id === 's2-' + slug); assert.ok(item, slug); return item; };
 const correct = (slug: string) => { const item = q(slug); return item.answers[item.correctAnswer]; };
 const close = (x: number, y: number) => assert.ok(Math.abs(x - y) < 1e-10, `${x} ≠ ${y}`);
@@ -31,15 +26,15 @@ function numerical(slug: string, expected: number) {
  function value(a: string) { const clean = a.replace(/\$/g, ''); const parts = clean.split('/').map(Number); return parts.length === 2 ? parts[0] / parts[1] : Number(clean); }
  assert.deepEqual(item.answers.flatMap((a, i) => Math.abs(value(a) - expected) < 1e-10 ? [i] : []), [item.correctAnswer], slug);
 }
-test('Stage 2 exact allocation and full original content preservation', () => {
+test('Stage 2 exact allocation and original Reference, objective and mapping preservation', () => {
  assert.equal(stage2Questions.length, 120); assert.equal(questions.length, 625);
  assert.deepEqual(categories.map(c => questions.filter(q => q.category === c).length), [75,75,75,75,75,100,75,75]);
  assert.deepEqual(categories.map(c => stage2Questions.filter(q => q.category === c).length), [13,22,16,6,13,0,25,25]);
  assert.equal(new Set(questions.map(q => q.id)).size, 625);
- for (const [key, records] of Object.entries({questions, knowledge, objectives, guidedProblems, writtenProblems})) {
-  for (const [id, expected] of Object.entries(baseline[key])) assert.equal(hash(withoutStudyAids(records.find(r => r.id === id))), expected, `${key}/${id}: original full record`);
+ for (const [key, records] of Object.entries({knowledge,objectives})) {
+  for (const [id, expected] of Object.entries(baseline[key])) assert.equal(hash(records.find(r => r.id === id)), expected, `${key}/${id}: original full record`);
  }
- assert.equal(Object.keys(baseline.questions).length,330);assert.equal(Object.keys(baseline.knowledge).length,132);
+ assert.equal(Object.keys(baseline.mappings).length,330);assert.equal(Object.keys(baseline.knowledge).length,132);
  assert.equal(Object.keys(baseline.objectives).length,94);
  assert.equal(guidedProblems.length,6); assert.equal(guidedProblems.reduce((n,p)=>n+p.parts.length,0),23); assert.equal(writtenProblems.length,6);
  for (const [id,expected] of Object.entries(baseline.mappings)) assert.equal(hash(quickMappings[id]),expected,`${id}: original mapping/family`);
@@ -94,7 +89,7 @@ test('Stage 2 exact finite statistical calculations, pivots and projection algeb
  numerical('stat-heteroskedastic-variance',1/25+9*4/25);
  numerical('stat-dependent-predictive-trials',3*4/(4*5));
  for(const n of [2,10,100]){const lambda=.7;const c=-Math.log(.95),m=c/(n*lambda);close(Math.exp(-n*lambda*m),.95);}
- assert.equal(correct('stat-exponential-lower-bound'),'$-\\log(0.95)/(nM)$');assert.match(q('stat-exponential-lower-bound').prompt,/n≥2/);
+ assert.equal(correct('stat-exponential-lower-bound'),'$-\\log(0.95)/(nM)$');assert.match(q('stat-exponential-lower-bound').prompt,/n\\ge2/);
  for(const z of [.1,1,3])assert.ok(Math.abs((1-z/1e6)**1e6-Math.exp(-z))<1e-6);
 });
 test('Stage 2 measure examples, strict Fatou and finite partitions',()=>{
@@ -120,7 +115,7 @@ test('Stage 2 process and calculus identities cross-check via moments, ODEs and 
 });
 test('Stage 2 ML gradients, coupled stability, posterior covariance and metrics',()=>{
  const ridge=[2/(1+1),8/(4+1)];assert.equal(correct('ml-ridge-diagonal-solution'),`$(${ridge[0]},8/5)^T$`);
- const p=.25;const derivative=2*p*(1-p),scoreMean=p*(2-1)*(1-p)+(1-p)*(0-1)*(-p);close(derivative,3/8);close(scoreMean,derivative);assert.equal(correct('ml-policy-gradient-bandit'),'Both are 3/8.');
+ const p=.25;const derivative=2*p*(1-p),scoreMean=p*(2-1)*(1-p)+(1-p)*(0-1)*(-p);close(derivative,3/8);close(scoreMean,derivative);assert.equal(correct('ml-policy-gradient-bandit'),'Both are $3/8$.');
  // Characteristic polynomial of DH independently computed from trace and determinant.
  const A=[[4,2],[4,8]],trace=A[0][0]+A[1][1],det=A[0][0]*A[1][1]-A[0][1]*A[1][0],lambda=(trace+Math.sqrt(trace**2-4*det))/2;
  close(2/lambda,1/(3+Math.sqrt(3)));assert.equal(correct('ml-matrix-gradient-stability'),'$0<\\eta<1/(3+\\sqrt3)$');

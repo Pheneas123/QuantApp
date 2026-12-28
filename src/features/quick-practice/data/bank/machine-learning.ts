@@ -50,13 +50,13 @@ export default [
     "questionType": "short_calculation",
     "prompt": "A binary logistic model has logit $z=\\log 3$. With positive-class probability $p=1/(1+e^{-z})$, what is $p$?",
     "answers": [
-      "0.25",
-      "0.50",
-      "0.75",
-      "3.00"
+      "$0.25$",
+      "$0.50$",
+      "$0.75$",
+      "$3.00$"
     ],
     "correctAnswer": 2,
-    "explanation": "Since $e^{-\\log 3}=1/3$, $p=1/(1+1/3)=3/4=0.75$. A logit is a log-odds value, not a probability; the sigmoid maps it into (0,1).",
+    "explanation": "Since $e^{-\\log 3}=1/3$, $p=1/(1+1/3)=3/4=0.75$. A logit is a log-odds value, not a probability; the sigmoid maps it into $(0,1)$.",
     "knowledgeIds": [
       "ml-cross-entropy"
     ]
@@ -69,10 +69,10 @@ export default [
     "questionType": "short_calculation",
     "prompt": "Two base predictors have equal error variance $v=4$ and error correlation $\\rho=0.5$. What is the error variance of their equally weighted average?",
     "answers": [
-      "4",
-      "2",
-      "1",
-      "3"
+      "$4$",
+      "$2$",
+      "$1$",
+      "$3$"
     ],
     "correctAnswer": 3,
     "explanation": "The average has variance $(v+v+2\\rho v)/4=v(1+\\rho)/2=4(1.5)/2=3$. Averaging reduces variance less when errors are correlated. This calculation alone says nothing about bias or a guarantee of better classification accuracy.",
@@ -87,15 +87,15 @@ export default [
     "subcategory": "Unsupervised learning",
     "difficulty": "easy",
     "questionType": "short_calculation",
-    "prompt": "In one-dimensional k-means with squared Euclidean distance, fixed centres are 0 and 4. Which centre receives a point at 3 in the assignment step?",
+    "prompt": "In one-dimensional $k$-means with squared Euclidean distance, fixed centres are $0$ and $4$. Which centre receives a point at $3$ in the assignment step?",
     "answers": [
-      "The centre at 4.",
-      "The centre at 0.",
+      "The centre at $4$.",
+      "The centre at $0$.",
       "Both centres must receive half the point.",
       "Neither centre, because the point is not a centre."
     ],
     "correctAnswer": 0,
-    "explanation": "Squared distances are (3−0)²=9 and (3−4)²=1, so the centre at 4 is nearer. The assignment step minimises distance for fixed centres; the separate update step recomputes cluster means.",
+    "explanation": "Squared distances are $(3-0)^2=9$ and $(3-4)^2=1$, so the centre at $4$ is nearer. The assignment step minimises distance for fixed centres; the separate update step recomputes cluster means.",
     "knowledgeIds": [
       "ml-kmeans"
     ]
@@ -114,7 +114,7 @@ export default [
       "The line $x_1=3x_2$, treating standard deviations as component weights."
     ],
     "correctAnswer": 1,
-    "explanation": "PCA maximises projected variance among unit directions. The covariance eigenvalues are 9 and 1, so a first component is $(1,0)$ or its negative. The question asks for the subspace to avoid the arbitrary sign convention.",
+    "explanation": "PCA maximises projected variance among unit directions. The covariance eigenvalues are $9$ and $1$, so a first component is $(1,0)$ or its negative. The question asks for the subspace to avoid the arbitrary sign convention.",
     "knowledgeIds": [
       "ml-pca"
     ]
@@ -127,13 +127,13 @@ export default [
     "questionType": "short_calculation",
     "prompt": "For $L(w)=(w-3)^2$, gradient descent starts at $w=1$ with learning rate $\\eta=0.1$. What is the next iterate?",
     "answers": [
-      "0.6",
-      "1.2",
-      "1.4",
-      "3.0"
+      "$0.6$",
+      "$1.2$",
+      "$1.4$",
+      "$3.0$"
     ],
     "correctAnswer": 2,
-    "explanation": "The derivative is $L'(w)=2(w-3)=-4$. The update is $w_{new}=w-\\eta L'(w)=1-0.1(-4)=1.4$. The negative gradient moves towards the minimum.",
+    "explanation": "The derivative is $L'(w)=2(w-3)=-4$. The update is $w_{\\mathrm{new}}=w-\\eta L'(w)=1-0.1(-4)=1.4$. The negative gradient moves towards the minimum.",
     "knowledgeIds": [
       "ml-gradient-descent"
     ]
@@ -146,10 +146,10 @@ export default [
     "questionType": "short_calculation",
     "prompt": "Use momentum $v_t=\\beta v_{t-1}+g_t$ and $w_t=w_{t-1}-\\eta v_t$. With $v_{t-1}=2$, $g_t=-1$, $\\beta=0.9$, $w_{t-1}=5$ and $\\eta=0.1$, what is $w_t$?",
     "answers": [
-      "5.10",
-      "4.80",
-      "5.08",
-      "4.92"
+      "$5.10$",
+      "$4.80$",
+      "$5.08$",
+      "$4.92$"
     ],
     "correctAnswer": 3,
     "explanation": "The specified convention gives $v_t=0.9(2)-1=0.8$ and $w_t=5-0.1(0.8)=4.92$. Other momentum conventions may scale the gradient by $1-\\beta$; they must not be substituted into this explicitly stated recurrence.",
@@ -184,10 +184,10 @@ export default [
     "questionType": "short_calculation",
     "prompt": "Let $h=wx$, $y=h^2$ and $L=\\tfrac12(y-t)^2$. At $x=2$, $w=1$ and target $t=1$, what is $\\partial L/\\partial w$?",
     "answers": [
-      "12",
-      "24",
-      "6",
-      "48"
+      "$12$",
+      "$24$",
+      "$6$",
+      "$48$"
     ],
     "correctAnswer": 1,
     "explanation": "Here $h=2$, $y=4$ and $y-t=3$. The chain rule gives $(\\partial L/\\partial y)(\\partial y/\\partial h)(\\partial h/\\partial w)=(y-t)(2h)x=3(4)(2)=24$. Backpropagation multiplies local derivatives and sums contributions when paths merge.",
@@ -220,12 +220,12 @@ export default [
     "subcategory": "Reinforcement learning",
     "difficulty": "easy",
     "questionType": "short_calculation",
-    "prompt": "A state under a fixed policy has deterministic immediate reward 2 and transitions to a state valued at 10. With discount $\\gamma=0.9$, what does the Bellman expectation backup give?",
+    "prompt": "A state under a fixed policy has deterministic immediate reward $2$ and transitions to a state valued at $10$. With discount $\\gamma=0.9$, what does the Bellman expectation backup give?",
     "answers": [
-      "2",
-      "9",
-      "12",
-      "11"
+      "$2$",
+      "$9$",
+      "$12$",
+      "$11$"
     ],
     "correctAnswer": 3,
     "explanation": "The policy backup is $V(s)=E[R+\\gamma V(S')\\mid s]$. Here it is $2+0.9(10)=11$. This uses the immediate reward plus a discounted continuation, not their undiscounted sum.",
@@ -239,15 +239,15 @@ export default [
     "subcategory": "Reinforcement learning",
     "difficulty": "medium",
     "questionType": "short_calculation",
-    "prompt": "For a nonterminal transition, Q-learning uses $Q\\leftarrow Q+\\alpha[r+\\gamma\\max_{a'}Q(s',a')-Q]$. With $Q=4$, $r=2$, $\\gamma=0.9$, next maximum 6 and $\\alpha=0.5$, what is the updated value?",
+    "prompt": "For a nonterminal transition, Q-learning uses $Q\\leftarrow Q+\\alpha[r+\\gamma\\max_{a'}Q(s',a')-Q]$. With $Q=4$, $r=2$, $\\gamma=0.9$, next maximum $6$ and $\\alpha=0.5$, what is the updated value?",
     "answers": [
-      "5.7",
-      "7.4",
-      "3.7",
-      "4.7"
+      "$5.7$",
+      "$7.4$",
+      "$3.7$",
+      "$4.7$"
     ],
     "correctAnswer": 0,
-    "explanation": "The target is $2+0.9(6)=7.4$. The TD error is $7.4-4=3.4$, and the update is $4+0.5(3.4)=5.7$. The target is not the updated estimate unless the learning rate is 1.",
+    "explanation": "The target is $2+0.9(6)=7.4$. The TD error is $7.4-4=3.4$, and the update is $4+0.5(3.4)=5.7$. The target is not the updated estimate unless the learning rate is $1$.",
     "knowledgeIds": [
       "ml-bellman"
     ]
@@ -258,11 +258,11 @@ export default [
     "subcategory": "Reinforcement learning",
     "difficulty": "medium",
     "questionType": "property_recognition",
-    "prompt": "A nonterminal transition has next-action values 5 and 1. An exploratory behaviour policy selects the action valued at 1. Holding the reward and discount fixed, how do one-step SARSA and Q-learning targets differ?",
+    "prompt": "A nonterminal transition has next-action values $5$ and $1$. An exploratory behaviour policy selects the action valued at $1$. Holding the reward and discount fixed, how do one-step SARSA and Q-learning targets differ?",
     "answers": [
-      "Both always use 5, regardless of the selected action.",
-      "SARSA uses the selected action’s 1; Q-learning uses the maximum 5.",
-      "SARSA uses 5; Q-learning uses the selected action’s 1.",
+      "Both always use $5$, regardless of the selected action.",
+      "SARSA uses the selected action’s $1$; Q-learning uses the maximum $5$.",
+      "SARSA uses $5$; Q-learning uses the selected action’s $1$.",
       "Both omit all next-state values for nonterminal transitions."
     ],
     "correctAnswer": 1,
@@ -285,7 +285,7 @@ export default [
       "Negative log-likelihood plus $\\tau^2\\|w\\|^2/2$ for every $\\tau$."
     ],
     "correctAnswer": 2,
-    "explanation": "The negative log prior contributes $\\|w\\|^2/(2\\tau^2)$ plus a constant independent of w. MAP minimises negative log-likelihood plus this penalty. Smaller prior variance strengthens shrinkage. The coefficient would change if the likelihood objective were averaged over samples.",
+    "explanation": "The negative log prior contributes $\\|w\\|^2/(2\\tau^2)$ plus a constant independent of $w$. MAP minimises negative log-likelihood plus this penalty. Smaller prior variance strengthens shrinkage. The coefficient would change if the likelihood objective were averaged over samples.",
     "knowledgeIds": [
       "ml-variational-inference"
     ]
@@ -304,7 +304,7 @@ export default [
       "Maximising ELBO minimises the stated KL divergence."
     ],
     "correctAnswer": 3,
-    "explanation": "Evidence is constant with respect to q. Increasing ELBO therefore decreases the nonnegative KL term. The identity also gives $\\mathrm{ELBO}(q)\\le\\log p(x)$, with equality when q equals the posterior almost everywhere. A restricted variational family may not achieve equality.",
+    "explanation": "Evidence is constant with respect to $q$. Increasing ELBO therefore decreases the nonnegative KL term. The identity also gives $\\mathrm{ELBO}(q)\\le\\log p(x)$, with equality when $q$ equals the posterior almost everywhere. A restricted variational family may not achieve equality.",
     "knowledgeIds": [
       "ml-variational-inference"
     ]
@@ -335,7 +335,7 @@ export default [
     "subcategory": "Time series and sequential machine learning",
     "difficulty": "medium",
     "questionType": "implication",
-    "prompt": "A training observation at day t has a label equal to its realised return from t to t+5. Validation begins at T, but training includes rows through T−1. Why can this leak validation-period information even with a chronological split?",
+    "prompt": "A training observation at day $t$ has a label equal to its realised return from $t$ to $t+5$. Validation begins at $T$, but training includes rows through $T-1$. Why can this leak validation-period information even with a chronological split?",
     "answers": [
       "Chronological splits necessarily remove all label leakage.",
       "Training labels extend into the validation period.",
@@ -343,7 +343,7 @@ export default [
       "Only the feature dimension can cause leakage."
     ],
     "correctAnswer": 1,
-    "explanation": "For example, the label starting at T−1 uses a price at T+4. It would not be known when validation starts at T. Exclude training rows whose label-information intervals cross the boundary, with any additional embargo determined by the evaluation design.",
+    "explanation": "For example, the label starting at $T-1$ uses a price at $T+4$. It would not be known when validation starts at $T$. Exclude training rows whose label-information intervals cross the boundary, with any additional embargo determined by the evaluation design.",
     "knowledgeIds": [
       "ml-causal-validation"
     ]
@@ -354,15 +354,15 @@ export default [
     "subcategory": "Evaluation and generalisation",
     "difficulty": "easy",
     "questionType": "short_calculation",
-    "prompt": "A test set contains 95 negative and 5 positive cases. A classifier predicts negative for every case. What are its accuracy and positive-class recall?",
+    "prompt": "A test set contains $95$ negative and $5$ positive cases. A classifier predicts negative for every case. What are its accuracy and positive-class recall?",
     "answers": [
-      "95% accuracy; 95% recall",
-      "5% accuracy; 0% recall",
-      "95% accuracy; 0% recall",
-      "100% accuracy; 100% recall"
+      "$95\\%$ accuracy; $95\\%$ recall",
+      "$5\\%$ accuracy; $0\\%$ recall",
+      "$95\\%$ accuracy; $0\\%$ recall",
+      "$100\\%$ accuracy; $100\\%$ recall"
     ],
     "correctAnswer": 2,
-    "explanation": "It correctly labels all 95 negatives, giving 95/100 accuracy. It finds none of the five positives, so recall is 0/5=0. High accuracy alone can conceal complete failure on the minority class.",
+    "explanation": "It correctly labels all $95$ negatives, giving $95/100$ accuracy. It finds none of the five positives, so recall is $0/5=0$. High accuracy alone can conceal complete failure on the minority class.",
     "knowledgeIds": [
       "ml-classification-metrics"
     ]
@@ -392,15 +392,15 @@ export default [
     "subcategory": "Evaluation and generalisation",
     "difficulty": "medium",
     "questionType": "short_calculation",
-    "prompt": "A binary classifier has 18 true positives, 6 false positives and 12 false negatives. What are positive-class precision and recall?",
+    "prompt": "A binary classifier has $18$ true positives, $6$ false positives and $12$ false negatives. What are positive-class precision and recall?",
     "answers": [
-      "0.75 precision; 0.60 recall",
-      "0.60 precision; 0.75 recall",
-      "0.75 precision; 0.75 recall",
-      "0.60 precision; 0.60 recall"
+      "$0.75$ precision; $0.60$ recall",
+      "$0.60$ precision; $0.75$ recall",
+      "$0.75$ precision; $0.75$ recall",
+      "$0.60$ precision; $0.60$ recall"
     ],
     "correctAnswer": 0,
-    "explanation": "Precision is TP/(TP+FP)=18/24=0.75. Recall is TP/(TP+FN)=18/30=0.60. The denominators count predicted positives and actual positives respectively. True negatives are unnecessary for these two metrics.",
+    "explanation": "Precision is $\\mathrm{TP}/(\\mathrm{TP}+\\mathrm{FP})=18/24=0.75$. Recall is $\\mathrm{TP}/(\\mathrm{TP}+\\mathrm{FN})=18/30=0.60$. The denominators count predicted positives and actual positives respectively. True negatives are unnecessary for these two metrics.",
     "knowledgeIds": [
       "ml-classification-metrics"
     ]
@@ -411,15 +411,15 @@ export default [
     "subcategory": "Applied machine learning and implementation",
     "difficulty": "easy",
     "questionType": "implication",
-    "prompt": "In PyTorch 2.x, which statement correctly distinguishes model.eval() and torch.no_grad() for ordinary validation?",
+    "prompt": "In PyTorch 2.x, which statement correctly distinguishes `model.eval()` and `torch.no_grad()` for ordinary validation?",
     "answers": [
-      "eval() disables autograd; no_grad() changes dropout behaviour.",
-      "eval() changes module mode; no_grad() suppresses recording.",
+      "`eval()` disables autograd; `no_grad()` changes dropout behaviour.",
+      "`eval()` changes module mode; `no_grad()` suppresses recording.",
       "Both calls do exactly the same thing.",
       "Neither affects validation behaviour or memory use."
     ],
     "correctAnswer": 1,
-    "explanation": "eval() selects evaluation behaviour for modules such as dropout and batch normalisation; it does not itself disable autograd. no_grad() suppresses gradient recording but does not change the model’s training/evaluation mode. Ordinary validation commonly needs both.",
+    "explanation": "Calling `eval()` selects evaluation behaviour for modules such as dropout and batch normalisation; it does not itself disable autograd. The `no_grad()` context suppresses gradient recording but does not change the model’s training/evaluation mode. Ordinary validation commonly needs both.",
     "knowledgeIds": [
       "ml-validation-loop"
     ]
@@ -430,15 +430,15 @@ export default [
     "subcategory": "Applied machine learning and implementation",
     "difficulty": "medium",
     "questionType": "counterexample_recognition",
-    "prompt": "In a PyTorch 2.x loop intended to perform one independent optimiser step per minibatch, what is missing? Assume opt owns the model parameters.\n```python\nfor x, y in loader:\n    loss = criterion(model(x), y)\n    loss.backward()\n    opt.step()\n```",
+    "prompt": "In a PyTorch 2.x loop intended to perform one independent optimiser step per minibatch, what is missing? Assume `opt` owns the model parameters.\n```python\nfor x, y in loader:\n    loss = criterion(model(x), y)\n    loss.backward()\n    opt.step()\n```",
     "answers": [
-      "A softmax after opt.step().",
-      "An extra backward() before every forward pass.",
+      "A softmax after `opt.step()`.",
+      "An extra `backward()` before every forward pass.",
       "Clear gradients before each independent minibatch backward pass.",
-      "A call to model.eval() before every training batch."
+      "A call to `model.eval()` before every training batch."
     ],
     "correctAnswer": 2,
-    "explanation": "backward accumulates gradients in parameter buffers. Without opt.zero_grad() or an equivalent reset, previous minibatches contribute to later steps. Accumulation can be intentional, but this loop’s stated objective requires clearing gradients before the next independent backward pass.",
+    "explanation": "Calling `backward()` accumulates gradients in parameter buffers. Without `opt.zero_grad()` or an equivalent reset, previous minibatches contribute to later steps. Accumulation can be intentional, but this loop’s stated objective requires clearing gradients before the next independent backward pass.",
     "knowledgeIds": [
       "ml-validation-loop",
       "ml-backpropagation"
@@ -450,15 +450,15 @@ export default [
     "subcategory": "Applied machine learning and implementation",
     "difficulty": "medium",
     "questionType": "counterexample_recognition",
-    "prompt": "In PyTorch 2.x, pred and target are real floating-point tensors on the same device with compatible arithmetic dtypes. pred has shape (B, 1) and target has shape (B,), with B>1. What does this expression do, and what matches each prediction to its own target?\n```python\nloss = ((pred - target) ** 2).mean()\n```",
+    "prompt": "In PyTorch 2.x, `pred` and `target` are real floating-point tensors on the same device with compatible arithmetic dtypes. The tensor `pred` has shape `(B, 1)` and `target` has shape `(B,)`, with $B>1$. What does this expression do, and what matches each prediction to its own target?\n```python\nloss = ((pred - target) ** 2).mean()\n```",
     "answers": [
-      "It forms B independent errors; no fix is needed.",
+      "It forms $B$ independent errors; no fix is needed.",
       "It necessarily raises a shape error before subtraction.",
-      "It forms (B, 1, B) errors; summing instead of averaging fixes pairing.",
-      "It forms (B, B) errors; reshape target to (B, 1) before subtracting."
+      "It forms `(B, 1, B)` errors; summing instead of averaging fixes pairing.",
+      "It forms `(B, B)` errors; reshape `target` to `(B, 1)` before subtracting."
     ],
     "correctAnswer": 3,
-    "explanation": "Trailing-axis broadcasting expands (B,1) and (B,) to (B,B), comparing every prediction with every target. target.reshape(B,1) aligns the pairs. A mean over the unintended matrix can run without error, so checking only that the loss is scalar is insufficient.",
+    "explanation": "Trailing-axis broadcasting expands `(B, 1)` and `(B,)` to `(B, B)`, comparing every prediction with every target. Calling `target.reshape(B, 1)` aligns the pairs. A mean over the unintended matrix can run without error, so checking only that the loss is scalar is insufficient.",
     "knowledgeIds": [
       "prog-numpy-broadcasting",
       "ml-validation-loop"
@@ -470,15 +470,15 @@ export default [
     "subcategory": "Applied machine learning and implementation",
     "difficulty": "medium",
     "questionType": "counterexample_recognition",
-    "prompt": "In episodic Q-learning with true terminal states, the next-state maximum is finite. What correction is needed for this detached target? Distinguish terminal transitions from time-limit truncations.\n```python\nwith torch.no_grad():\n    q_next = net(next_s).max(1).values\n    target = reward + gamma * q_next\n```",
+    "prompt": "In episodic Q-learning, some transitions end in a true terminal state, while others are only cut off by a time limit. Assume the next-state maximum is finite. What correction does this detached target need?\n```python\nwith torch.no_grad():\n    q_next = net(next_s).max(1).values\n    target = reward + gamma * q_next\n```",
     "answers": [
-      "Use reward + gamma * (1 - terminal.float()) * q_next.",
+      "Use `reward + gamma * (1 - terminal.float()) * q_next`.",
       "Always omit the continuation for every transition.",
-      "Multiply the immediate reward by gamma and leave continuation unmasked.",
-      "Remove no_grad() so the target learns through the same backward pass."
+      "Multiply the immediate `reward` by `gamma` and leave continuation unmasked.",
+      "Remove `no_grad()` so the target learns through the same backward pass."
     ],
     "correctAnswer": 0,
-    "explanation": "At true termination there is no future episodic return, so the target is reward alone. The mask removes bootstrap value only for terminal transitions. A time-limit truncation need not imply a terminal MDP state. Detaching the target also avoids differentiating through the bootstrap in this semi-gradient update.",
+    "explanation": "At true termination there is no future episodic return, so the target is `reward` alone. The mask removes bootstrap value only for terminal transitions. A time-limit truncation need not imply a terminal MDP state. Detaching the target also avoids differentiating through the bootstrap in this semi-gradient update.",
     "knowledgeIds": [
       "ml-bellman",
       "ml-validation-loop"

@@ -60,6 +60,8 @@ Browser checks require Playwright Chromium (`npx playwright install chromium`) o
 
 Additional scripts cover session setup, feedback, Reference navigation, the question bank and reviewed code examples; see `package.json`. Code execution checks require Python/NumPy and g++. `npm run coverage:learning` generates ignored JSON and Markdown reports under `docs/`.
 
+`npm run review:questions` lists the questions that are new or have changed since they were last validated. `npm test` fails while any are outstanding; see [content authoring](docs/CONTENT_AUTHORING.md#validation-record).
+
 Every pull request runs [the check workflow](.github/workflows/check-pull-request.yml): unit tests, the production build, Pages asset paths and the browser suites, including offline use. It has read-only access and never deploys.
 
 ## Publish changes

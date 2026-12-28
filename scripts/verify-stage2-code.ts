@@ -6,10 +6,11 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { stage2Questions } from '../src/features/quick-practice/data/bank/stage2';
 import { textSegments } from '../src/components/textSegments';
+import { plainAnswer } from './answer-text';
 const question=(slug:string)=>{const q=stage2Questions.find(q=>q.id==='s2-'+slug);assert.ok(q,slug);return q;};
 const snippet=(slug:string)=>{const blocks=textSegments(question(slug).prompt).filter(s=>s.kind==='code');assert.equal(blocks.length,1,slug);return blocks[0].text;};
 function run(cmd:string,args:string[]){const r=spawnSync(cmd,args,{encoding:'utf8',timeout:15_000,maxBuffer:128*1024});assert.ifError(r.error);assert.equal(r.signal,null,cmd);return r;}
-function output(slug:string,actual:string){const q=question(slug);assert.deepEqual(q.answers.flatMap((a,i)=>a===actual.trim()?[i]:[]),[q.correctAnswer],slug);}
+function output(slug:string,actual:string){const q=question(slug);assert.deepEqual(q.answers.flatMap((a,i)=>plainAnswer(a)===actual.trim()?[i]:[]),[q.correctAnswer],slug);}
 const py=['prog-context-suppression','prog-generator-live-list','prog-deepcopy-alias-graph','prog-numpy-copy-versus-view','prog-numpy-repeated-index','prog-numpy-reduction-shape'];
 for(const id of py){const r=run('python3',['-I','-c',snippet(id)]);assert.equal(r.status,0,r.stderr);output(id,r.stdout);}
 const key=run('python3',['-I','-c',snippet('prog-tuple-key-hashability')]);assert.notEqual(key.status,0);assert.equal(key.stdout,'');assert.match(key.stderr,/TypeError:.*unhashable type: 'list'/);

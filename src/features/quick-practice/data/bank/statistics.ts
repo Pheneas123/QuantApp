@@ -14,7 +14,7 @@ export default [
       m`$\mu$`,
     ],
     correctAnswer: 3,
-    explanation: m`Linearity of expectation gives nμ/n=μ. Independence is not required for this expectation.`,
+    explanation: m`Linearity of expectation gives $n\mu/n=\mu$. Independence is not required for this expectation.`,
   },
   {
     id: "stat-002", category: "Statistics",
@@ -28,7 +28,7 @@ export default [
       m`$\sigma/\sqrt n$`,
     ],
     correctAnswer: 0,
-    explanation: m`The sum has variance nσ² and dividing by n multiplies variance by 1/n². The standard error is σ/√n, not the variance.`,
+    explanation: m`The sum has variance $n\sigma^2$ and dividing by $n$ multiplies variance by $1/n^2$. The standard error is $\sigma/\sqrt{n}$, not the variance.`,
   },
   {
     id: "stat-003", category: "Statistics",
@@ -43,7 +43,7 @@ export default [
       m`$\max_i X_i$`,
     ],
     correctAnswer: 1,
-    explanation: m`The likelihood is p raised to the number of successes times (1−p) raised to the number of failures. It factors through the sum; the other statistics lose relevant success-count information.`,
+    explanation: m`The likelihood is $p^s(1-p)^{n-s}$, where $s=\sum_{i=1}^n x_i$ is the number of successes. It factors through the sum; the other statistics lose relevant success-count information.`,
   },
   {
     id: "stat-004", category: "Statistics",
@@ -65,12 +65,12 @@ export default [
     knowledgeIds: ['def-confidence-interval'],
     subcategory: "Confidence intervals", difficulty: "medium",
     questionType: "true_false_conceptual",
-    prompt: m`What does exact 95% frequentist coverage of an interval procedure $C(X)$ mean?`,
+    prompt: m`What does exact $95\%$ frequentist coverage of an interval procedure $C(X)$ mean?`,
     answers: [
-      m`For the realised data, $\theta$ has conditional probability 0.95 of lying in $C(X)$.`,
-      m`For each fixed $\theta$, a future observation lies in $C(X)$ with probability 0.95.`,
+      m`For the realised data, $\theta$ has conditional probability $0.95$ of lying in $C(X)$.`,
+      m`For each fixed $\theta$, a future observation lies in $C(X)$ with probability $0.95$.`,
       m`For each fixed $\theta$, $P_\theta\{\theta\in C(X)\}=0.95$ over repeated samples.`,
-      m`For each realised interval, 95% of possible parameter values lie in $C(X)$.`,
+      m`For each realised interval, $95\%$ of possible parameter values lie in $C(X)$.`,
     ],
     correctAnswer: 2,
     explanation: m`The randomness is in the sample and hence the interval. The parameter is fixed; a posterior probability statement needs a Bayesian model.`,
@@ -85,7 +85,7 @@ export default [
     "subcategory": "Sufficiency",
     "difficulty": "medium",
     "questionType": "theorem_conditions",
-    "prompt": "Basu's theorem makes a sufficient statistic $T$ independent of every ancillary statistic. Which additional property of $T$ gives the standard theorem?",
+    "prompt": "Basu’s theorem makes a sufficient statistic $T$ independent of every ancillary statistic. Which additional property of $T$ gives the standard theorem?",
     "answers": [
       "Consistency.",
       "Completeness.",
@@ -93,7 +93,7 @@ export default [
       "Minimal sufficiency alone."
     ],
     "correctAnswer": 1,
-    "explanation": "Completeness together with sufficiency gives the independence conclusion. Minimal sufficiency by itself does not give Basu's theorem."
+    "explanation": "Completeness together with sufficiency gives the independence conclusion. Minimal sufficiency by itself does not give Basu’s theorem."
   },
   {
     id: "stat-007", category: "Statistics",
@@ -108,7 +108,7 @@ export default [
       m`$E_\theta[(T-\theta)^2]=(\operatorname{Var}_\theta T)^2+(E_\theta T-\theta)^2$.`,
     ],
     correctAnswer: 0,
-    explanation: m`Centre T around its expectation. The cross term has expectation zero, leaving variance plus squared bias.`,
+    explanation: m`Centre $T$ around its expectation. The cross term has expectation zero, leaving variance plus squared bias.`,
   },
   {
     "id": "stat-008",
@@ -160,7 +160,7 @@ export default [
     knowledgeIds: ['thm-neyman-pearson'],
     subcategory: "Hypothesis testing", difficulty: "medium",
     questionType: "theorem_recall",
-    prompt: m`For testing simple densities $f_0$ against $f_1$, the Neyman–Pearson most powerful test of a given level rejects for which observations, allowing boundary randomisation?`,
+    prompt: m`A Neyman–Pearson test compares the simple null density $f_0$ with the simple alternative $f_1$. Allowing randomisation on the boundary, for which observations does the most powerful test of a given level reject?`,
     answers: [
       m`Large $f_1(x)/f_0(x)$.`,
       m`Small $f_1(x)/f_0(x)$.`,
@@ -188,7 +188,7 @@ export default [
       "Uncorrelated normal marginals with arbitrary joint dependence."
     ],
     "correctAnswer": 1,
-    "explanation": "For an i.i.d. normal sample, the standardised mean is normal and independent of the scaled chi-square sample variance. Finite variance or symmetry alone gives no exact t law."
+    "explanation": "For an i.i.d. normal sample, the standardised mean is normal and independent of the scaled chi-square sample variance. Finite variance or symmetry alone gives no exact $t$ law."
   },
   {
     "id": "stat-013",
@@ -232,10 +232,10 @@ export default [
       m`The posterior mean.`,
       m`The posterior median.`,
       m`The posterior mode.`,
-      m`The posterior 0.95 quantile.`,
+      m`The posterior $0.95$ quantile.`,
     ],
     correctAnswer: 0,
-    explanation: m`The posterior risk equals the posterior variance plus the square of the difference between a and the posterior mean. The latter term is minimised at the mean.`,
+    explanation: m`The posterior risk equals the posterior variance plus the square of the difference between $a$ and the posterior mean. The latter term is minimised at the mean.`,
   },
   {
     id: "stat-016", category: "Statistics",
@@ -250,7 +250,7 @@ export default [
       m`$N(g'(\theta),v)$`,
     ],
     correctAnswer: 1,
-    explanation: m`The first-order expansion multiplies the limiting centred normal variable by g′(θ), so its variance is multiplied by the square.`,
+    explanation: m`The first-order expansion multiplies the limiting centred normal variable by $g'(\theta)$, so its variance is multiplied by the square.`,
   },
   {
     id: "stat-017", category: "Statistics",
@@ -259,13 +259,13 @@ export default [
     questionType: "implication",
     prompt: m`Let $U$ be square-integrable and unbiased for $g(\theta)$, and let $T$ be sufficient. The Rao–Blackwell theorem uses $V=E[U\mid T]$ with a version independent of $\theta$. Which conclusion holds?`,
     answers: [
-      m`V is unbiased and has strictly smaller variance at every θ.`,
-      m`V is biased but always has smaller mean squared error.`,
-      m`V is unbiased and has variance no greater than that of U.`,
-      m`V is unbiased and necessarily independent of U.`,
+      m`$V$ is unbiased and has strictly smaller variance at every $\theta$.`,
+      m`$V$ is biased but always has smaller mean squared error.`,
+      m`$V$ is unbiased and has variance no greater than that of $U$.`,
+      m`$V$ is unbiased and necessarily independent of $U$.`,
     ],
     correctAnswer: 2,
-    explanation: m`Total expectation preserves unbiasedness, and the total variance identity shows Var(V)≤Var(U). Equality is possible when U already depends only on T.`,
+    explanation: m`Total expectation preserves unbiasedness, and the total variance identity shows $\operatorname{Var}(V)\le\operatorname{Var}(U)$. Equality is possible when $U$ already depends only on $T$.`,
   },
   {
     id: "stat-018", category: "Statistics",
@@ -274,10 +274,10 @@ export default [
     questionType: "counterexample_recognition",
     prompt: m`For i.i.d. $U(0,\theta)$ observations, $\theta>0$, why does the usual identity $E_\theta[\partial_\theta\log f_\theta(X)]=0$ fail for the interior score of one observation?`,
     answers: [
-      m`The density cannot be normalised for every positive θ.`,
+      m`The density cannot be normalised for every positive $\theta$.`,
       m`The parameter is not identifiable from the distribution.`,
       m`The single-observation variance is infinite.`,
-      m`The support depends on θ, so a boundary term is lost by naive differentiation.`,
+      m`The support depends on $\theta$, so a boundary term is lost by naive differentiation.`,
     ],
     correctAnswer: 3,
     explanation: m`Inside the support the score is $-1/\theta$, whose expectation is not zero. Differentiating the integral also changes its upper endpoint; regular fixed-support score arguments cannot omit that term.`,

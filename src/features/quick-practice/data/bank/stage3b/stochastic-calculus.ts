@@ -7,7 +7,7 @@ export default [
     "subcategory": "Brownian motion properties",
     "difficulty": "medium",
     "questionType": "short_calculation",
-    "prompt": "For standard Brownian motion in its natural filtration, what is $E[W_5^2\\mid\\mathcal F_2]$ when the observed value of $W_2$ is 3?",
+    "prompt": "For standard Brownian motion in its natural filtration, what is $E[W_5^2\\mid\\mathcal F_2]$ when the observed value of $W_2$ is $3$?",
     "answers": [
       "$9$",
       "$14$",
@@ -15,7 +15,7 @@ export default [
       "$5$"
     ],
     "correctAnswer": 2,
-    "explanation": "Write $W_5=W_2+Z$ with $Z\\sim N(0,3)$ independent of $\\mathcal F_2$. Then $E[W_5^2\\mid\\mathcal F_2]=W_2^2+3=9+3=12$. The value 9 would follow if $W^2$ were a martingale; it is $W_t^2-t$ that is one. Adding 5 instead of 3 counts variance accumulated before time 2, which is already known.",
+    "explanation": "Write $W_5=W_2+Z$ with $Z\\sim N(0,3)$ independent of $\\mathcal F_2$. Then $E[W_5^2\\mid\\mathcal F_2]=W_2^2+3=9+3=12$. The value $9$ would follow if $W^2$ were a martingale; it is $W_t^2-t$ that is one. Adding $5$ instead of $3$ counts variance accumulated before time $2$, which is already known.",
     "objectiveIds": [
       "lo-stochastic-calculus-brownian-motion-properties"
     ],
@@ -50,7 +50,7 @@ export default [
       "result-brownian-conditional-functionals"
     ],
     "hints": [
-      "Take out the factor known at time 1.",
+      "Take out the factor known at time $1$.",
       "Recall the exponential moment of a centred normal increment."
     ],
     "familyId": "s3b-calc-conditional-exponential"
@@ -64,12 +64,12 @@ export default [
     "prompt": "Consider $dX_t=3X_t^{2/3}\\,dt+0\\,dW_t$ with $X_0=0$, using the real cube root. Which statement is correct?",
     "answers": [
       "The zero process is the only solution.",
-      "No solution exists, because the drift is not Lipschitz at 0.",
+      "No solution exists, because the drift is not Lipschitz at $0$.",
       "Every solution explodes in finite time.",
       "Both $X_t=0$ and $X_t=t^3$ are solutions."
     ],
     "correctAnswer": 3,
-    "explanation": "For $X_t=t^3$, $X_t'=3t^2=3(t^3)^{2/3}$ and $X_0=0$; the zero process also satisfies the equation. The drift is continuous but its slope is unbounded near 0, so it is not Lipschitz there and uniqueness can fail. Failure of a sufficient condition does not by itself rule out existence.",
+    "explanation": "For $X_t=t^3$, $X_t'=3t^2=3(t^3)^{2/3}$ and $X_0=0$; the zero process also satisfies the equation. The drift is continuous but its slope is unbounded near $0$, so it is not Lipschitz there and uniqueness can fail. Failure of a sufficient condition does not by itself rule out existence.",
     "objectiveIds": [
       "lo-sde-uniqueness-beyond-lipschitz"
     ],
@@ -78,7 +78,7 @@ export default [
     ],
     "hints": [
       "Test the constant solution first.",
-      "Look for a power of t that satisfies the equation."
+      "Look for a power of $t$ that satisfies the equation."
     ],
     "familyId": "s3b-calc-square-root-drift-nonuniqueness"
   },
@@ -88,15 +88,15 @@ export default [
     "subcategory": "Existence and uniqueness",
     "difficulty": "hard",
     "questionType": "implication",
-    "prompt": "For $dX_t=\\sqrt{|X_t|}\\,dW_t$, $X_0=1$, the coefficient is not Lipschitz at 0. What does the one-dimensional Yamada–Watanabe uniqueness criterion give?",
+    "prompt": "For $dX_t=\\sqrt{|X_t|}\\,dW_t$, $X_0=1$, the coefficient is not Lipschitz at $0$. What does the one-dimensional Yamada–Watanabe uniqueness criterion give?",
     "answers": [
-      "Pathwise uniqueness fails once $X$ reaches 0.",
+      "Pathwise uniqueness fails once $X$ reaches $0$.",
       "Pathwise uniqueness holds, because $|\\sqrt{|x|}-\\sqrt{|y|}|\\le|x-y|^{1/2}$.",
       "Uniqueness in law holds, but pathwise uniqueness fails.",
       "Nothing, because the criterion requires a Lipschitz diffusion coefficient."
     ],
     "correctAnswer": 1,
-    "explanation": "In one dimension, pathwise uniqueness holds if the drift is Lipschitz and $|\\sigma(x)-\\sigma(y)|\\le h(|x-y|)$ with $h$ increasing, $h(0)=0$ and $\\int_{0+}h(u)^{-2}du=\\infty$. Here $h(u)=\\sqrt u$ gives $\\int_{0+}du/u=\\infty$. The Lipschitz condition is sufficient, not necessary. After reaching 0 the unique solution stays there. The analogous relaxation for the drift is false.",
+    "explanation": "In one dimension, pathwise uniqueness holds if the drift is Lipschitz and $|\\sigma(x)-\\sigma(y)|\\le h(|x-y|)$ with $h$ increasing, $h(0)=0$ and $\\int_{0+}h(u)^{-2}\\,du=\\infty$. Here $h(u)=\\sqrt u$ gives $\\int_{0+}du/u=\\infty$. The Lipschitz condition is sufficient, not necessary. After reaching $0$ the unique solution stays there. The analogous relaxation for the drift is false.",
     "objectiveIds": [
       "lo-sde-uniqueness-beyond-lipschitz"
     ],
@@ -106,7 +106,7 @@ export default [
     ],
     "hints": [
       "Find the modulus of continuity of the square root.",
-      "Check whether the integral of 1/h² diverges at zero."
+      "Check whether the integral of $1/h^2$ diverges at zero."
     ],
     "familyId": "s3b-calc-square-root-diffusion-uniqueness"
   },
@@ -124,7 +124,7 @@ export default [
       "$T$ and $2W_T$"
     ],
     "correctAnswer": 2,
-    "explanation": "Itô's formula gives $W_T^2=T+2\\int_0^TW_s\\,dW_s$, so $c=E[W_T^2]=T$ and $H_s=2W_s$. The integrand must be predictable: $2W_T$ uses information from the terminal time. As a check, the isometry gives $\\operatorname{Var}(W_T^2)=4\\int_0^Ts\\,ds=2T^2$, the correct variance.",
+    "explanation": "Itô’s formula gives $W_T^2=T+2\\int_0^TW_s\\,dW_s$, so $c=E[W_T^2]=T$ and $H_s=2W_s$. The integrand must be predictable: $2W_T$ uses information from the terminal time. As a check, the isometry gives $\\operatorname{Var}(W_T^2)=4\\int_0^Ts\\,ds=2T^2$, the correct variance.",
     "objectiveIds": [
       "lo-stochastic-calculus-martingale-representation"
     ],
@@ -161,8 +161,8 @@ export default [
       "thm-stochastic-integral-brackets"
     ],
     "hints": [
-      "Compute the covariance between B and an integral against W.",
-      "What would equality imply for the second moment of B at time T?"
+      "Compute the covariance between $B$ and an integral against $W$.",
+      "What would equality imply for the second moment of $B$ at time $T$?"
     ],
     "familyId": "s3b-calc-representation-needs-filtration"
   },
@@ -226,7 +226,7 @@ export default [
     "subcategory": "Infinitesimal generators",
     "difficulty": "hard",
     "questionType": "short_calculation",
-    "prompt": "Let $X_t=t+W_t$, with generator $Lf=f'+\\frac12f''$. What is the probability that $X$ reaches 1 before $-1$?",
+    "prompt": "Let $X_t=t+W_t$, with generator $Lf=f'+\\frac12f''$. What is the probability that $X$ reaches $1$ before $-1$?",
     "answers": [
       "$\\frac12$",
       "$\\frac1{1+e^{-1}}$",
@@ -261,7 +261,7 @@ export default [
       "$dX_t=3X_t\\,dt+\\sqrt2\\,X_t\\,dW_t$"
     ],
     "correctAnswer": 0,
-    "explanation": "For $dX=b(X)dt+\\sigma(X)dW$ the generator is $bf'+\\frac12\\sigma^2f''$. Thus $b=3x$ and $\\frac12\\sigma^2=2x^2$, so $\\sigma=2x$, up to a sign that does not affect the law. Forgetting the factor $\\frac12$ gives $\\sqrt2x$, and treating the coefficient of $f''$ as $\\sigma$ gives $2x^2$.",
+    "explanation": "For $dX=b(X)\\,dt+\\sigma(X)\\,dW$ the generator is $bf'+\\frac12\\sigma^2f''$. Thus $b=3x$ and $\\frac12\\sigma^2=2x^2$, so $\\sigma=2x$, up to a sign that does not affect the law. Forgetting the factor $\\frac12$ gives $\\sqrt2x$, and treating the coefficient of $f''$ as $\\sigma$ gives $2x^2$.",
     "objectiveIds": [
       "lo-stochastic-calculus-infinitesimal-generators"
     ],
@@ -288,7 +288,7 @@ export default [
       "$e^{x^4/2}$"
     ],
     "correctAnswer": 1,
-    "explanation": "Integrating once gives $\\frac12p'+x^3p=k$. An integrable density with vanishing flux at infinity has $k=0$, so $p'/p=-2x^3$ and $p\\propto e^{-x^4/2}$. The factor 2 comes from the noise term $\\frac12p''$. Using the drift without it gives $e^{-x^4/4}$, while $e^{-x^2}$ belongs to the linear drift $-x$.",
+    "explanation": "Integrating once gives $\\frac12p'+x^3p=k$. An integrable density with vanishing flux at infinity has $k=0$, so $p'/p=-2x^3$ and $p\\propto e^{-x^4/2}$. The factor $2$ comes from the noise term $\\frac12p''$. Using the drift without it gives $e^{-x^4/4}$, while $e^{-x^2}$ belongs to the linear drift $-x$.",
     "objectiveIds": [
       "lo-kolmogorov-solutions"
     ],
@@ -350,8 +350,8 @@ export default [
       "def-martingale-problem"
     ],
     "hints": [
-      "Apply the operator to x.",
-      "Apply it to x squared and compare both terms."
+      "Apply the operator to $x$.",
+      "Apply it to $x$ squared and compare both terms."
     ],
     "familyId": "s3b-calc-coefficients-from-martingales"
   },
@@ -397,7 +397,7 @@ export default [
       "$6e$"
     ],
     "correctAnswer": 1,
-    "explanation": "The factor $e^{W_T-T/2}$ is a density $dQ/dP$ under which $W_t=\\widetilde W_t+t$ with $\\widetilde W$ a $Q$-Brownian motion. Thus $W_2\\sim N(2,2)$ under $Q$, and the expectation is $E_Q[W_2^2]=2+2^2=6$. The value 2 ignores the tilt, 4 is the squared mean without the variance, and $6e$ omits the normalising factor $e^{-T/2}$.",
+    "explanation": "The factor $e^{W_T-T/2}$ is a density $dQ/dP$ under which $W_t=\\widetilde W_t+t$ with $\\widetilde W$ a $Q$-Brownian motion. Thus $W_2\\sim N(2,2)$ under $Q$, and the expectation is $E_Q[W_2^2]=2+2^2=6$. The value $2$ ignores the tilt, $4$ is the squared mean without the variance, and $6e$ omits the normalising factor $e^{-T/2}$.",
     "objectiveIds": [
       "lo-stochastic-calculus-girsanov-theorem"
     ],
@@ -424,7 +424,7 @@ export default [
       "The stated facts contradict each other."
     ],
     "correctAnswer": 2,
-    "explanation": "$M$ is nonnegative with $M_0=1$, so Fatou's lemma makes the local martingale a supermartingale. A true martingale would keep $E[M_t]=1$, but the means tend to 0. A bound on $\\sup_tE[M_t^2]$ at fixed times gives uniform integrability of $(M_t)$, not of the values stopped at a localising sequence. Integrability of $\\sup_{s\\le t}M_s$ for each $t$ would suffice, and it must fail here.",
+    "explanation": "$M$ is nonnegative with $M_0=1$, so Fatou’s lemma makes the local martingale a supermartingale. A true martingale would keep $E[M_t]=1$, but the means tend to $0$. A bound on $\\sup_tE[M_t^2]$ at fixed times gives uniform integrability of $(M_t)$, not of the values stopped at a localising sequence. Integrability of $\\sup_{s\\le t}M_s$ for each $t$ would suffice, and it must fail here.",
     "objectiveIds": [
       "lo-stochastic-calculus-local-martingales"
     ],
@@ -452,7 +452,7 @@ export default [
       "$0.6826$"
     ],
     "correctAnswer": 1,
-    "explanation": "The bracket is $[M]_t=\\int_0^ts^2ds=t^3/3$, which is deterministic, with $[M]_3=9$. Thus $M_t=\\beta_{t^3/3}$ for a Brownian motion $\\beta$, and the maximum of $M$ over $[0,3]$ is the maximum of $\\beta$ over $[0,9]$. Reflection gives $2P(\\beta_9\\ge3)=2(1-\\Phi(1))=0.3174$. The value 0.1587 is $P(M_3\\ge3)$ only.",
+    "explanation": "The bracket is $[M]_t=\\int_0^ts^2\\,ds=t^3/3$, which is deterministic, with $[M]_3=9$. Thus $M_t=\\beta_{t^3/3}$ for a Brownian motion $\\beta$, and the maximum of $M$ over $[0,3]$ is the maximum of $\\beta$ over $[0,9]$. Reflection gives $2P(\\beta_9\\ge3)=2(1-\\Phi(1))=0.3174$. The value $0.1587$ is $P(M_3\\ge3)$ only.",
     "objectiveIds": [
       "lo-stochastic-calculus-continuous-martingales"
     ],
@@ -461,7 +461,7 @@ export default [
       "result-brownian-reflection"
     ],
     "hints": [
-      "Compute the quadratic variation of M.",
+      "Compute the quadratic variation of $M$.",
       "Transfer the maximum to a Brownian motion on a new time scale."
     ],
     "familyId": "s3b-calc-maximum-of-gaussian-martingale"
@@ -472,15 +472,15 @@ export default [
     "subcategory": "Semimartingales",
     "difficulty": "medium",
     "questionType": "implication",
-    "prompt": "For standard Brownian motion $W$ from 0, how does $|W_t|$ decompose as a continuous semimartingale? Take $\\operatorname{sgn}(0)=-1$.",
+    "prompt": "For standard Brownian motion $W$ from $0$, how does $|W_t|$ decompose as a continuous semimartingale? Take $\\operatorname{sgn}(0)=-1$.",
     "answers": [
       "$\\int_0^t\\operatorname{sgn}(W_s)\\,dW_s+L_t$, with $L$ increasing only when $W=0$",
       "$\\int_0^t\\operatorname{sgn}(W_s)\\,dW_s$, with no further term",
       "$\\int_0^t\\operatorname{sgn}(W_s)\\,dW_s+\\frac t2$",
-      "It has no such decomposition, because $|x|$ is not differentiable at 0"
+      "It has no such decomposition, because $|x|$ is not differentiable at $0$"
     ],
     "correctAnswer": 0,
-    "explanation": "This is Tanaka's formula. The second derivative of $|x|$ vanishes away from 0 and is concentrated at 0, so the correction is the local time $L$, a continuous increasing process that grows only on $\\{W=0\\}$. It cannot vanish: the integral has mean zero, so $E[L_t]=E|W_t|=\\sqrt{2t/\\pi}$. This is not linear in $t$, which also excludes $t/2$.",
+    "explanation": "This is Tanaka’s formula. The second derivative of $|x|$ vanishes away from $0$ and is concentrated at $0$, so the correction is the local time $L$, a continuous increasing process that grows only on $\\{W=0\\}$. It cannot vanish: the integral has mean zero, so $E[L_t]=E|W_t|=\\sqrt{2t/\\pi}$. This is not linear in $t$, which also excludes $t/2$.",
     "objectiveIds": [
       "lo-stochastic-calculus-semimartingales"
     ],
@@ -488,7 +488,7 @@ export default [
       "result-tanaka"
     ],
     "hints": [
-      "Where is the second derivative of |x| concentrated?",
+      "Where is the second derivative of $|x|$ concentrated?",
       "Compare expectations of both sides."
     ],
     "familyId": "s3b-calc-absolute-value-decomposition"
@@ -507,7 +507,7 @@ export default [
       "$e-1$"
     ],
     "correctAnswer": 2,
-    "explanation": "$E[X_t]=t$. By Itô's formula, $d(X_t^2)=(2X_t+X_t^2)dt+2X_t^2dW_t$. With $m(t)=E[X_t^2]$ this gives $m'=m+2t$ and $m(0)=0$, whose solution is $m(t)=2(e^t-1-t)$. Hence $m(1)=2(e-2)\\approx1.437$. The value 1 is $(E[X_1])^2$ and ignores the variance.",
+    "explanation": "$E[X_t]=t$. By Itô’s formula, $d(X_t^2)=(2X_t+X_t^2)\\,dt+2X_t^2\\,dW_t$. With $m(t)=E[X_t^2]$ this gives $m'=m+2t$ and $m(0)=0$, whose solution is $m(t)=2(e^t-1-t)$. Hence $m(1)=2(e-2)\\approx1.437$. The value $1$ is $(E[X_1])^2$ and ignores the variance.",
     "objectiveIds": [
       "lo-stochastic-calculus-stochastic-differential-equations",
       "lo-ito-transform"
@@ -535,7 +535,7 @@ export default [
       "$1/3$ and $0$"
     ],
     "correctAnswer": 0,
-    "explanation": "The isometry gives $E[I^2]=\\int_0^1E[W_s^2]ds=\\int_0^1s\\,ds=\\frac12$, and $E[I]=0$. Itô's formula gives $I=\\frac12(W_1^2-1)\\ge-\\frac12$, and $W_1^2$ takes values arbitrarily near 0. So $I$ is a shifted scaled chi-square variable, not normal. Only deterministic integrands guarantee a normal integral.",
+    "explanation": "The isometry gives $E[I^2]=\\int_0^1E[W_s^2]\\,ds=\\int_0^1s\\,ds=\\frac12$, and $E[I]=0$. Itô’s formula gives $I=\\frac12(W_1^2-1)\\ge-\\frac12$, and $W_1^2$ takes values arbitrarily near $0$. So $I$ is a shifted scaled chi-square variable, not normal. Only deterministic integrands guarantee a normal integral.",
     "objectiveIds": [
       "lo-stochastic-calculus-ito-integral"
     ],

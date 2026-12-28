@@ -96,7 +96,7 @@ export default [
     "subcategory": "Financial markets and instruments",
     "difficulty": "medium",
     "questionType": "short_calculation",
-    "prompt": "With no spreads or fees, £1 converts to $1.20, $1 converts to €0.90, and €1 converts to £0.95. All quotes are simultaneously executable. Starting with £1,000, what profit does the cycle GBP → USD → EUR → GBP produce?",
+    "prompt": "With no spreads or fees, GBP 1 converts to USD 1.20, USD 1 converts to EUR 0.90, and EUR 1 converts to GBP 0.95. All quotes are simultaneously executable. Starting with GBP 1,000, what profit does the cycle GBP to USD to EUR to GBP produce?",
     "answers": [
       "−£26",
       "£80",

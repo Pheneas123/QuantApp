@@ -10,25 +10,25 @@
     "choices": [
       {
         "canonicalIndex": 0,
-        "answer": "0",
+        "answer": "$0$",
         "accepted": false,
         "review": "The union bound on complements excludes any value below 0.1."
       },
       {
         "canonicalIndex": 1,
-        "answer": "0.336",
+        "answer": "$0.336$",
         "accepted": false,
         "review": "This is the product under independence, which is not assumed and is not minimal."
       },
       {
         "canonicalIndex": 2,
-        "answer": "0.1",
+        "answer": "$0.1$",
         "accepted": true,
         "review": "Lower bound 1-0.9, attained by disjoint complements."
       },
       {
         "canonicalIndex": 3,
-        "answer": "0.6",
+        "answer": "$0.6$",
         "accepted": false,
         "review": "This is the maximum, attained when B is contained in both A and C."
       }
@@ -206,25 +206,25 @@
     "choices": [
       {
         "canonicalIndex": 0,
-        "answer": "1/2",
+        "answer": "$1/2$",
         "accepted": false,
         "review": "Ignores the information in the second draw."
       },
       {
         "canonicalIndex": 1,
-        "answer": "1/3",
+        "answer": "$1/3$",
         "accepted": false,
         "review": "This is the joint probability of two reds, not the conditional one."
       },
       {
         "canonicalIndex": 2,
-        "answer": "3/4",
+        "answer": "$3/4$",
         "accepted": false,
         "review": "The joint and evidence probabilities give 2/3, not 3/4."
       },
       {
         "canonicalIndex": 3,
-        "answer": "2/3",
+        "answer": "$2/3$",
         "accepted": true,
         "review": "(1/3)/(1/2)=2/3."
       }
@@ -255,25 +255,25 @@
     "choices": [
       {
         "canonicalIndex": 0,
-        "answer": "0",
+        "answer": "$0$",
         "accepted": false,
         "review": "Independent discrete variables can tie; each common value has positive mass."
       },
       {
         "canonicalIndex": 1,
-        "answer": "1/4",
+        "answer": "$1/4$",
         "accepted": true,
         "review": "(1/6)/(1-1/3)=1/4."
       },
       {
         "canonicalIndex": 2,
-        "answer": "1/6",
+        "answer": "$1/6$",
         "accepted": false,
         "review": "Only the k=1 term."
       },
       {
         "canonicalIndex": 3,
-        "answer": "1/3",
+        "answer": "$1/3$",
         "accepted": false,
         "review": "This is the common ratio (probability neither succeeds in a round), not the tie probability."
       }
@@ -304,25 +304,25 @@
     "choices": [
       {
         "canonicalIndex": 0,
-        "answer": "5/32",
+        "answer": "$5/32$",
         "accepted": true,
         "review": "Binomial counts two and three: 9/64+1/64."
       },
       {
         "canonicalIndex": 1,
-        "answer": "9/64",
+        "answer": "$9/64$",
         "accepted": false,
         "review": "Counts exactly two and omits three."
       },
       {
         "canonicalIndex": 2,
-        "answer": "1/4",
+        "answer": "$1/4$",
         "accepted": false,
         "review": "This is the probability for one observation."
       },
       {
         "canonicalIndex": 3,
-        "answer": "1/64",
+        "answer": "$1/64$",
         "accepted": false,
         "review": "This is the event that the maximum is at most 1/4."
       }
@@ -948,25 +948,25 @@
     "choices": [
       {
         "canonicalIndex": 0,
-        "answer": "1/4",
+        "answer": "$1/4$",
         "accepted": false,
         "review": "Valid but not attainable for a single upper tail."
       },
       {
         "canonicalIndex": 1,
-        "answer": "1/8",
+        "answer": "$1/8$",
         "accepted": false,
         "review": "Halving Chebyshev assumes symmetry; the two-point law attains 1/5>1/8."
       },
       {
         "canonicalIndex": 2,
-        "answer": "1/5",
+        "answer": "$1/5$",
         "accepted": true,
         "review": "Upper bound at b=1/2, attained by a two-point law."
       },
       {
         "canonicalIndex": 3,
-        "answer": "1/2",
+        "answer": "$1/2$",
         "accepted": false,
         "review": "Exceeds the proven upper bound 1/5."
       }
@@ -997,25 +997,25 @@
     "choices": [
       {
         "canonicalIndex": 0,
-        "answer": "6; yes",
+        "answer": "$6$; yes",
         "accepted": false,
         "review": "The observation 7 exceeds the estimated upper endpoint 6."
       },
       {
         "canonicalIndex": 1,
-        "answer": "3; no",
+        "answer": "$3$; no",
         "accepted": false,
         "review": "The sample mean itself is not the solution of θ/2=3."
       },
       {
         "canonicalIndex": 2,
-        "answer": "6; no",
+        "answer": "$6$; no",
         "accepted": true,
         "review": "Estimate 6 is below the observed maximum 7."
       },
       {
         "canonicalIndex": 3,
-        "answer": "7; yes",
+        "answer": "$7$; yes",
         "accepted": false,
         "review": "This is the sample maximum, not the moment estimate."
       }
@@ -1391,25 +1391,25 @@
     "choices": [
       {
         "canonicalIndex": 0,
-        "answer": "20",
+        "answer": "$20$",
         "accepted": false,
         "review": "Uses 19.6 without squaring."
       },
       {
         "canonicalIndex": 1,
-        "answer": "385",
+        "answer": "$385$",
         "accepted": true,
         "review": "First integer above 384.16."
       },
       {
         "canonicalIndex": 2,
-        "answer": "97",
+        "answer": "$97$",
         "accepted": false,
         "review": "Gives a half-width of about 1.99, twice the limit."
       },
       {
         "canonicalIndex": 3,
-        "answer": "384",
+        "answer": "$384$",
         "accepted": false,
         "review": "Half-width is about 1.0002, above 1."
       }
@@ -1440,19 +1440,19 @@
     "choices": [
       {
         "canonicalIndex": 0,
-        "answer": "It is at least 95%, but may exceed 95%.",
+        "answer": "It is at least $95\\%$, but may exceed $95\\%$.",
         "accepted": true,
         "review": "One event contains the other, sometimes strictly."
       },
       {
         "canonicalIndex": 1,
-        "answer": "It is exactly 95%.",
+        "answer": "It is exactly $95\\%$.",
         "accepted": false,
         "review": "Requires an injective transformation."
       },
       {
         "canonicalIndex": 2,
-        "answer": "It is at most 95%, but may be lower.",
+        "answer": "It is at most $95\\%$, but may be lower.",
         "accepted": false,
         "review": "The event that C covers μ is contained in the event that D covers μ²."
       },
@@ -1489,25 +1489,25 @@
     "choices": [
       {
         "canonicalIndex": 0,
-        "answer": "0.050",
+        "answer": "$0.050$",
         "accepted": false,
         "review": "Size of one test only."
       },
       {
         "canonicalIndex": 1,
-        "answer": "0.358",
+        "answer": "$0.358$",
         "accepted": false,
         "review": "Probability of no rejection."
       },
       {
         "canonicalIndex": 2,
-        "answer": "0.642",
+        "answer": "$0.642$",
         "accepted": true,
         "review": "1-0.358."
       },
       {
         "canonicalIndex": 3,
-        "answer": "1.000",
+        "answer": "$1.000$",
         "accepted": false,
         "review": "Union bound, not the exact probability."
       }
@@ -1538,25 +1538,25 @@
     "choices": [
       {
         "canonicalIndex": 0,
-        "answer": "11",
+        "answer": "$11$",
         "accepted": false,
         "review": "Uses only the critical value; power is about 0.5."
       },
       {
         "canonicalIndex": 1,
-        "answer": "25",
+        "answer": "$25$",
         "accepted": true,
         "review": "First integer above 24.74."
       },
       {
         "canonicalIndex": 2,
-        "answer": "32",
+        "answer": "$32$",
         "accepted": false,
         "review": "Uses the two-sided critical value 1.96: (2.802/0.5)² is about 31.4."
       },
       {
         "canonicalIndex": 3,
-        "answer": "7",
+        "answer": "$7$",
         "accepted": false,
         "review": "Omits division by the effect size: 2.487² is about 6.2."
       }
@@ -2036,13 +2036,13 @@
     "choices": [
       {
         "canonicalIndex": 0,
-        "answer": "It is a sigma-algebra, because the family is increasing.",
+        "answer": "It is a $\\sigma$-algebra, because the family is increasing.",
         "accepted": false,
         "review": "Nesting gives finite closure only."
       },
       {
         "canonicalIndex": 1,
-        "answer": "It is an algebra, but it omits the event that every coordinate is 0.",
+        "answer": "It is an algebra, but it omits the event that every coordinate is $0$.",
         "accepted": true,
         "review": "Finite operations stay at one level; the all-zero event is at no level."
       },
@@ -2578,19 +2578,19 @@
     "choices": [
       {
         "canonicalIndex": 0,
-        "answer": "It converges to 0 almost everywhere but not in measure.",
+        "answer": "It converges to $0$ almost everywhere but not in measure.",
         "accepted": false,
         "review": "Every point is covered once at each level."
       },
       {
         "canonicalIndex": 1,
-        "answer": "It converges to 0 in measure and almost everywhere.",
+        "answer": "It converges to $0$ in measure and almost everywhere.",
         "accepted": false,
         "review": "Pointwise convergence fails everywhere."
       },
       {
         "canonicalIndex": 2,
-        "answer": "It converges to 0 in measure but at no point.",
+        "answer": "It converges to $0$ in measure but at no point.",
         "accepted": true,
         "review": "Lengths vanish while every point is covered infinitely often."
       },
@@ -2792,7 +2792,7 @@
       },
       {
         "canonicalIndex": 3,
-        "answer": "Two probability measures agreeing on a pi-system generating all subsets can still differ.",
+        "answer": "Two probability measures agreeing on a $\\pi$-system generating all subsets can still differ.",
         "accepted": false,
         "review": "This would contradict the uniqueness theorem."
       }
@@ -2934,7 +2934,7 @@
       },
       {
         "canonicalIndex": 2,
-        "answer": "It is absolutely continuous, with density 1 on the diagonal.",
+        "answer": "It is absolutely continuous, with density $1$ on the diagonal.",
         "accepted": false,
         "review": "A density on a null set integrates to zero."
       },
@@ -3568,13 +3568,13 @@
       },
       {
         "canonicalIndex": 1,
-        "answer": "No: a sum of $n$ bounded i.i.d. increments has variance tending to 0 as $n$ grows.",
+        "answer": "No: a sum of $n$ bounded i.i.d. increments has variance tending to $0$ as $n$ grows.",
         "accepted": true,
         "review": "The variance bound 1/(4n) contradicts 1/12."
       },
       {
         "canonicalIndex": 2,
-        "answer": "Yes, because every law is the law of some Lévy process at time 1.",
+        "answer": "Yes, because every law is the law of some Lévy process at time $1$.",
         "accepted": false,
         "review": "Bounded nonconstant laws are excluded."
       },
@@ -4059,7 +4059,7 @@
       },
       {
         "canonicalIndex": 1,
-        "answer": "No solution exists, because the drift is not Lipschitz at 0.",
+        "answer": "No solution exists, because the drift is not Lipschitz at $0$.",
         "accepted": false,
         "review": "Two explicit solutions exist."
       },
@@ -4102,7 +4102,7 @@
     "choices": [
       {
         "canonicalIndex": 0,
-        "answer": "Pathwise uniqueness fails once $X$ reaches 0.",
+        "answer": "Pathwise uniqueness fails once $X$ reaches $0$.",
         "accepted": false,
         "review": "The unique continuation from 0 is the zero process."
       },
@@ -4812,7 +4812,7 @@
       },
       {
         "canonicalIndex": 3,
-        "answer": "It has no such decomposition, because $|x|$ is not differentiable at 0",
+        "answer": "It has no such decomposition, because $|x|$ is not differentiable at $0$",
         "accepted": false,
         "review": "Convex functions of semimartingales remain semimartingales."
       }
@@ -4943,25 +4943,25 @@
     "choices": [
       {
         "canonicalIndex": 0,
-        "answer": "B",
+        "answer": "`B`",
         "accepted": false,
         "review": "Assumes each case ends itself."
       },
       {
         "canonicalIndex": 1,
-        "answer": "BC",
+        "answer": "`BC`",
         "accepted": true,
         "review": "Enters at 2 and leaves at the break after C."
       },
       {
         "canonicalIndex": 2,
-        "answer": "BCD",
+        "answer": "`BCD`",
         "accepted": false,
         "review": "Ignores the break."
       },
       {
         "canonicalIndex": 3,
-        "answer": "ABC",
+        "answer": "`ABC`",
         "accepted": false,
         "review": "Starts at the first label."
       }
@@ -4992,25 +4992,25 @@
     "choices": [
       {
         "canonicalIndex": 0,
-        "answer": "1 1",
+        "answer": "`1 1`",
         "accepted": false,
         "review": "Ignores the conversion."
       },
       {
         "canonicalIndex": 1,
-        "answer": "1 0",
+        "answer": "`1 0`",
         "accepted": false,
         "review": "Reverses the two results."
       },
       {
         "canonicalIndex": 2,
-        "answer": "0 1",
+        "answer": "`0 1`",
         "accepted": true,
         "review": "Only the mixed comparison converts -1."
       },
       {
         "canonicalIndex": 3,
-        "answer": "0 0",
+        "answer": "`0 0`",
         "accepted": false,
         "review": "The second comparison has no unsigned operand."
       }
@@ -5041,25 +5041,25 @@
     "choices": [
       {
         "canonicalIndex": 0,
-        "answer": "1.8",
+        "answer": "`1.8`",
         "accepted": false,
         "review": "Requires a double initial value."
       },
       {
         "canonicalIndex": 1,
-        "answer": "1",
+        "answer": "`1`",
         "accepted": false,
         "review": "Truncates only the final total."
       },
       {
         "canonicalIndex": 2,
-        "answer": "2",
+        "answer": "`2`",
         "accepted": false,
         "review": "Rounds the final total."
       },
       {
         "canonicalIndex": 3,
-        "answer": "0",
+        "answer": "`0`",
         "accepted": true,
         "review": "Every partial sum is truncated to 0."
       }
@@ -5102,7 +5102,7 @@
       },
       {
         "canonicalIndex": 2,
-        "answer": "The comparator returns true for equal elements, so the behaviour is undefined.",
+        "answer": "The comparator returns `true` for equal elements, so the behaviour is undefined.",
         "accepted": true,
         "review": "Irreflexivity fails, so the precondition is broken."
       },
@@ -5139,25 +5139,25 @@
     "choices": [
       {
         "canonicalIndex": 0,
-        "answer": "a is initialised first, from the still uninitialised b.",
+        "answer": "`a` is initialised first, from the still uninitialised `b`.",
         "accepted": true,
         "review": "Declaration order puts a before b."
       },
       {
         "canonicalIndex": 1,
-        "answer": "b is initialised first, but a receives a reference to it.",
+        "answer": "`b` is initialised first, but `a` receives a reference to it.",
         "accepted": false,
         "review": "a is an int, not a reference."
       },
       {
         "canonicalIndex": 2,
-        "answer": "Members of type int cannot appear in an initialiser list.",
+        "answer": "Members of type `int` cannot appear in an initialiser list.",
         "accepted": false,
         "review": "Fundamental types can be initialised this way."
       },
       {
         "canonicalIndex": 3,
-        "answer": "x is destroyed before the list is evaluated.",
+        "answer": "`x` is destroyed before the list is evaluated.",
         "accepted": false,
         "review": "The parameter lives throughout the constructor."
       }
@@ -5188,25 +5188,25 @@
     "choices": [
       {
         "canonicalIndex": 0,
-        "answer": "Nothing: unique_ptr remembers the original type Derived.",
+        "answer": "Nothing: the `std::unique_ptr` remembers the original type `Derived`.",
         "accepted": false,
         "review": "Only the static type Base is stored."
       },
       {
         "canonicalIndex": 1,
-        "answer": "Derived does not override f, so it cannot be instantiated.",
+        "answer": "`Derived` does not override `f`, so it cannot be instantiated.",
         "accepted": false,
         "review": "An inherited virtual function need not be overridden."
       },
       {
         "canonicalIndex": 2,
-        "answer": "The conversion from unique_ptr<Derived> to unique_ptr<Base> does not compile.",
+        "answer": "The conversion from `unique_ptr<Derived>` to `unique_ptr<Base>` does not compile.",
         "accepted": false,
         "review": "The converting move constructor exists."
       },
       {
         "canonicalIndex": 3,
-        "answer": "Base has no virtual destructor, so destroying p has undefined behaviour.",
+        "answer": "`Base` has no virtual destructor, so destroying `p` has undefined behaviour.",
         "accepted": true,
         "review": "Deletion through a base without a virtual destructor is undefined."
       }
@@ -5237,25 +5237,25 @@
     "choices": [
       {
         "canonicalIndex": 0,
-        "answer": "1 7",
+        "answer": "`1 7`",
         "accepted": true,
         "review": "Copy for a, reference for d."
       },
       {
         "canonicalIndex": 1,
-        "answer": "9 7",
+        "answer": "`9 7`",
         "accepted": false,
         "review": "Treats both as references."
       },
       {
         "canonicalIndex": 2,
-        "answer": "9 2",
+        "answer": "`9 2`",
         "accepted": false,
         "review": "Reverses the two effects."
       },
       {
         "canonicalIndex": 3,
-        "answer": "1 2",
+        "answer": "`1 2`",
         "accepted": false,
         "review": "Treats both as copies."
       }
@@ -5286,25 +5286,25 @@
     "choices": [
       {
         "canonicalIndex": 0,
-        "answer": "10 3",
+        "answer": "`10 3`",
         "accepted": false,
         "review": "Eager evaluation of all elements."
       },
       {
         "canonicalIndex": 1,
-        "answer": "70 1",
+        "answer": "`70 1`",
         "accepted": true,
         "review": "One call on the current first element."
       },
       {
         "canonicalIndex": 2,
-        "answer": "70 3",
+        "answer": "`70 3`",
         "accepted": false,
         "review": "Would need all elements to be read."
       },
       {
         "canonicalIndex": 3,
-        "answer": "10 1",
+        "answer": "`10 1`",
         "accepted": false,
         "review": "Uses a value stored at creation."
       }
@@ -5335,25 +5335,25 @@
     "choices": [
       {
         "canonicalIndex": 0,
-        "answer": "done",
+        "answer": "`done`",
         "accepted": false,
         "review": "Would require break without output."
       },
       {
         "canonicalIndex": 1,
-        "answer": "hit done",
+        "answer": "`hit done`",
         "accepted": false,
         "review": "No multiple of 5 occurs."
       },
       {
         "canonicalIndex": 2,
-        "answer": "none done",
+        "answer": "`none done`",
         "accepted": true,
         "review": "The loop ends normally."
       },
       {
         "canonicalIndex": 3,
-        "answer": "none none none done",
+        "answer": "`none none none done`",
         "accepted": false,
         "review": "Attaches else to the if."
       }
@@ -5384,25 +5384,25 @@
     "choices": [
       {
         "canonicalIndex": 0,
-        "answer": "It prints 1 and the global x becomes 2.",
+        "answer": "It prints `1` and the global `x` becomes `2`.",
         "accepted": false,
         "review": "Needs a global declaration."
       },
       {
         "canonicalIndex": 1,
-        "answer": "It prints 1 and the global x stays 1.",
+        "answer": "It prints `1` and the global `x` stays `1`.",
         "accepted": false,
         "review": "Would hold without the assignment in f."
       },
       {
         "canonicalIndex": 2,
-        "answer": "It prints None.",
+        "answer": "It prints `None`.",
         "accepted": false,
         "review": "An unassigned local has no default."
       },
       {
         "canonicalIndex": 3,
-        "answer": "It raises UnboundLocalError at print(x).",
+        "answer": "It raises `UnboundLocalError` at `print(x)`.",
         "accepted": true,
         "review": "x is local throughout f."
       }
@@ -5433,25 +5433,25 @@
     "choices": [
       {
         "canonicalIndex": 0,
-        "answer": "3 {1: 'a', 1.0: 'b', True: 'c'}",
+        "answer": "`3 {1: 'a', 1.0: 'b', True: 'c'}`",
         "accepted": false,
         "review": "Treats types as part of key identity."
       },
       {
         "canonicalIndex": 1,
-        "answer": "1 {1: 'c'}",
+        "answer": "`1 {1: 'c'}`",
         "accepted": true,
         "review": "One entry with the first key and last value."
       },
       {
         "canonicalIndex": 2,
-        "answer": "1 {True: 'c'}",
+        "answer": "`1 {True: 'c'}`",
         "accepted": false,
         "review": "The first key object is kept."
       },
       {
         "canonicalIndex": 3,
-        "answer": "2 {1: 'b', True: 'c'}",
+        "answer": "`2 {1: 'b', True: 'c'}`",
         "accepted": false,
         "review": "bool is also equal to 1."
       }
@@ -5482,25 +5482,25 @@
     "choices": [
       {
         "canonicalIndex": 0,
-        "answer": "[[0, 5], [0, 5], [8, 8]]",
+        "answer": "`[[0, 5], [0, 5], [8, 8]]`",
         "accepted": true,
         "review": "Shared mutation in two rows, replacement in the third."
       },
       {
         "canonicalIndex": 1,
-        "answer": "[[0, 5], [0, 0], [8, 8]]",
+        "answer": "`[[0, 5], [0, 0], [8, 8]]`",
         "accepted": false,
         "review": "Treats the rows as independent."
       },
       {
         "canonicalIndex": 2,
-        "answer": "[[8, 8], [8, 8], [8, 8]]",
+        "answer": "`[[8, 8], [8, 8], [8, 8]]`",
         "accepted": false,
         "review": "Treats the replacement as a mutation."
       },
       {
         "canonicalIndex": 3,
-        "answer": "[[0, 5], [0, 5], [0, 5]]",
+        "answer": "`[[0, 5], [0, 5], [0, 5]]`",
         "accepted": false,
         "review": "Ignores the last assignment."
       }
@@ -5531,25 +5531,25 @@
     "choices": [
       {
         "canonicalIndex": 0,
-        "answer": "[[1, 20], [100, 2000]] [201, 2010]",
+        "answer": "`[[1, 20], [100, 2000]] [201, 2010]`",
         "accepted": true,
         "review": "Columns are scaled by * and rows combined by @."
       },
       {
         "canonicalIndex": 1,
-        "answer": "[[1, 10], [200, 2000]] [201, 2010]",
+        "answer": "`[[1, 10], [200, 2000]] [201, 2010]`",
         "accepted": false,
         "review": "Scales rows instead of columns."
       },
       {
         "canonicalIndex": 2,
-        "answer": "[[1, 20], [100, 2000]] [21, 2100]",
+        "answer": "`[[1, 20], [100, 2000]] [21, 2100]`",
         "accepted": false,
         "review": "Uses A @ a."
       },
       {
         "canonicalIndex": 3,
-        "answer": "[201, 2010] [201, 2010]",
+        "answer": "`[201, 2010] [201, 2010]`",
         "accepted": false,
         "review": "Treats * as a matrix product."
       }
@@ -5580,25 +5580,25 @@
     "choices": [
       {
         "canonicalIndex": 0,
-        "answer": "[300, 30] 330",
+        "answer": "`[300, 30] 330`",
         "accepted": false,
         "review": "Assumes promotion of the elementwise sum."
       },
       {
         "canonicalIndex": 1,
-        "answer": "[255, 30] 330",
+        "answer": "`[255, 30] 330`",
         "accepted": false,
         "review": "Assumes saturation."
       },
       {
         "canonicalIndex": 2,
-        "answer": "[44, 30] 330",
+        "answer": "`[44, 30] 330`",
         "accepted": true,
         "review": "Wraps elementwise but not in the reduction."
       },
       {
         "canonicalIndex": 3,
-        "answer": "[44, 30] 74",
+        "answer": "`[44, 30] 74`",
         "accepted": false,
         "review": "Assumes the reduction also wraps."
       }
@@ -5678,25 +5678,25 @@
     "choices": [
       {
         "canonicalIndex": 0,
-        "answer": "3 and 3",
+        "answer": "$3$ and $3$",
         "accepted": false,
         "review": "The path through b is shorter."
       },
       {
         "canonicalIndex": 1,
-        "answer": "3 and 2",
+        "answer": "$3$ and $2$",
         "accepted": true,
         "review": "Finalising a too early propagates to c."
       },
       {
         "canonicalIndex": 2,
-        "answer": "2 and 2",
+        "answer": "$2$ and $2$",
         "accepted": false,
         "review": "The algorithm cannot update a."
       },
       {
         "canonicalIndex": 3,
-        "answer": "2 and 3",
+        "answer": "$2$ and $3$",
         "accepted": false,
         "review": "Reverses the two values."
       }
@@ -5739,13 +5739,13 @@
       },
       {
         "canonicalIndex": 2,
-        "answer": "The condition is always true, and the loop then reads outside v.",
+        "answer": "The condition is always true, and the loop then reads outside `v`.",
         "accepted": true,
         "review": "Unsigned values are never negative."
       },
       {
         "canonicalIndex": 3,
-        "answer": "Nothing: it stops after index 0.",
+        "answer": "Nothing: it stops after index $0$.",
         "accepted": false,
         "review": "It would need a signed index."
       }
@@ -5776,25 +5776,25 @@
     "choices": [
       {
         "canonicalIndex": 0,
-        "answer": "[1, 3]",
+        "answer": "`[1, 3]`",
         "accepted": false,
         "review": "Assumes every 2 is tested."
       },
       {
         "canonicalIndex": 1,
-        "answer": "[1, 2, 3]",
+        "answer": "`[1, 2, 3]`",
         "accepted": true,
         "review": "The second 2 shifts into an already visited position."
       },
       {
         "canonicalIndex": 2,
-        "answer": "[1, 2, 2, 3]",
+        "answer": "`[1, 2, 2, 3]`",
         "accepted": false,
         "review": "One element is removed."
       },
       {
         "canonicalIndex": 3,
-        "answer": "It raises RuntimeError.",
+        "answer": "It raises `RuntimeError`.",
         "accepted": false,
         "review": "That error is raised for dictionaries and sets that change size."
       }
@@ -5874,25 +5874,25 @@
     "choices": [
       {
         "canonicalIndex": 0,
-        "answer": "(1 - math.cos(x)) / x**2",
+        "answer": "`(1 - math.cos(x)) / x**2`",
         "accepted": false,
         "review": "The difference rounds to 0."
       },
       {
         "canonicalIndex": 1,
-        "answer": "1 / x**2 - math.cos(x) / x**2",
+        "answer": "`1 / x**2 - math.cos(x) / x**2`",
         "accepted": false,
         "review": "Subtracts two numbers near 10^18."
       },
       {
         "canonicalIndex": 2,
-        "answer": "(1 - math.sqrt(1 - math.sin(x)**2)) / x**2",
+        "answer": "`(1 - math.sqrt(1 - math.sin(x)**2)) / x**2`",
         "accepted": false,
         "review": "The square root also rounds to 1."
       },
       {
         "canonicalIndex": 3,
-        "answer": "2 * math.sin(x / 2)**2 / x**2",
+        "answer": "`2 * math.sin(x / 2)**2 / x**2`",
         "accepted": true,
         "review": "Involves only products and a quotient."
       }

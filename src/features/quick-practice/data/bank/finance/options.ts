@@ -72,7 +72,7 @@ export default [
       "£10"
     ],
     "correctAnswer": 0,
-    "explanation": "Cost is $14-2(10)+4=-2$ pounds, so £2 is received. Payoff is $(S_T-90)^+-2(S_T-100)^++(S_T-110)^+$, where $x^+=\\max(x,0)$. It is zero outside [90,110] and nonnegative inside. The quotes violate convexity in strike and permit arbitrage.",
+    "explanation": "Cost is $14-2(10)+4=-2$ pounds, so £2 is received. Payoff is $(S_T-90)^+-2(S_T-100)^++(S_T-110)^+$, where $x^+=\\max(x,0)$. It is zero outside $[90,110]$ and nonnegative inside. The quotes violate convexity in strike and permit arbitrage.",
     "knowledgeIds": [
       "result-call-strike-convexity"
     ],
