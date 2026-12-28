@@ -1974,5 +1974,992 @@
       "result-wilks"
     ],
     "difficulty": "easy"
+  },
+  {
+    "id": "s3b-measure-singleton-generated",
+    "difficultyRationale": "Requires identifying a generated sigma-algebra and testing a familiar set.",
+    "verificationBasis": "The sets that are countable or have countable complement form a sigma-algebra: a countable union of countable sets is countable, and a union with a co-countable member is co-countable. It contains the singletons, and every such set can be built from them, so it equals $\\mathcal G$. Neither $[0,1]$ nor its complement is countable, so $[0,1]\\notin\\mathcal G$. The integers belong to $\\mathcal G$ although they are neither finite nor co-finite.",
+    "overlapReview": "Existing generation items use finite spaces; none has a generator that produces fewer sets than the Borel sets.",
+    "objectiveReview": "Directly assesses: lo-measure-theory-sigma-algebras. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. References: result-countable-cocountable, def-sigma-algebra; the full derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3b-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "$\\mathcal G$ contains every Borel set.",
+        "accepted": false,
+        "review": "Intervals are Borel but not in this family."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "$\\mathcal G$ contains every subset of $\\mathbb R$.",
+        "accepted": false,
+        "review": "The interval [0,1] is a missing subset."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "$[0,1]\\notin\\mathcal G$.",
+        "accepted": true,
+        "review": "Both it and its complement are uncountable."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "$\\mathcal G$ contains only finite sets and their complements.",
+        "accepted": false,
+        "review": "The integers are included and are neither finite nor co-finite."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Finite and numerical checks support the recorded argument; they do not prove limit theorems or statements over all laws.",
+    "sources": [
+      "Explicit derivation in this record; executable checks in scripts/verify-stage3b-code.ts"
+    ],
+    "assumptionsChecked": "Uncountable base set; countable includes finite.",
+    "objectiveIds": [
+      "lo-measure-theory-sigma-algebras"
+    ],
+    "familyId": "s3b-measure-singleton-generated",
+    "knowledgeIds": [
+      "result-countable-cocountable",
+      "def-sigma-algebra"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "s3b-measure-increasing-union-sigma",
+    "difficultyRationale": "Requires proving the algebra properties and constructing a countable-operation failure.",
+    "verificationBasis": "Two members of $\\mathcal U$ lie in a common $\\mathcal F_n$, so complements and finite unions stay inside. Put $A_n=\\{\\omega_1=\\cdots=\\omega_n=0\\}\\in\\mathcal F_n$. Then $\\bigcap_nA_n$ is the event that every coordinate is 0. No finite number of coordinates determines it, so it is in no $\\mathcal F_n$. Hence $\\mathcal U$ is not closed under countable intersections.",
+    "overlapReview": "The finite union item fails by an intersection of two incomparable sigma-algebras; here nesting removes that failure and only countable closure breaks.",
+    "objectiveReview": "Directly assesses: lo-measure-theory-sigma-algebras. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. References: result-increasing-union-algebra, def-sigma-algebra; the full derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3b-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "It is a sigma-algebra, because the family is increasing.",
+        "accepted": false,
+        "review": "Nesting gives finite closure only."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "It is an algebra, but it omits the event that every coordinate is 0.",
+        "accepted": true,
+        "review": "Finite operations stay at one level; the all-zero event is at no level."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "It is not closed under finite unions.",
+        "accepted": false,
+        "review": "Both sets lie in the larger of two levels."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "It is not closed under complements.",
+        "accepted": false,
+        "review": "Each level is closed under complements."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Finite and numerical checks support the recorded argument; they do not prove limit theorems or statements over all laws.",
+    "sources": [
+      "Explicit derivation in this record; executable checks in scripts/verify-stage3b-code.ts"
+    ],
+    "assumptionsChecked": "Events depending on the first n coordinates form an increasing sequence of sigma-algebras.",
+    "objectiveIds": [
+      "lo-measure-theory-sigma-algebras"
+    ],
+    "familyId": "s3b-measure-increasing-union-sigma",
+    "knowledgeIds": [
+      "result-increasing-union-algebra",
+      "def-sigma-algebra"
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "s3b-measure-measurable-absolute-value",
+    "difficultyRationale": "A short construction refutes the converse of a familiar closure property.",
+    "verificationBasis": "The function $f$ takes values $\\pm1$, so $|f|=1$ is constant and therefore measurable. However, $\\{f>0\\}=A$ is not Borel, so $f$ is not measurable. Measurability of $f$ implies measurability of $|f|$, but the converse fails because the absolute value discards the sign information.",
+    "overlapReview": "The uncountable-supremum item loses measurability through a supremum; this one shows that a composition can hide nonmeasurability.",
+    "objectiveReview": "Directly assesses: lo-measure-theory-measurable-functions. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. References: def-measurable-function; the full derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3b-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "$|f|$ is measurable, but $f$ is not.",
+        "accepted": true,
+        "review": "Constant absolute value, but the positive set is A."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "$f$ is measurable, but $|f|$ is not.",
+        "accepted": false,
+        "review": "Measurability of f would imply that of |f|."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "Both $f$ and $|f|$ are measurable.",
+        "accepted": false,
+        "review": "The set {f>0}=A is not Borel."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "Neither $f$ nor $|f|$ is measurable.",
+        "accepted": false,
+        "review": "A constant function is always measurable."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Finite and numerical checks support the recorded argument; they do not prove limit theorems or statements over all laws.",
+    "sources": [
+      "Explicit derivation in this record; executable checks in scripts/verify-stage3b-code.ts"
+    ],
+    "assumptionsChecked": "A is not Borel; the codomain has the usual Borel sigma-algebra.",
+    "objectiveIds": [
+      "lo-measure-theory-measurable-functions"
+    ],
+    "familyId": "s3b-measure-measurable-absolute-value",
+    "knowledgeIds": [
+      "def-measurable-function"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "s3b-measure-convergence-set",
+    "difficultyRationale": "Requires converting nested quantifiers into countable set operations.",
+    "verificationBasis": "A real sequence converges to a finite limit exactly when it is Cauchy: for every tolerance $1/k$ there is an $N$ such that all $m,n\\ge N$ satisfy $|f_m-f_n|\\le1/k$. “For every” becomes an intersection and “there is” a union. Each set $\\{|f_m-f_n|\\le1/k\\}$ is measurable and only countable operations are used, so no candidate limit has to be known in advance.",
+    "overlapReview": "The countable-supremum item represents one superlevel set; this one represents a convergence event.",
+    "objectiveReview": "Directly assesses: lo-measure-theory-measurable-functions. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. References: result-convergence-set; the full derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3b-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "$\\bigcup_k\\bigcap_N\\bigcup_{m,n\\ge N}\\{|f_m-f_n|\\le1/k\\}$",
+        "accepted": false,
+        "review": "Reverses all three quantifiers."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "$\\bigcup_k\\bigcup_N\\bigcap_{m,n\\ge N}\\{|f_m-f_n|\\le1/k\\}$",
+        "accepted": false,
+        "review": "Requires only one tolerance, so bounded oscillation would pass."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "$\\bigcap_k\\bigcap_N\\bigcap_{m,n\\ge N}\\{|f_m-f_n|\\le1/k\\}$",
+        "accepted": false,
+        "review": "Requires all terms to be equal."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "$\\bigcap_k\\bigcup_N\\bigcap_{m,n\\ge N}\\{|f_m-f_n|\\le1/k\\}$",
+        "accepted": true,
+        "review": "Exactly the Cauchy criterion."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Finite and numerical checks support the recorded argument; they do not prove limit theorems or statements over all laws.",
+    "sources": [
+      "Explicit derivation in this record; executable checks in scripts/verify-stage3b-code.ts"
+    ],
+    "assumptionsChecked": "Real-valued functions; convergence to a finite limit; completeness of the real line.",
+    "objectiveIds": [
+      "lo-measure-theory-measurable-functions"
+    ],
+    "familyId": "s3b-measure-convergence-set",
+    "knowledgeIds": [
+      "result-convergence-set"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "s3b-measure-information-in-square",
+    "difficultyRationale": "Direct use of the factorisation criterion through one symmetry.",
+    "verificationBasis": "A real function is $\\sigma(T)$-measurable exactly when it can be written as $g(T)$ with $g$ Borel. Here $|x|=\\sqrt{T(x)}$ works. The other functions take different values at $x$ and $-x$ for some $x$, although $T(x)=T(-x)$, so they cannot be functions of $T$. Knowing the square reveals magnitude but not sign.",
+    "overlapReview": "The partition item uses a finite sigma-algebra; this one uses a continuous generating map.",
+    "objectiveReview": "Directly assesses: lo-measure-theory-measurable-functions. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. References: result-factor-measurability; the full derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3b-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "$x^3$",
+        "accepted": false,
+        "review": "Takes opposite values at x and -x."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "$1_{(0,1]}(x)$",
+        "accepted": false,
+        "review": "Separates x>0 from -x."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "$|x|$",
+        "accepted": true,
+        "review": "Equals the Borel function √t evaluated at T."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "$x+x^2$",
+        "accepted": false,
+        "review": "Differs at x and -x by 2x."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Finite and numerical checks support the recorded argument; they do not prove limit theorems or statements over all laws.",
+    "sources": [
+      "Explicit derivation in this record; executable checks in scripts/verify-stage3b-code.ts"
+    ],
+    "assumptionsChecked": "Borel sets on [-1,1]; real-valued functions.",
+    "objectiveIds": [
+      "lo-measure-theory-measurable-functions"
+    ],
+    "familyId": "s3b-measure-information-in-square",
+    "knowledgeIds": [
+      "result-factor-measurability"
+    ],
+    "difficulty": "easy"
+  },
+  {
+    "id": "s3b-measure-positive-length-cantor",
+    "difficultyRationale": "Combines a stage count, a geometric series and a complement.",
+    "verificationBasis": "The removed intervals are disjoint, with total length $\\sum_{n\\ge1}2^{n-1}4^{-n}=\\frac14\\sum_{j\\ge0}2^{-j}=\\frac12$. By additivity the remaining set has measure $1/2$. The $2^n$ intervals left after stage $n$ have lengths tending to zero, so the set contains no interval, yet it is not null. Topological thinness does not force zero measure.",
+    "overlapReview": "The completion item uses the standard null Cantor set; this construction has positive measure.",
+    "objectiveReview": "Directly assesses: lo-lebesgue-length-computation. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. References: result-positive-length-cantor; the full derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3b-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "$0$",
+        "accepted": false,
+        "review": "The removed length is 1/2, not 1."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "$1/2$",
+        "accepted": true,
+        "review": "One minus the removed length 1/2."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "$1/4$",
+        "accepted": false,
+        "review": "This is the length removed at stage 1."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "$3/4$",
+        "accepted": false,
+        "review": "This is what remains after stage 1 only."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Finite and numerical checks support the recorded argument; they do not prove limit theorems or statements over all laws.",
+    "sources": [
+      "Explicit derivation in this record; executable checks in scripts/verify-stage3b-code.ts"
+    ],
+    "assumptionsChecked": "Removed intervals are disjoint and fit inside the remaining intervals at every stage.",
+    "objectiveIds": [
+      "lo-lebesgue-length-computation"
+    ],
+    "familyId": "s3b-measure-positive-length-cantor",
+    "knowledgeIds": [
+      "result-positive-length-cantor"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "s3b-measure-affine-image-length",
+    "difficultyRationale": "Direct use of translation invariance and scaling.",
+    "verificationBasis": "Translation does not change Lebesgue measure, and multiplication by $c\\ne0$ multiplies it by $|c|$. Here $c=-2$, so $\\lambda(B)=2\\cdot5=10$. The constant 3 has no effect, and the reflection contributes no sign because measures are nonnegative. The result holds for every Borel set, not only for intervals.",
+    "overlapReview": "No existing item tests invariance or scaling of Lebesgue measure.",
+    "objectiveReview": "Directly assesses: lo-lebesgue-length-computation. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. References: result-lebesgue-affine; the full derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3b-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "$-10$",
+        "accepted": false,
+        "review": "Measure cannot be negative."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "$13$",
+        "accepted": false,
+        "review": "Adds the shift to the scaled length."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "$5$",
+        "accepted": false,
+        "review": "Ignores the scale factor."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "$10$",
+        "accepted": true,
+        "review": "Absolute scale 2 times 5."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Finite and numerical checks support the recorded argument; they do not prove limit theorems or statements over all laws.",
+    "sources": [
+      "Explicit derivation in this record; executable checks in scripts/verify-stage3b-code.ts"
+    ],
+    "assumptionsChecked": "A is Borel with finite measure; the affine map is a bijection.",
+    "objectiveIds": [
+      "lo-lebesgue-length-computation"
+    ],
+    "familyId": "s3b-measure-affine-image-length",
+    "knowledgeIds": [
+      "result-lebesgue-affine"
+    ],
+    "difficulty": "easy"
+  },
+  {
+    "id": "s3b-measure-rational-modification",
+    "difficultyRationale": "Needs one null-set observation and one upper-sum observation.",
+    "verificationBasis": "The rationals form a countable null set, so $f=x^2$ almost everywhere and the Lebesgue integral is $\\int_0^1x^2\\,dx=1/3$. Every subinterval contains rationals and irrationals. Upper sums are therefore 5, while lower sums are at most $1/3$, so $f$ is not Riemann integrable. Changing a function on a null set can destroy Riemann integrability without changing the Lebesgue integral.",
+    "overlapReview": "Existing integration items treat improper or simple functions; none contrasts Riemann and Lebesgue integrability of a bounded function.",
+    "objectiveReview": "Directly assesses: lo-measure-theory-lebesgue-integration. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. References: result-almost-everywhere-continuity, def-signed-lebesgue-integral; the full derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3b-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "It is not Riemann integrable, and its Lebesgue integral is $1/3$.",
+        "accepted": true,
+        "review": "Null modification for Lebesgue; oscillation everywhere for Riemann."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "Both integrals exist and equal $1/3$.",
+        "accepted": false,
+        "review": "Upper sums stay at 5."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "It is not Riemann integrable, and its Lebesgue integral is $5$.",
+        "accepted": false,
+        "review": "The rational points carry zero mass."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "Neither integral exists.",
+        "accepted": false,
+        "review": "The function is bounded and measurable, so its Lebesgue integral exists."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Finite and numerical checks support the recorded argument; they do not prove limit theorems or statements over all laws.",
+    "sources": [
+      "Explicit derivation in this record; executable checks in scripts/verify-stage3b-code.ts"
+    ],
+    "assumptionsChecked": "Bounded Borel function on a compact interval; x² is below 5 there.",
+    "objectiveIds": [
+      "lo-measure-theory-lebesgue-integration"
+    ],
+    "familyId": "s3b-measure-rational-modification",
+    "knowledgeIds": [
+      "result-almost-everywhere-continuity",
+      "def-signed-lebesgue-integral"
+    ],
+    "difficulty": "easy"
+  },
+  {
+    "id": "s3b-measure-worst-small-set",
+    "difficultyRationale": "Requires an optimisation over sets followed by a singular integral.",
+    "verificationBasis": "Since $f$ is decreasing, $\\int_Af$ is largest for $A=(0,1/9)$: moving mass elsewhere replaces larger values by smaller ones. The integral is $\\int_0^{1/9}\\frac{dx}{2\\sqrt x}=\\sqrt{1/9}=\\frac13$. More generally the maximum over sets of measure $\\delta$ is $\\sqrt\\delta\\to0$. An integrable function may be unbounded, but its integral over small sets is uniformly small.",
+    "overlapReview": "Existing items compute fixed integrals; none addresses uniform smallness over sets of small measure.",
+    "objectiveReview": "Directly assesses: lo-measure-theory-lebesgue-integration. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. References: result-integral-small-sets; the full derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3b-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "$1/9$",
+        "accepted": false,
+        "review": "This is the measure of A, not the integral."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "$1/3$",
+        "accepted": true,
+        "review": "Square root of 1/9."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "$1/6$",
+        "accepted": false,
+        "review": "Omits the factor from integrating 1/(2√x)."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "$+\\infty$",
+        "accepted": false,
+        "review": "The function is integrable, so the supremum is finite."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Finite and numerical checks support the recorded argument; they do not prove limit theorems or statements over all laws.",
+    "sources": [
+      "Explicit derivation in this record; executable checks in scripts/verify-stage3b-code.ts"
+    ],
+    "assumptionsChecked": "Integrable decreasing function; A has measure exactly 1/9.",
+    "objectiveIds": [
+      "lo-measure-theory-lebesgue-integration"
+    ],
+    "familyId": "s3b-measure-worst-small-set",
+    "knowledgeIds": [
+      "result-integral-small-sets"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "s3b-measure-exponential-series-integral",
+    "difficultyRationale": "Requires a term integral and choosing the correct interchange justification.",
+    "verificationBasis": "Partial sums of nonnegative terms increase, so monotone convergence permits term-by-term integration. Since $\\int_0^\\infty xe^{-nx}dx=n^{-2}$, the total is $\\pi^2/6$. Convergence is not uniform near zero: the sum tends to 1 as $x\\downarrow0$, while each partial sum tends to 0. The function $xe^{-x}$ is only the first term, not an envelope for the partial sums.",
+    "overlapReview": "Existing convergence items take limits of sequences; none integrates an infinite series term by term.",
+    "objectiveReview": "Directly assesses: lo-measure-theory-convergence-theorems. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. References: thm-monotone-convergence; the full derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3b-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "$\\pi^2/6$; the convergence is uniform on $(0,\\infty)$.",
+        "accepted": false,
+        "review": "Partial sums vanish at 0 while the sum tends to 1."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "$+\\infty$; monotone convergence for the partial sums.",
+        "accepted": false,
+        "review": "The series of term integrals converges."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "$\\pi^2/6$; the terms are nonnegative, so monotone convergence applies.",
+        "accepted": true,
+        "review": "Term integrals 1/n² sum to π²/6 by monotone convergence."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "$1$; dominated convergence with envelope $xe^{-x}$.",
+        "accepted": false,
+        "review": "The first term does not dominate the partial sums."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Finite and numerical checks support the recorded argument; they do not prove limit theorems or statements over all laws.",
+    "sources": [
+      "Explicit derivation in this record; executable checks in scripts/verify-stage3b-code.ts"
+    ],
+    "assumptionsChecked": "All terms are nonnegative on (0,∞); the value of the numerical series is supplied.",
+    "objectiveIds": [
+      "lo-measure-theory-convergence-theorems"
+    ],
+    "familyId": "s3b-measure-exponential-series-integral",
+    "knowledgeIds": [
+      "thm-monotone-convergence"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "s3b-measure-product-region-area",
+    "difficultyRationale": "Requires a piecewise section length and a logarithmic integral.",
+    "verificationBasis": "By Tonelli, integrate the length of each section. For $x\\le1/4$ every $y\\in[0,1]$ qualifies, contributing $1/4$. For $x>1/4$ the section has length $\\frac1{4x}$, contributing $\\int_{1/4}^1\\frac{dx}{4x}=\\frac{\\log4}4$. The total is $\\frac{1+\\log4}4\\approx0.597$. Omitting the region where the section is full gives only $\\frac{\\log4}4$.",
+    "overlapReview": "Existing product items concern hypotheses and singular kernels; none computes a region by its sections.",
+    "objectiveReview": "Directly assesses: lo-measure-theory-product-measures. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. References: thm-tonelli; the full derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3b-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "$\\frac{1+\\log4}4$",
+        "accepted": true,
+        "review": "1/4 from full sections plus (log 4)/4."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "$\\frac{\\log4}4$",
+        "accepted": false,
+        "review": "Omits sections with x≤1/4."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "$\\frac14$",
+        "accepted": false,
+        "review": "Counts only the full sections."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "$1-\\frac{\\log4}4$",
+        "accepted": false,
+        "review": "Subtracts the partial sections instead of adding the full ones."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Finite and numerical checks support the recorded argument; they do not prove limit theorems or statements over all laws.",
+    "sources": [
+      "Explicit derivation in this record; executable checks in scripts/verify-stage3b-code.ts"
+    ],
+    "assumptionsChecked": "Lebesgue measure on the unit square; boundary curves are null.",
+    "objectiveIds": [
+      "lo-measure-theory-product-measures"
+    ],
+    "familyId": "s3b-measure-product-region-area",
+    "knowledgeIds": [
+      "thm-tonelli"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "s3b-measure-split-off-singular-part",
+    "difficultyRationale": "Requires classifying atoms relative to a mixed reference measure.",
+    "verificationBasis": "The point 1 has $\\mu$-mass 0 but $\\nu$-mass 2, so $2\\delta_1$ is singular to $\\mu$. The point 0 has $\\mu$-mass 1, so $3\\delta_0$ is absolutely continuous with density $3/1=3$ there. Elsewhere the density is $2x$. An atom is singular only relative to a reference measure that gives that point zero mass; the formula $2x$ does not apply at 0.",
+    "overlapReview": "Existing items test absolute continuity as yes or no; this one splits a measure and evaluates a density at an atom.",
+    "objectiveReview": "Directly assesses: lo-measure-theory-radon-nikodym-theorem, lo-law-decomposition. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. References: result-lebesgue-decomposition; the full derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3b-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "$3\\delta_0+2\\delta_1$ and $0$",
+        "accepted": false,
+        "review": "The atom at 0 is charged by μ."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "$2\\delta_1$ and $0$",
+        "accepted": false,
+        "review": "Uses 2x at a point where μ has an atom."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "$0$ and $3$",
+        "accepted": false,
+        "review": "The atom at 1 is not charged by μ."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "$2\\delta_1$ and $3$",
+        "accepted": true,
+        "review": "Singular mass 2 at 1; ratio 3/1 at 0."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Finite and numerical checks support the recorded argument; they do not prove limit theorems or statements over all laws.",
+    "sources": [
+      "Explicit derivation in this record; executable checks in scripts/verify-stage3b-code.ts"
+    ],
+    "assumptionsChecked": "Finite positive measures on the Borel sets of [0,1].",
+    "objectiveIds": [
+      "lo-measure-theory-radon-nikodym-theorem",
+      "lo-law-decomposition"
+    ],
+    "familyId": "s3b-measure-split-off-singular-part",
+    "knowledgeIds": [
+      "result-lebesgue-decomposition"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "s3b-measure-sliding-intervals",
+    "difficultyRationale": "Requires separate analysis of set lengths and of a fixed point.",
+    "verificationBasis": "For $0<\\varepsilon<1$ the set $\\{f_n>\\varepsilon\\}$ has length $2^{-k}\\to0$, so $f_n\\to0$ in measure. At each level $k$ every point lies in exactly one interval, so $f_n(x)=1$ infinitely often and $f_n(x)=0$ infinitely often. Hence the sequence converges at no point. Taking the first interval at each level gives a subsequence that converges to 0 at every $x>0$.",
+    "overlapReview": "The Probability items state implications and the subsequence principle; no existing item has a sequence converging in measure but at no point.",
+    "objectiveReview": "Directly assesses: lo-convergence-in-measure. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. References: result-convergence-in-measure; the full derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3b-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "It converges to 0 almost everywhere but not in measure.",
+        "accepted": false,
+        "review": "Every point is covered once at each level."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "It converges to 0 in measure and almost everywhere.",
+        "accepted": false,
+        "review": "Pointwise convergence fails everywhere."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "It converges to 0 in measure but at no point.",
+        "accepted": true,
+        "review": "Lengths vanish while every point is covered infinitely often."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "It has no subsequence converging almost everywhere.",
+        "accepted": false,
+        "review": "The first interval at each level gives such a subsequence."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Finite and numerical checks support the recorded argument; they do not prove limit theorems or statements over all laws.",
+    "sources": [
+      "Explicit derivation in this record; executable checks in scripts/verify-stage3b-code.ts"
+    ],
+    "assumptionsChecked": "Lebesgue measure on [0,1); half-open dyadic intervals partition each level.",
+    "objectiveIds": [
+      "lo-convergence-in-measure"
+    ],
+    "familyId": "s3b-measure-sliding-intervals",
+    "knowledgeIds": [
+      "result-convergence-in-measure"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "s3b-measure-continuity-versus-equality",
+    "difficultyRationale": "Requires distinguishing two similar notions and refuting each converse.",
+    "verificationBasis": "The function $f$ equals the constant 0 off a null set, yet it is discontinuous everywhere because rationals and irrationals are dense. The function $g$ is discontinuous only at $1/2$. If a continuous $h$ equalled $g$ a.e., density of the agreement set would force $h=1$ up to $1/2$ and $h=0$ beyond it, which contradicts continuity. The two properties are therefore independent.",
+    "overlapReview": "measure-012 defines equality almost everywhere; none compares it with continuity almost everywhere.",
+    "objectiveReview": "Directly assesses: lo-measure-theory-almost-sure-almost-everywhere-concepts. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. References: result-almost-everywhere-continuity; the full derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3b-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "Both are continuous almost everywhere.",
+        "accepted": false,
+        "review": "f is discontinuous at every point."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "$f$ equals a continuous function a.e.; $g$ is continuous a.e. but equals no continuous function a.e.",
+        "accepted": true,
+        "review": "Null support for f; a single genuine jump for g."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "Both equal a continuous function almost everywhere.",
+        "accepted": false,
+        "review": "The jump of g cannot be removed on a null set."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "$g$ equals a continuous function a.e.; $f$ is continuous a.e. but equals no continuous function a.e.",
+        "accepted": false,
+        "review": "Reverses the two functions."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Finite and numerical checks support the recorded argument; they do not prove limit theorems or statements over all laws.",
+    "sources": [
+      "Explicit derivation in this record; executable checks in scripts/verify-stage3b-code.ts"
+    ],
+    "assumptionsChecked": "Lebesgue measure on [0,1]; every full-measure subset is dense.",
+    "objectiveIds": [
+      "lo-measure-theory-almost-sure-almost-everywhere-concepts"
+    ],
+    "familyId": "s3b-measure-continuity-versus-equality",
+    "knowledgeIds": [
+      "result-almost-everywhere-continuity"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "s3b-measure-continuous-equal-everywhere",
+    "difficultyRationale": "Combines continuity with the support of a measure.",
+    "verificationBasis": "The set $\\{f\\ne g\\}$ is relatively open in $[0,1]$. If it is nonempty it contains an interval, which has positive Lebesgue measure, contradicting equality almost everywhere. For the other measures there are nonempty relatively open sets of measure zero, such as $(1/2,1)$ for the last one or $(0,1)$ for the atomic ones, and continuous functions can differ there. The conclusion depends on the measure charging every nonempty open set.",
+    "overlapReview": "Existing items use Lebesgue null sets alone; this one varies the reference measure.",
+    "objectiveReview": "Directly assesses: lo-measure-theory-almost-sure-almost-everywhere-concepts. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. References: result-almost-everywhere-continuity; the full derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3b-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "Lebesgue measure on $[0,1]$",
+        "accepted": true,
+        "review": "Every nonempty relatively open set has positive length."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "$\\delta_0$",
+        "accepted": false,
+        "review": "Controls only the value at 0."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "$\\delta_0+\\delta_1$",
+        "accepted": false,
+        "review": "Controls only the two endpoints."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "Lebesgue measure restricted to $[0,1/2]$",
+        "accepted": false,
+        "review": "Allows differences on (1/2,1]."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Finite and numerical checks support the recorded argument; they do not prove limit theorems or statements over all laws.",
+    "sources": [
+      "Explicit derivation in this record; executable checks in scripts/verify-stage3b-code.ts"
+    ],
+    "assumptionsChecked": "Continuity on all of [0,1]; Borel measures on that interval.",
+    "objectiveIds": [
+      "lo-measure-theory-almost-sure-almost-everywhere-concepts"
+    ],
+    "familyId": "s3b-measure-continuous-equal-everywhere",
+    "knowledgeIds": [
+      "result-almost-everywhere-continuity"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "s3b-measure-summable-exceptional-sets",
+    "difficultyRationale": "Requires applying a tail-sum argument on a general measure space.",
+    "verificationBasis": "Let $A_n=\\{|f_n|>1/n\\}$. For every $m$, $\\mu(\\limsup_nA_n)\\le\\sum_{n\\ge m}2^{-n}\\to0$, so almost every point lies in only finitely many $A_n$. At such points $|f_n|\\le1/n$ eventually. Only countable subadditivity is used, so total mass may be infinite. Integrals need not converge: on an infinite measure space the constant function $1/n$ satisfies the assumption and has infinite integral.",
+    "overlapReview": "The Probability item draws the limsup conclusion for events; this one converts it to convergence of functions on a possibly infinite space.",
+    "objectiveReview": "Directly assesses: lo-convergence-in-measure. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. References: result-convergence-in-measure; the full derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3b-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "$f_n\\to0$ in measure, but possibly not almost everywhere.",
+        "accepted": false,
+        "review": "Summability upgrades convergence in measure to almost everywhere."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "$\\int|f_n|\\,d\\mu\\to0$.",
+        "accepted": false,
+        "review": "Fails for the constants 1/n on an infinite space."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "$f_n\\to0$ uniformly.",
+        "accepted": false,
+        "review": "Each function may be large on a small nonempty set."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "$f_n\\to0$ almost everywhere.",
+        "accepted": true,
+        "review": "Almost every point is in finitely many exceptional sets."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Finite and numerical checks support the recorded argument; they do not prove limit theorems or statements over all laws.",
+    "sources": [
+      "Explicit derivation in this record; executable checks in scripts/verify-stage3b-code.ts"
+    ],
+    "assumptionsChecked": "Measurable real functions; countable subadditivity; no finiteness of the total mass.",
+    "objectiveIds": [
+      "lo-convergence-in-measure"
+    ],
+    "familyId": "s3b-measure-summable-exceptional-sets",
+    "knowledgeIds": [
+      "result-convergence-in-measure"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "s3b-measure-generator-without-intersections",
+    "difficultyRationale": "Requires checking agreement, generation and the missing hypothesis.",
+    "verificationBasis": "Both measures give each set in $\\mathcal C$ probability $1/2$, but $P(\\{2\\})=1/4$ and $Q(\\{2\\})=0$. The set $\\{2\\}=\\{1,2\\}\\cap\\{2,3\\}$ is missing from $\\mathcal C$, so $\\mathcal C$ is not a pi-system. The uniqueness theorem for probability measures needs a generating class closed under finite intersections.",
+    "overlapReview": "measure-017 recalls the generation condition; this one shows why closure under intersections is needed.",
+    "objectiveReview": "Directly assesses: lo-measure-theory-probability-measures. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. References: thm-pi-lambda; the full derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3b-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "$P$ and $Q$ differ on $\\mathcal C$.",
+        "accepted": false,
+        "review": "Both give 1/2 to each set."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "Agreement on $\\mathcal C$ forces $P=Q$.",
+        "accepted": false,
+        "review": "The measures differ on {2}."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "Agreement on a generating class that is not closed under intersections need not force $P=Q$.",
+        "accepted": true,
+        "review": "The intersection {2} separates them and is not in the class."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "Two probability measures agreeing on a pi-system generating all subsets can still differ.",
+        "accepted": false,
+        "review": "This would contradict the uniqueness theorem."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Finite and numerical checks support the recorded argument; they do not prove limit theorems or statements over all laws.",
+    "sources": [
+      "Explicit derivation in this record; executable checks in scripts/verify-stage3b-code.ts"
+    ],
+    "assumptionsChecked": "Finite sample space; all subsets are measurable.",
+    "objectiveIds": [
+      "lo-measure-theory-probability-measures"
+    ],
+    "familyId": "s3b-measure-generator-without-intersections",
+    "knowledgeIds": [
+      "thm-pi-lambda"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "s3b-measure-distribution-function-jumps",
+    "difficultyRationale": "Requires careful left limits at two endpoints.",
+    "verificationBasis": "An atom equals a jump: $P(\\{0\\})=F(0)-F(0-)=\\frac14$ and $P(\\{1\\})=F(1)-F(1-)=1-\\frac12=\\frac12$. The open interval has $F(1-)-F(0)=\\frac12-\\frac14=\\frac14$. The masses sum to one. Using $F(1)-F(0)=\\frac34$ for the open interval wrongly includes the atom at 1.",
+    "overlapReview": "Existing items identify a law as a pushforward; none reads atoms from a distribution function.",
+    "objectiveReview": "Directly assesses: lo-law-decomposition. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. References: result-distribution-function-law; the full derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3b-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "$1/4$, $1/4$, $1/2$",
+        "accepted": true,
+        "review": "Jumps 1/4 and 1/2 with 1/4 between them."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "$0$, $1/2$, $1/2$",
+        "accepted": false,
+        "review": "Ignores the jump at 0."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "$1/4$, $3/4$, $0$",
+        "accepted": false,
+        "review": "Places the atom at 1 in the open interval."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "$1/4$, $1/2$, $1/4$",
+        "accepted": false,
+        "review": "Uses F(1-) as the interval mass without subtracting F(0)."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Finite and numerical checks support the recorded argument; they do not prove limit theorems or statements over all laws.",
+    "sources": [
+      "Explicit derivation in this record; executable checks in scripts/verify-stage3b-code.ts"
+    ],
+    "assumptionsChecked": "F is right-continuous, increasing and has limits 0 and 1.",
+    "objectiveIds": [
+      "lo-law-decomposition"
+    ],
+    "familyId": "s3b-measure-distribution-function-jumps",
+    "knowledgeIds": [
+      "result-distribution-function-law"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "s3b-measure-singular-continuous-law",
+    "difficultyRationale": "Requires two different covering arguments and a third category beyond atomic and absolutely continuous laws.",
+    "verificationBasis": "Ternary expansions using only the digits 0 and 2 are unique, so $X=x$ requires one particular bit sequence, whose first $n$ bits have probability $2^{-n}\\to0$. Hence there are no atoms. After $n$ digits $X$ lies in one of $2^n$ intervals of length $3^{-n}$, with total length $(2/3)^n\\to0$, so $X$ lies in a null set almost surely. The law is singular to Lebesgue measure, although its distribution function is continuous.",
+    "overlapReview": "Existing singularity examples use atoms; this law is singular without atoms.",
+    "objectiveReview": "Directly assesses: lo-law-decomposition. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. References: result-singular-continuous-law, def-absolute-continuity-measures; the full derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3b-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "It has a density with respect to Lebesgue measure.",
+        "accepted": false,
+        "review": "A null set carries all of its mass."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "It is purely atomic.",
+        "accepted": false,
+        "review": "Every point has probability zero."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "It has no atoms and a density on part of $[0,1]$.",
+        "accepted": false,
+        "review": "No part of the law has a density."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "It has no atoms, yet it is carried by a Lebesgue-null set.",
+        "accepted": true,
+        "review": "Atom bounds 2^(-n) and covers of length (2/3)^n both vanish."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Finite and numerical checks support the recorded argument; they do not prove limit theorems or statements over all laws.",
+    "sources": [
+      "Explicit derivation in this record; executable checks in scripts/verify-stage3b-code.ts"
+    ],
+    "assumptionsChecked": "Independent fair bits; digits 0 and 2 give unique ternary expansions.",
+    "objectiveIds": [
+      "lo-law-decomposition"
+    ],
+    "familyId": "s3b-measure-singular-continuous-law",
+    "knowledgeIds": [
+      "result-singular-continuous-law",
+      "def-absolute-continuity-measures"
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "s3b-measure-diagonal-joint-law",
+    "difficultyRationale": "Requires finding a carrying set and computing its product measure.",
+    "verificationBasis": "The law gives mass one to the diagonal $D=\\{(x,x)\\}$. Every vertical section of $D$ is a single point, so Tonelli gives $\\lambda^2(D)=0$. Thus the law is singular to $\\lambda^2$. It has no atoms, since $P(X=x)=0$ for each $x$. Marginal densities do not guarantee a joint density.",
+    "overlapReview": "The fair-bit coupling item varies a discrete joint law; this one shows failure of absolute continuity for a continuous pair.",
+    "objectiveReview": "Directly assesses: lo-law-decomposition, lo-measure-theory-product-measures. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. References: def-absolute-continuity-measures, thm-tonelli; the full derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3b-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "It equals $\\lambda^2$, because both marginals are uniform.",
+        "accepted": false,
+        "review": "The product law would make the coordinates independent."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "It is singular to $\\lambda^2$, although both marginals have densities.",
+        "accepted": true,
+        "review": "Mass one on a set of zero area."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "It is absolutely continuous, with density 1 on the diagonal.",
+        "accepted": false,
+        "review": "A density on a null set integrates to zero."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "It has an atom at each diagonal point.",
+        "accepted": false,
+        "review": "Single values of X have probability zero."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Finite and numerical checks support the recorded argument; they do not prove limit theorems or statements over all laws.",
+    "sources": [
+      "Explicit derivation in this record; executable checks in scripts/verify-stage3b-code.ts"
+    ],
+    "assumptionsChecked": "Exact equality of the two coordinates; Borel sets on the unit square.",
+    "objectiveIds": [
+      "lo-law-decomposition",
+      "lo-measure-theory-product-measures"
+    ],
+    "familyId": "s3b-measure-diagonal-joint-law",
+    "knowledgeIds": [
+      "def-absolute-continuity-measures",
+      "thm-tonelli"
+    ],
+    "difficulty": "medium"
   }
 ]

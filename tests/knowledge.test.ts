@@ -7,11 +7,11 @@ import { validateMultipleChoiceBank } from '../src/features/quick-practice/data/
 import { defaultReferenceFilters, filterKnowledge, referenceSubcategories } from '../src/features/reference/filtering.ts';
 
 test('reference bank and question links validate together, including all six types', () => {
-  assert.equal(knowledge.length, 264);
-  assert.equal(questions.length, 525);
+  assert.equal(knowledge.length, 276);
+  assert.equal(questions.length, 545);
   validateKnowledgeBank(knowledge);
   validateMultipleChoiceBank(questions);
-  assert.equal(questions.filter(q => q.knowledgeIds?.length).length, 488);
+  assert.equal(questions.filter(q => q.knowledgeIds?.length).length, 508);
   for (const type of knowledgeTypes) assert.ok(knowledge.some(k => k.type === type));
   for (const entry of knowledge) {
     for (const text of [entry.name, entry.statement, entry.assumptions, entry.conclusion, entry.intuition, entry.notation]) {
