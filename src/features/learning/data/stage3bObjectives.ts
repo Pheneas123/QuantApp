@@ -119,5 +119,70 @@ export const stage3bObjectives = [
       "result-singular-continuous-law"
     ],
     "prerequisiteIds": []
+  },
+  {
+    "id": "lo-random-walk-ruin-maximum",
+    "category": "Stochastic Processes",
+    "subcategories": [
+      "Random walks"
+    ],
+    "description": "Compute exit probabilities, expected durations and maxima of simple random walks.",
+    "knowledgeIds": [
+      "result-gambler-ruin",
+      "result-walk-reflection"
+    ],
+    "prerequisiteIds": []
+  },
+  {
+    "id": "lo-brownian-scaling-exit",
+    "category": "Stochastic Processes",
+    "subcategories": [
+      "Brownian motion"
+    ],
+    "description": "Use Brownian scaling and stopped martingales to analyse hitting and exit times.",
+    "knowledgeIds": [
+      "result-brownian-scaling",
+      "result-brownian-exit"
+    ],
+    "prerequisiteIds": []
+  },
+  {
+    "id": "lo-gaussian-process-conditioning",
+    "category": "Stochastic Processes",
+    "subcategories": [
+      "Gaussian processes",
+      "Brownian motion"
+    ],
+    "description": "Condition Gaussian processes on observed values and verify independence through covariance.",
+    "knowledgeIds": [
+      "result-brownian-bridge",
+      "result-gaussian-process-regression"
+    ],
+    "prerequisiteIds": []
+  },
+  {
+    "id": "lo-birth-death-hitting",
+    "category": "Stochastic Processes",
+    "subcategories": [
+      "Birth-death processes"
+    ],
+    "description": "Find expected descent times and extinction probabilities with first-jump equations.",
+    "knowledgeIds": [
+      "result-birth-death-hitting"
+    ],
+    "prerequisiteIds": []
+  },
+  {
+    "id": "lo-poisson-superposition-inspection",
+    "category": "Stochastic Processes",
+    "subcategories": [
+      "Poisson processes"
+    ],
+    "description": "Merge Poisson processes and analyse event order and gaps around a fixed time.",
+    "knowledgeIds": [
+      "result-poisson-superposition",
+      "result-poisson-inspection"
+    ],
+    "prerequisiteIds": []
   }
 ] satisfies LearningObjective[];

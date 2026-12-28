@@ -21,7 +21,7 @@ const question = (id: string) => {
 test('Finance has ten topics with educational explanations and valid mathematics', () => {
   validateMultipleChoiceBank(finance);
   assert.equal(finance.length, 100);
-  assert.equal(questions.filter(q => !['Finance', 'Programming', 'Machine Learning'].includes(q.category)).length, 335);
+  assert.equal(questions.filter(q => !['Finance', 'Programming', 'Machine Learning'].includes(q.category)).length, 355);
   assert.deepEqual(availableSubcategories(questions, 'Finance'), [...curriculum.Finance]);
   for (const subcategory of curriculum.Finance) {
     const topic = finance.filter(q => q.subcategory === subcategory);
