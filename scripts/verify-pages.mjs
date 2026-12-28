@@ -52,7 +52,7 @@ try{
  const legacy={id:'legacy-pages',questionId:'prob-001',selectedAnswer:1,correct:true,at:'2026-10-01T12:00:00Z'};
  const seeded=[legacy,...questions.filter(q=>q.id!=='prob-001'&&q.id!=='calc-003').map(q=>({id:'seed-'+q.id,questionId:q.id,selectedAnswer:q.correctAnswer,correct:true,at:'2026-10-01T12:00:00Z'}))];
  await page.evaluate(attempts=>localStorage.setItem('quantapp.attempts.v1',JSON.stringify(attempts)),seeded);await page.reload();
- await button('Unseen Only').click();await button('Start').click();await button('Reveal next hint (0/2)').click();await button('Flag for later').click();await page.locator('.answer').first().click();await button('Submit').click();
+ await button('Unseen Only').click();await button(/^Start( \d+ questions?)?$/).click();await button('Reveal next hint (0/2)').click();await button('Flag for later').click();await page.locator('.answer').first().click();await button('Submit').click();
  assert.equal((await records(keys.schedules)).length,1);await home(await snapshot(),'icon');
  assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('quantapp.attempts.v1'))[0]),legacy);
 

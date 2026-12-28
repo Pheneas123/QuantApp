@@ -22,7 +22,7 @@ try {
   await page.getByRole('button',{name:'Easy',exact:true}).click();
   const history=()=>page.evaluate(key=>JSON.parse(localStorage.getItem(key)),key);
   for(const [i,result] of ['correct','incorrect','unsure'].entries()){
-    await page.getByRole('button',{name:'Start',exact:true}).click();
+    await page.getByRole('button',{name: /^Start( \d+ questions?)?$/}).click();
     assert.equal(await page.locator('.explanation').count(),0);
     if(result==='unsure'){
       // U must ignore text input and repeated keys.
@@ -60,7 +60,7 @@ try {
   assert.deepEqual((await history()).slice(0,2),legacy);
   await page.getByRole('group',{name:'Mode',exact:true}).getByRole('button',{name:'Review Unsure'}).click();
   await page.getByText('1 available · session: 1',{exact:true}).waitFor();
-  await page.getByRole('button',{name:'Start',exact:true}).click();
+  await page.getByRole('button',{name: /^Start( \d+ questions?)?$/}).click();
   await page.getByRole('button',{name:'Not sure',exact:true}).click();
   assert.equal((await history()).length,6);
   await page.getByRole('button',{name:'Next',exact:true}).click();

@@ -17,7 +17,7 @@ try {
   await page.goto(server.resolvedUrls.local[0]);
   const mode = page.getByRole('group', { name: 'Mode', exact: true });
   const session = page.getByRole('group', { name: 'Session', exact: true });
-  const start = page.getByRole('button', { name: 'Start', exact: true });
+  const start = page.getByRole('button', { name: /^Start( \d+ questions?)?$/ });
   const subcategory = page.getByRole('combobox', { name: 'Subcategory' });
   assert.equal(await subcategory.count(), 0);
   assert.equal(await session.getByRole('button', { name: '25', exact: true }).getAttribute('aria-pressed'), 'true');

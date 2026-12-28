@@ -21,7 +21,7 @@ try {
   const legacy = { id: 'legacy-before-stage1', questionId: 'prob-001', at: '2026-10-01T12:00:00Z', selectedAnswer: 1, correct: true };
   const history = () => page.evaluate(key => JSON.parse(localStorage.getItem(key)), STORAGE_KEY);
   const topic = page.getByRole('combobox', { name: 'Subcategory', exact: true });
-  const start = page.getByRole('button', { name: 'Start', exact: true });
+  const start = page.getByRole('button', { name: /^Start( \d+ questions?)?$/ });
   const mode = page.getByRole('group', { name: 'Mode', exact: true });
   const count = category => questions.filter(q => q.category === category).length;
   const choose = category => page.getByRole('button', { name: `${category} ${count(category)} questions`, exact: true }).click();

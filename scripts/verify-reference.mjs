@@ -19,7 +19,7 @@ try {
   const nav = page.getByRole('navigation', { name: 'Main navigation' });
   await page.getByRole('button', { name: `Stochastic Calculus ${questions.filter(q => q.category === 'Stochastic Calculus').length} questions`, exact: true }).click();
   await page.getByLabel('Subcategory', { exact: true }).selectOption('Quadratic variation');
-  await page.getByRole('button', { name: 'Start', exact: true }).click();
+  await page.getByRole('button', { name: /^Start( \d+ questions?)?$/ }).click();
   assert.equal(await nav.getByRole('button', { name: 'Reference' }).isDisabled(), true);
   assert.equal(await page.getByRole('region', { name: 'Related concepts' }).count(), 0);
   const answers = await page.locator('.answer').allTextContents();

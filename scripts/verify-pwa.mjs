@@ -94,7 +94,7 @@ try {
   await page.reload();
   await page.waitForFunction(() => !!navigator.serviceWorker.controller);
   await page.getByRole('button', { name: `All Questions ${questions.length} questions` }).waitFor();
-  await page.getByRole('button', { name: 'Start', exact: true }).click();
+  await page.getByRole('button', { name: /^Start( \d+ questions?)?$/ }).click();
   await submitOne(page);
   const saved = await readAttempts(page);
   assert.equal(saved.length, 1);
@@ -123,7 +123,7 @@ try {
   // Keep the font test deterministic: some new Easy prompts use plain mathematical prose.
   await page.getByRole('combobox', { name: 'Subcategory', exact: true }).selectOption('Brownian motion properties');
   await page.getByRole('button', { name: 'Easy', exact: true }).click();
-  await page.getByRole('button', { name: 'Start', exact: true }).click();
+  await page.getByRole('button', { name: /^Start( \d+ questions?)?$/ }).click();
   await page.locator('.question .katex').first().waitFor();
   await page.evaluate(async () => { await document.fonts.ready; });
   assert.equal(await page.locator('.katex-error').count(), 0);
@@ -145,7 +145,7 @@ try {
   await listen(port);
   await context.setOffline(false);
   await page.goto(origin);
-  await page.getByRole('button', { name: 'Start', exact: true }).click();
+  await page.getByRole('button', { name: /^Start( \d+ questions?)?$/ }).click();
   const beforeUpdate = await readAttempts(page);
   // Simulate a second deployment in the temporary copy only. Keep the real built SW
   // and its lifecycle options; change the cached HTML revision and a test-only marker.
@@ -178,7 +178,7 @@ try {
   assert.deepEqual(await readAttempts(page), beforeUpdate);
   await context.setOffline(false);
   await page.reload();
-  await page.getByRole('button', { name: 'Start', exact: true }).click();
+  await page.getByRole('button', { name: /^Start( \d+ questions?)?$/ }).click();
   await submitOne(page);
   assert.equal((await readAttempts(page)).length, 3);
   assert.deepEqual(errors, []);

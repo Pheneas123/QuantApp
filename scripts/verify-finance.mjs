@@ -23,7 +23,7 @@ try {
   const topic = page.getByRole('combobox', { name: 'Subcategory' });
   const session = page.getByRole('group', { name: 'Session', exact: true });
   const mode = page.getByRole('group', { name: 'Mode', exact: true });
-  const start = page.getByRole('button', { name: 'Start', exact: true });
+  const start = page.getByRole('button', { name: /^Start( \d+ questions?)?$/ });
   const history = () => page.evaluate(key => JSON.parse(localStorage.getItem(key)), STORAGE_KEY);
   await chooseFinance();
   assert.deepEqual(await topic.locator('option').allTextContents(), ['All subcategories', ...curriculum.Finance]);

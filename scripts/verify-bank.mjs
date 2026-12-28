@@ -17,18 +17,23 @@ try {
     copy.querySelectorAll('.katex, code').forEach(rendered => rendered.remove());
     return /[$`\\]/.test(copy.textContent) ? [copy.textContent.slice(0, 120)] : [];
   }));
+  // Mobile emulation widens innerWidth to fit overflowing content, so compare with the real width.
+  const tooWide = width => page.evaluate(width => document.documentElement.scrollWidth > width+1, width);
   page.on('pageerror', error => errors.push(error.message));
   await page.goto(server.resolvedUrls.local[0]);
   await page.getByRole('group', { name: 'Session', exact: true }).getByRole('button', { name: 'All', exact: true }).click();
-  await page.getByRole('button', { name: 'Start', exact: true }).click();
+  await page.getByRole('button', { name: /^Start( \d+ questions?)?$/ }).click();
   for (let n=0;n<questions.length;n++) {
     for (const width of [390,320]) {
       await page.setViewportSize({ width, height: 844 });
-      if (await page.evaluate(() => document.documentElement.scrollWidth > innerWidth+1)) overflow.push({ n, width, phase: 'selection' });
+      if (await tooWide(width)) overflow.push({ n, width, phase: 'selection' });
     }
     await page.locator('.answer').first().click();
     await page.getByRole('button', { name: 'Submit', exact: true }).click();
-    if (await page.evaluate(() => document.documentElement.scrollWidth > innerWidth+1)) overflow.push({ n, width:320, phase:'feedback' });
+    for (const width of [390,320]) {
+      await page.setViewportSize({ width, height: 844 });
+      if (await tooWide(width)) overflow.push({ n, width, phase: 'feedback' });
+    }
     rawMarkup.push(...await visibleMarkup());
     assert.equal(await page.locator('.katex-error').count(), 0);
     try { await page.getByRole('button', { name: 'Next', exact: true }).click(); } catch (error) {
