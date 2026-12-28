@@ -490,5 +490,126 @@ export const stage3bMappings: Record<string, ItemMapping> = {
       "lo-stochastic-processes-continuous-time-markov-chains"
     ],
     "familyId": "s3b-process-time-versus-visits"
+  },
+  "s3b-calc-conditional-square": {
+    "objectiveIds": [
+      "lo-stochastic-calculus-brownian-motion-properties"
+    ],
+    "familyId": "s3b-calc-conditional-square"
+  },
+  "s3b-calc-conditional-exponential": {
+    "objectiveIds": [
+      "lo-stochastic-calculus-brownian-motion-properties"
+    ],
+    "familyId": "s3b-calc-conditional-exponential"
+  },
+  "s3b-calc-square-root-drift-nonuniqueness": {
+    "objectiveIds": [
+      "lo-sde-uniqueness-beyond-lipschitz"
+    ],
+    "familyId": "s3b-calc-square-root-drift-nonuniqueness"
+  },
+  "s3b-calc-square-root-diffusion-uniqueness": {
+    "objectiveIds": [
+      "lo-sde-uniqueness-beyond-lipschitz"
+    ],
+    "familyId": "s3b-calc-square-root-diffusion-uniqueness"
+  },
+  "s3b-calc-represent-squared-terminal": {
+    "objectiveIds": [
+      "lo-stochastic-calculus-martingale-representation"
+    ],
+    "familyId": "s3b-calc-represent-squared-terminal"
+  },
+  "s3b-calc-representation-needs-filtration": {
+    "objectiveIds": [
+      "lo-stochastic-calculus-martingale-representation"
+    ],
+    "familyId": "s3b-calc-representation-needs-filtration"
+  },
+  "s3b-calc-discounted-quadratic-payoff": {
+    "objectiveIds": [
+      "lo-stochastic-calculus-feynman-kac"
+    ],
+    "familyId": "s3b-calc-discounted-quadratic-payoff"
+  },
+  "s3b-calc-running-cost": {
+    "objectiveIds": [
+      "lo-stochastic-calculus-feynman-kac"
+    ],
+    "familyId": "s3b-calc-running-cost"
+  },
+  "s3b-calc-drifted-exit-probability": {
+    "objectiveIds": [
+      "lo-generator-applications"
+    ],
+    "familyId": "s3b-calc-drifted-exit-probability"
+  },
+  "s3b-calc-read-coefficients": {
+    "objectiveIds": [
+      "lo-stochastic-calculus-infinitesimal-generators"
+    ],
+    "familyId": "s3b-calc-read-coefficients"
+  },
+  "s3b-calc-quartic-potential-density": {
+    "objectiveIds": [
+      "lo-kolmogorov-solutions"
+    ],
+    "familyId": "s3b-calc-quartic-potential-density"
+  },
+  "s3b-calc-backward-in-starting-point": {
+    "objectiveIds": [
+      "lo-kolmogorov-solutions"
+    ],
+    "familyId": "s3b-calc-backward-in-starting-point"
+  },
+  "s3b-calc-coefficients-from-martingales": {
+    "objectiveIds": [
+      "lo-stochastic-calculus-martingale-problems"
+    ],
+    "familyId": "s3b-calc-coefficients-from-martingales"
+  },
+  "s3b-calc-volatility-survives-measure-change": {
+    "objectiveIds": [
+      "lo-stochastic-calculus-girsanov-theorem"
+    ],
+    "familyId": "s3b-calc-volatility-survives-measure-change"
+  },
+  "s3b-calc-tilted-second-moment": {
+    "objectiveIds": [
+      "lo-stochastic-calculus-girsanov-theorem"
+    ],
+    "familyId": "s3b-calc-tilted-second-moment"
+  },
+  "s3b-calc-strict-local-martingale": {
+    "objectiveIds": [
+      "lo-stochastic-calculus-local-martingales"
+    ],
+    "familyId": "s3b-calc-strict-local-martingale"
+  },
+  "s3b-calc-maximum-of-gaussian-martingale": {
+    "objectiveIds": [
+      "lo-stochastic-calculus-continuous-martingales"
+    ],
+    "familyId": "s3b-calc-maximum-of-gaussian-martingale"
+  },
+  "s3b-calc-absolute-value-decomposition": {
+    "objectiveIds": [
+      "lo-stochastic-calculus-semimartingales"
+    ],
+    "familyId": "s3b-calc-absolute-value-decomposition"
+  },
+  "s3b-calc-affine-sde-second-moment": {
+    "objectiveIds": [
+      "lo-stochastic-calculus-stochastic-differential-equations",
+      "lo-ito-transform"
+    ],
+    "familyId": "s3b-calc-affine-sde-second-moment"
+  },
+  "s3b-calc-skewed-ito-integral": {
+    "objectiveIds": [
+      "lo-stochastic-calculus-ito-integral"
+    ],
+    "familyId": "s3b-calc-skewed-ito-integral"
   }
 };

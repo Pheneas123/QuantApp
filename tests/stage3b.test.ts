@@ -16,20 +16,20 @@ const baseline = JSON.parse(readFileSync('tests/fixtures/stage3b-baseline.json',
 const ledger = JSON.parse(readFileSync('tests/fixtures/stage3b-review-ledger.json','utf8'));
 const hash=(value:unknown)=>createHash('sha256').update(JSON.stringify(value)).digest('hex');
 test('Stage 3B preserves every complete baseline record and mapping, including all 485 MCQs',()=>{
- assert.equal(stage3bQuestions.length,80);assert.equal(questions.length,565);
- assert.deepEqual(categories.map(c=>questions.filter(q=>q.category===c).length),[75,75,75,75,55,100,55,55]);
- assert.deepEqual(categories.map(c=>stage3bQuestions.filter(q=>q.category===c).length),[20,20,20,20,0,0,0,0]);
+ assert.equal(stage3bQuestions.length,100);assert.equal(questions.length,585);
+ assert.deepEqual(categories.map(c=>questions.filter(q=>q.category===c).length),[75,75,75,75,75,100,55,55]);
+ assert.deepEqual(categories.map(c=>stage3bQuestions.filter(q=>q.category===c).length),[20,20,20,20,20,0,0,0]);
  assert.equal(Object.keys(baseline.questions).length,485);
  for(const [key,records] of Object.entries({questions,knowledge,objectives,guidedProblems,writtenProblems})) {
   for(const [id,expected] of Object.entries(baseline[key]))assert.equal(hash(records.find(r=>r.id===id)),expected,key+'/'+id);
  }
  for(const [id,expected]of Object.entries(baseline.mappings))assert.equal(hash(quickMappings[id]),expected,id);
- assert.equal(guidedProblems.length,6);assert.equal(writtenProblems.length,6);assert.equal(objectives.length,122);
+ assert.equal(guidedProblems.length,6);assert.equal(writtenProblems.length,6);assert.equal(objectives.length,125);
  assert.equal(Object.keys(baseline.objectives).length,108);
- assert.equal(Object.keys(baseline.knowledge).length,244);assert.equal(knowledge.length,290);
+ assert.equal(Object.keys(baseline.knowledge).length,244);assert.equal(knowledge.length,300);
 });
 test('every Stage 3B item has all-choice evidence, reviewed assembled mappings, usable references and valid TeX',()=>{
- assert.equal(ledger.length,80);assert.equal(new Set(ledger.map((r:{id:string})=>r.id)).size,80);
+ assert.equal(ledger.length,100);assert.equal(new Set(ledger.map((r:{id:string})=>r.id)).size,100);
  for(const q of stage3bQuestions){
   assert.equal(new Set(q.answers.map(choiceIdentity)).size,4,q.id);
   const assembled=questions.find(item=>item.id===q.id)!;assert.deepEqual(assembled.objectiveIds,q.objectiveIds,q.id);
@@ -48,7 +48,7 @@ test('every Stage 3B item has all-choice evidence, reviewed assembled mappings, 
   }
  }
 });
-test('all 80 new identities retain shuffled canonical grading, legacy attempts and assisted review provenance',()=>{
+test('all 100 new identities retain shuffled canonical grading, legacy attempts and assisted review provenance',()=>{
  const legacy={id:'legacy',questionId:'prob-001',correct:true,selectedAnswer:1,at:'2026-10-01T12:00:00Z'};
  for(const item of stage3bQuestions)for(const random of [()=>0,()=>.3,()=>.99]){
   const state=beginQuickPractice([item],random);

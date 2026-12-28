@@ -184,5 +184,42 @@ export const stage3bObjectives = [
       "result-poisson-inspection"
     ],
     "prerequisiteIds": []
+  },
+  {
+    "id": "lo-sde-uniqueness-beyond-lipschitz",
+    "category": "Stochastic Calculus",
+    "subcategories": [
+      "Existence and uniqueness"
+    ],
+    "description": "Decide uniqueness of one-dimensional equations when the Lipschitz condition fails.",
+    "knowledgeIds": [
+      "result-sde-lipschitz-failure"
+    ],
+    "prerequisiteIds": []
+  },
+  {
+    "id": "lo-generator-applications",
+    "category": "Stochastic Calculus",
+    "subcategories": [
+      "Infinitesimal generators"
+    ],
+    "description": "Use functions annihilated by a generator to compute exit probabilities.",
+    "knowledgeIds": [
+      "result-scale-function"
+    ],
+    "prerequisiteIds": []
+  },
+  {
+    "id": "lo-kolmogorov-solutions",
+    "category": "Stochastic Calculus",
+    "subcategories": [
+      "Kolmogorov equations"
+    ],
+    "description": "Solve simple stationary forward equations and verify backward-equation solutions.",
+    "knowledgeIds": [
+      "result-stationary-density",
+      "result-backward-equation"
+    ],
+    "prerequisiteIds": []
   }
 ] satisfies LearningObjective[];
