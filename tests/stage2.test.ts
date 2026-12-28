@@ -32,10 +32,10 @@ function numerical(slug: string, expected: number) {
  assert.deepEqual(item.answers.flatMap((a, i) => Math.abs(value(a) - expected) < 1e-10 ? [i] : []), [item.correctAnswer], slug);
 }
 test('Stage 2 exact allocation and full original content preservation', () => {
- assert.equal(stage2Questions.length, 120); assert.equal(questions.length, 605);
- assert.deepEqual(categories.map(c => questions.filter(q => q.category === c).length), [75,75,75,75,75,100,75,55]);
+ assert.equal(stage2Questions.length, 120); assert.equal(questions.length, 625);
+ assert.deepEqual(categories.map(c => questions.filter(q => q.category === c).length), [75,75,75,75,75,100,75,75]);
  assert.deepEqual(categories.map(c => stage2Questions.filter(q => q.category === c).length), [13,22,16,6,13,0,25,25]);
- assert.equal(new Set(questions.map(q => q.id)).size, 605);
+ assert.equal(new Set(questions.map(q => q.id)).size, 625);
  for (const [key, records] of Object.entries({questions, knowledge, objectives, guidedProblems, writtenProblems})) {
   for (const [id, expected] of Object.entries(baseline[key])) assert.equal(hash(withoutStudyAids(records.find(r => r.id === id))), expected, `${key}/${id}: original full record`);
  }

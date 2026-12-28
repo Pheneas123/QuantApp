@@ -731,5 +731,125 @@ export const stage3bMappings: Record<string, ItemMapping> = {
       "lo-numerical-error-control"
     ],
     "familyId": "s3b-prog-one-minus-cosine"
+  },
+  "s3b-ml-bias-variance-total": {
+    "objectiveIds": [
+      "lo-bias-variance-validation"
+    ],
+    "familyId": "s3b-ml-bias-variance-total"
+  },
+  "s3b-ml-nested-cv-fit-count": {
+    "objectiveIds": [
+      "lo-bias-variance-validation"
+    ],
+    "familyId": "s3b-ml-nested-cv-fit-count"
+  },
+  "s3b-ml-separable-logistic-regression": {
+    "objectiveIds": [
+      "lo-classifier-fitting-splits"
+    ],
+    "familyId": "s3b-ml-separable-logistic-regression"
+  },
+  "s3b-ml-gini-split-gain": {
+    "objectiveIds": [
+      "lo-classifier-fitting-splits"
+    ],
+    "familyId": "s3b-ml-gini-split-gain"
+  },
+  "s3b-ml-explained-variance-share": {
+    "objectiveIds": [
+      "lo-latent-structure-diagnostics"
+    ],
+    "familyId": "s3b-ml-explained-variance-share"
+  },
+  "s3b-ml-mixture-responsibility": {
+    "objectiveIds": [
+      "lo-latent-structure-diagnostics"
+    ],
+    "familyId": "s3b-ml-mixture-responsibility"
+  },
+  "s3b-ml-gradient-norm-clipping": {
+    "objectiveIds": [
+      "lo-update-modifications"
+    ],
+    "familyId": "s3b-ml-gradient-norm-clipping"
+  },
+  "s3b-ml-proximal-l1-step": {
+    "objectiveIds": [
+      "lo-update-modifications"
+    ],
+    "familyId": "s3b-ml-proximal-l1-step"
+  },
+  "s3b-ml-attention-score-scaling": {
+    "objectiveIds": [
+      "lo-network-signal-symmetry"
+    ],
+    "familyId": "s3b-ml-attention-score-scaling"
+  },
+  "s3b-ml-identical-hidden-units": {
+    "objectiveIds": [
+      "lo-network-signal-symmetry"
+    ],
+    "familyId": "s3b-ml-identical-hidden-units"
+  },
+  "s3b-ml-two-step-return": {
+    "objectiveIds": [
+      "lo-returns-and-iteration"
+    ],
+    "familyId": "s3b-ml-two-step-return"
+  },
+  "s3b-ml-value-iteration-error-bound": {
+    "objectiveIds": [
+      "lo-returns-and-iteration"
+    ],
+    "familyId": "s3b-ml-value-iteration-error-bound"
+  },
+  "s3b-ml-kl-direction-bimodal": {
+    "objectiveIds": [
+      "lo-bayesian-model-tools"
+    ],
+    "familyId": "s3b-ml-kl-direction-bimodal"
+  },
+  "s3b-ml-coin-bayes-factor": {
+    "objectiveIds": [
+      "lo-bayesian-model-tools"
+    ],
+    "familyId": "s3b-ml-coin-bayes-factor"
+  },
+  "s3b-ml-backpropagation-through-time": {
+    "objectiveIds": [
+      "lo-recurrent-and-state-space"
+    ],
+    "familyId": "s3b-ml-backpropagation-through-time"
+  },
+  "s3b-ml-scalar-kalman-update": {
+    "objectiveIds": [
+      "lo-recurrent-and-state-space"
+    ],
+    "familyId": "s3b-ml-scalar-kalman-update"
+  },
+  "s3b-ml-brier-calibration": {
+    "objectiveIds": [
+      "lo-probability-forecast-evaluation"
+    ],
+    "familyId": "s3b-ml-brier-calibration"
+  },
+  "s3b-ml-precision-under-prevalence": {
+    "objectiveIds": [
+      "lo-probability-forecast-evaluation"
+    ],
+    "familyId": "s3b-ml-precision-under-prevalence"
+  },
+  "s3b-ml-target-encoding-leak": {
+    "objectiveIds": [
+      "lo-deployment-decisions"
+    ],
+    "familyId": "s3b-ml-target-encoding-leak"
+  },
+  "s3b-ml-cost-sensitive-threshold": {
+    "objectiveIds": [
+      "lo-deployment-decisions"
+    ],
+    "familyId": "s3b-ml-cost-sensitive-threshold"
   }
 };

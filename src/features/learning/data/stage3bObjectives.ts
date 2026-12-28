@@ -336,5 +336,135 @@ export const stage3bObjectives = [
       "prog-cancellation-identities"
     ],
     "prerequisiteIds": []
+  },
+  {
+    "id": "lo-bias-variance-validation",
+    "category": "Machine Learning",
+    "subcategories": [
+      "Machine learning foundations"
+    ],
+    "description": "Decompose squared prediction error and plan nested cross-validation.",
+    "knowledgeIds": [
+      "result-prediction-error",
+      "result-nested-cv"
+    ],
+    "prerequisiteIds": []
+  },
+  {
+    "id": "lo-classifier-fitting-splits",
+    "category": "Machine Learning",
+    "subcategories": [
+      "Supervised learning"
+    ],
+    "description": "Analyse logistic fits on separable data and compute tree split gains.",
+    "knowledgeIds": [
+      "result-separable-logistic",
+      "result-gini-gain"
+    ],
+    "prerequisiteIds": []
+  },
+  {
+    "id": "lo-latent-structure-diagnostics",
+    "category": "Machine Learning",
+    "subcategories": [
+      "Unsupervised learning"
+    ],
+    "description": "Compute retained variance and mixture responsibilities.",
+    "knowledgeIds": [
+      "result-pca-explained-variance",
+      "result-gaussian-mixture-em"
+    ],
+    "prerequisiteIds": []
+  },
+  {
+    "id": "lo-update-modifications",
+    "category": "Machine Learning",
+    "subcategories": [
+      "Optimisation and training"
+    ],
+    "description": "Apply gradient clipping and proximal updates for an L1 penalty.",
+    "knowledgeIds": [
+      "result-gradient-clipping",
+      "result-soft-threshold"
+    ],
+    "prerequisiteIds": []
+  },
+  {
+    "id": "lo-network-signal-symmetry",
+    "category": "Machine Learning",
+    "subcategories": [
+      "Neural networks and deep learning"
+    ],
+    "description": "Analyse the scale of attention scores and the symmetry of hidden units.",
+    "knowledgeIds": [
+      "result-attention-scaling",
+      "result-hidden-unit-symmetry"
+    ],
+    "prerequisiteIds": []
+  },
+  {
+    "id": "lo-returns-and-iteration",
+    "category": "Machine Learning",
+    "subcategories": [
+      "Reinforcement learning"
+    ],
+    "description": "Calculate multi-step targets and bound the error of value iteration.",
+    "knowledgeIds": [
+      "result-n-step-return",
+      "result-value-iteration-contraction"
+    ],
+    "prerequisiteIds": []
+  },
+  {
+    "id": "lo-bayesian-model-tools",
+    "category": "Machine Learning",
+    "subcategories": [
+      "Probabilistic and Bayesian machine learning"
+    ],
+    "description": "Compare models by marginal likelihood and interpret the direction of KL divergence.",
+    "knowledgeIds": [
+      "result-kl-directions",
+      "result-bayes-factor"
+    ],
+    "prerequisiteIds": []
+  },
+  {
+    "id": "lo-recurrent-and-state-space",
+    "category": "Machine Learning",
+    "subcategories": [
+      "Time series and sequential machine learning"
+    ],
+    "description": "Differentiate through recurrent steps and update a scalar Kalman filter.",
+    "knowledgeIds": [
+      "result-bptt",
+      "result-kalman-scalar"
+    ],
+    "prerequisiteIds": []
+  },
+  {
+    "id": "lo-probability-forecast-evaluation",
+    "category": "Machine Learning",
+    "subcategories": [
+      "Evaluation and generalisation"
+    ],
+    "description": "Evaluate forecast probabilities and transfer precision between prevalences.",
+    "knowledgeIds": [
+      "result-brier-score",
+      "result-precision-prevalence"
+    ],
+    "prerequisiteIds": []
+  },
+  {
+    "id": "lo-deployment-decisions",
+    "category": "Machine Learning",
+    "subcategories": [
+      "Applied machine learning and implementation"
+    ],
+    "description": "Detect target-encoding leakage and choose decision thresholds from costs.",
+    "knowledgeIds": [
+      "result-target-encoding",
+      "result-cost-threshold"
+    ],
+    "prerequisiteIds": []
   }
 ] satisfies LearningObjective[];

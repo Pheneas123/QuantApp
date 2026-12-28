@@ -1,6 +1,6 @@
 # Learning content authoring
 
-QuantApp uses one taxonomy (`src/data/curriculum.ts`), one escaped prose/maths/code renderer (`MathText`) and three content contracts. Add content to data modules and explicit objective mappings; components and storage do not need changing for each exercise. Preserve stable IDs, canonical answers and existing progress. The current bank has 605 MCQs, six Guided Problems and six Written Problems.
+QuantApp uses one taxonomy (`src/data/curriculum.ts`), one escaped prose/maths/code renderer (`MathText`) and three content contracts. Add content to data modules and explicit objective mappings; components and storage do not need changing for each exercise. Preserve stable IDs, canonical answers and existing progress. The current bank has 625 MCQs, six Guided Problems and six Written Problems.
 
 Use British English, explicit mathematical/programming assumptions, plausible distractors and independently checked explanations. Keep language/API identifiers literal. Difficulty follows reasoning demand; specialised terminology does not make recognition Hard. New concepts need directly supporting Reference links.
 
