@@ -8,10 +8,10 @@ const sample = () => structuredClone(questions[0]);
 test('curriculum and fixtures cover every subject, difficulty and question type', () => {
   assert.equal(categories.length, 8);
   assert.deepEqual(categories.map(c => curriculum[c].length), [12, 9, 9, 12, 17, 10, 10, 10]);
-  assert.equal(questions.length, 565);
+  assert.equal(questions.length, 585);
   assert.doesNotThrow(() => validateMultipleChoiceBank(questions));
   for (const category of categories) {
-    assert.equal(questions.filter(q => q.category === category).length, [75, 75, 75, 75, 55, 100, 55, 55][categories.indexOf(category)]);
+    assert.equal(questions.filter(q => q.category === category).length, [75, 75, 75, 75, 75, 100, 55, 55][categories.indexOf(category)]);
     assert.ok(new Set(questions.filter(q => q.category === category).map(q => q.subcategory)).size >= 3);
     for (const difficulty of difficulties) {
       const selected = selectQuestions(questions, category, difficulty, false, []);

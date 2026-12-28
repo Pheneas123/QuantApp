@@ -23,7 +23,8 @@ try {
   const topic = page.getByRole('combobox', { name: 'Subcategory', exact: true });
   const start = page.getByRole('button', { name: 'Start', exact: true });
   const mode = page.getByRole('group', { name: 'Mode', exact: true });
-  const choose = category => page.getByRole('button', { name: `${category} 55 questions`, exact: true }).click();
+  const count = category => questions.filter(q => q.category === category).length;
+  const choose = category => page.getByRole('button', { name: `${category} ${count(category)} questions`, exact: true }).click();
   const seed = async excluded => {
     const attempts = [legacy, ...questions.filter(q => !excluded.includes(q.id)).map((q, i) => ({
       id: `seed-${i}`, questionId: q.id, at: '2026-10-02T12:00:00Z', selectedAnswer: 0, correct: true,
@@ -102,7 +103,7 @@ try {
     await page.getByRole('button', { name: 'Back to Home', exact: true }).click();
     assert.equal(await start.isDisabled(), true);
     await mode.getByRole('button', { name: 'Review Unsure', exact: true }).click();
-    await page.getByText('55 available · session: 55', { exact: true }).waitFor();
+    await page.getByText(`${count(category)} available · session: ${count(category)}`, { exact: true }).waitFor();
     await page.reload();
     assert.equal((await history()).length, seeded.length + additions.length);
   }
@@ -164,10 +165,10 @@ try {
   for (const category of ['Programming', 'Machine Learning']) {
     await choose(category);
     await mode.getByRole('button', { name: 'Unseen Only', exact: true }).click();
-    await page.getByText('55 available · session: 55', { exact: true }).waitFor();
+    await page.getByText(`${count(category)} available · session: ${count(category)}`, { exact: true }).waitFor();
   }
   assert.deepEqual(errors, []);
-  console.log('PASS: 60 topic/difficulty pools, all 110 Programming/ML questions/literal code at 320px and 390px, shuffled canonical grading, review/unseen, legacy history, reference return, reload, offline code/references and reset.');
+  console.log(`PASS: 60 topic/difficulty pools, all ${count('Programming') + count('Machine Learning')} Programming/ML questions/literal code at 320px and 390px, shuffled canonical grading, review/unseen, legacy history, reference return, reload, offline code/references and reset.`);
 } finally {
   await browser?.close();
   server.httpServer.closeAllConnections();

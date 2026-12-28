@@ -17,7 +17,7 @@ try {
   await page.reload();
   await page.getByRole('button', { name: 'Unseen Only', exact: true }).click();
   const nav = page.getByRole('navigation', { name: 'Main navigation' });
-  await page.getByRole('button', { name: 'Stochastic Calculus 55 questions', exact: true }).click();
+  await page.getByRole('button', { name: `Stochastic Calculus ${questions.filter(q => q.category === 'Stochastic Calculus').length} questions`, exact: true }).click();
   await page.getByLabel('Subcategory', { exact: true }).selectOption('Quadratic variation');
   await page.getByRole('button', { name: 'Start', exact: true }).click();
   assert.equal(await nav.getByRole('button', { name: 'Reference' }).isDisabled(), true);

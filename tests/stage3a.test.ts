@@ -22,17 +22,17 @@ const withoutStudyAids = (record: { id: string; category?: string } | undefined)
  return original;
 };
 test('Stage 3A preserves every complete baseline record and mapping, including all 450 MCQs',()=>{
- assert.equal(stage3aQuestions.length,35);assert.equal(questions.length,565);
- assert.deepEqual(categories.map(c=>questions.filter(q=>q.category===c).length),[75,75,75,75,55,100,55,55]);
+ assert.equal(stage3aQuestions.length,35);assert.equal(questions.length,585);
+ assert.deepEqual(categories.map(c=>questions.filter(q=>q.category===c).length),[75,75,75,75,75,100,55,55]);
  assert.deepEqual(categories.map(c=>stage3aQuestions.filter(q=>q.category===c).length),[5,5,5,5,5,0,5,5]);
  assert.equal(Object.keys(baseline.questions).length,450);
  for(const [key,records] of Object.entries({questions,knowledge,objectives,guidedProblems,writtenProblems})) {
   for(const [id,expected] of Object.entries(baseline[key]))assert.equal(hash(withoutStudyAids(records.find(r=>r.id===id))),expected,key+'/'+id);
  }
  for(const [id,expected]of Object.entries(baseline.mappings))assert.equal(hash(quickMappings[id]),expected,id);
- assert.equal(guidedProblems.length,6);assert.equal(writtenProblems.length,6);assert.equal(objectives.length,122);
+ assert.equal(guidedProblems.length,6);assert.equal(writtenProblems.length,6);assert.equal(objectives.length,125);
  assert.equal(Object.keys(baseline.objectives).length,102);
- assert.equal(Object.keys(baseline.knowledge).length,170);assert.equal(knowledge.length,290);
+ assert.equal(Object.keys(baseline.knowledge).length,170);assert.equal(knowledge.length,300);
 });
 test('every Stage 3A item has all-choice evidence, reviewed assembled mappings, usable references and valid TeX',()=>{
  assert.equal(ledger.length,35);assert.equal(new Set(ledger.map((r:{id:string})=>r.id)).size,35);

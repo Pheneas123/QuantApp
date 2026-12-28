@@ -552,5 +552,125 @@ export default [
     "tags": [
       "stage-3b"
     ]
+  },
+  {
+    "id": "result-brownian-conditional-functionals",
+    "name": "Conditional moments of Brownian functionals",
+    "type": "key_result",
+    "category": "Stochastic Calculus",
+    "subcategory": "Brownian motion properties",
+    "statement": "For $s\\le t$, writing $W_t=W_s+(W_t-W_s)$ with an independent $N(0,t-s)$ increment gives $E[W_t^2\\mid\\mathcal F_s]=W_s^2+(t-s)$ and $E[e^{aW_t}\\mid\\mathcal F_s]=e^{aW_s+a^2(t-s)/2}$. Consequently $W_t^2-t$ and $e^{aW_t-a^2t/2}$ are martingales.",
+    "assumptions": "Standard Brownian motion relative to the filtration; real constant a.",
+    "tags": [
+      "stage-3b"
+    ]
+  },
+  {
+    "id": "result-sde-lipschitz-failure",
+    "name": "Uniqueness without Lipschitz coefficients",
+    "type": "key_result",
+    "category": "Stochastic Calculus",
+    "subcategory": "Existence and uniqueness",
+    "statement": "Lipschitz coefficients are sufficient, not necessary, for pathwise uniqueness. For a one-dimensional equation with Lipschitz drift, the Yamada–Watanabe criterion requires only $|\\sigma(x)-\\sigma(y)|\\le h(|x-y|)$ with h increasing, $h(0)=0$ and $\\int_{0+}h(u)^{-2}\\,du=\\infty$; $h(u)=C\\sqrt u$ qualifies. Without noise, a drift that is merely Hölder continuous can give several solutions: $dX=3X^{2/3}\\,dt$ from 0 has solutions 0 and $t^3$.",
+    "assumptions": "The diffusion criterion is one-dimensional. Existence and absence of explosion are separate questions.",
+    "tags": [
+      "stage-3b"
+    ]
+  },
+  {
+    "id": "result-feynman-kac-extensions",
+    "name": "Feynman–Kac with discounting and running cost",
+    "type": "key_result",
+    "category": "Stochastic Calculus",
+    "subcategory": "Feynman-Kac",
+    "statement": "For Brownian motion and constant r, $u(t,x)=E[e^{-r(T-t)}g(W_T)+\\int_t^Te^{-r(s-t)}q(W_s)\\,ds\\mid W_t=x]$ satisfies $u_t+\\tfrac12u_{xx}-ru+q=0$ with $u(T,x)=g(x)$. A running cost q becomes a source term. For $g=x^2$, $q=0$ it gives $e^{-r(T-t)}(x^2+T-t)$.",
+    "assumptions": "g and q of polynomial growth and regular enough for u to be a classical solution of polynomial growth. Growth restrictions exclude other solutions.",
+    "tags": [
+      "stage-3b"
+    ]
+  },
+  {
+    "id": "result-scale-function",
+    "name": "Exit probabilities from the generator",
+    "type": "key_result",
+    "category": "Stochastic Calculus",
+    "subcategory": "Infinitesimal generators",
+    "statement": "If f is C² with $Lf=0$ on an interval (a,b), then $f(X)$ stopped at the exit time τ is a bounded martingale, so $P_x(X_\\tau=b)=(f(x)-f(a))/(f(b)-f(a))$ whenever τ is almost surely finite and f is strictly monotone. For $dX=\\mu\\,dt+\\sigma\\,dW$ with μ≠0, $f(x)=e^{-2\\mu x/\\sigma^2}$; without drift f(x)=x.",
+    "assumptions": "One-dimensional diffusion, a<x<b, almost surely finite exit time, f continuous on the closed interval.",
+    "tags": [
+      "stage-3b"
+    ]
+  },
+  {
+    "id": "result-stationary-density",
+    "name": "Zero-flux stationary densities",
+    "type": "key_result",
+    "category": "Stochastic Calculus",
+    "subcategory": "Kolmogorov equations",
+    "statement": "For $dX=b(X)\\,dt+\\sigma\\,dW$ with constant σ>0, the stationary forward equation $\\tfrac12\\sigma^2p''-(bp)'=0$ integrates to a constant probability flux. If the flux is zero, $p(x)=C\\exp(\\tfrac2{\\sigma^2}\\int_0^xb(y)\\,dy)$, provided this is integrable. Drift −x with σ=1 gives a density proportional to $e^{-x^2}$.",
+    "assumptions": "One-dimensional diffusion on the whole line, smooth drift, normalisable density and no flux at infinity.",
+    "tags": [
+      "stage-3b"
+    ]
+  },
+  {
+    "id": "result-backward-equation",
+    "name": "Backward equation in the starting point",
+    "type": "key_result",
+    "category": "Stochastic Calculus",
+    "subcategory": "Kolmogorov equations",
+    "statement": "For a time-homogeneous diffusion with generator L, $v(\\tau,x)=E_x[g(X_\\tau)]$ satisfies $v_\\tau=L_xv$ with $v(0,x)=g(x)$, where L acts on the starting point. In contrast, the transition density as a function of the terminal point satisfies the forward equation with the adjoint operator. In calendar time with fixed horizon T, $u(t,x)=v(T-t,x)$ satisfies $u_t+Lu=0$.",
+    "assumptions": "Sufficient smoothness for a classical solution for τ>0. Discontinuous g, such as an indicator, is smoothed for τ>0 by nondegenerate noise.",
+    "tags": [
+      "stage-3b"
+    ]
+  },
+  {
+    "id": "result-equivalent-measure-bracket",
+    "name": "Quadratic variation under an equivalent measure",
+    "type": "key_result",
+    "category": "Stochastic Calculus",
+    "subcategory": "Girsanov theorem",
+    "statement": "Equivalent probability measures have the same null sets and the same limits in probability. Since $[X]_T$ is a limit in probability of sums of squared increments, it is unchanged by an equivalent change of measure. A Girsanov transformation can therefore change the drift of a Brownian-driven process but not its quadratic variation.",
+    "assumptions": "X is a continuous semimartingale and the measures are equivalent on the sigma-algebra at time T.",
+    "tags": [
+      "stage-3b"
+    ]
+  },
+  {
+    "id": "result-strict-local-martingale",
+    "name": "A strict local martingale bounded in L²",
+    "type": "key_result",
+    "category": "Stochastic Calculus",
+    "subcategory": "Local martingales",
+    "statement": "For three-dimensional Brownian motion B with $|B_0|=1$, $M_t=1/|B_t|$ is a positive continuous local martingale with $\\sup_tE[M_t^2]<\\infty$, but $E[M_t]=2\\Phi(1/\\sqrt t)-1<1$ for t>0. It is a supermartingale and not a martingale. Uniform integrability at fixed times does not control the stopped values in a localising sequence; $E[\\sup_{s\\le t}|M_s|]<\\infty$ for every t is a sufficient condition for a local martingale to be a martingale.",
+    "assumptions": "Three-dimensional Brownian motion started away from the origin, which it almost surely never reaches.",
+    "tags": [
+      "stage-3b"
+    ]
+  },
+  {
+    "id": "result-tanaka",
+    "name": "Tanaka’s formula",
+    "type": "key_result",
+    "category": "Stochastic Calculus",
+    "subcategory": "Semimartingales",
+    "statement": "For standard Brownian motion from 0, $|W_t|=\\int_0^t\\operatorname{sgn}(W_s)\\,dW_s+L_t$, where L is the local time at 0: a continuous increasing process that grows only on $\\{t:W_t=0\\}$. Taking expectations gives $E[L_t]=E|W_t|=\\sqrt{2t/\\pi}$. It replaces the second-derivative term in Itô’s formula, which is not available because |x| is not twice differentiable at 0.",
+    "assumptions": "The integral does not depend on the value assigned to sgn(0), since W spends zero Lebesgue time at 0.",
+    "tags": [
+      "stage-3b"
+    ]
+  },
+  {
+    "id": "result-linear-sde-moments",
+    "name": "Moment equations for linear SDEs",
+    "type": "key_result",
+    "category": "Stochastic Calculus",
+    "subcategory": "Stochastic differential equations",
+    "statement": "For $dX=(\\alpha+\\beta X)\\,dt+(\\gamma+\\delta X)\\,dW$ with constants and square-integrable $X_0$, $m_1=E[X]$ satisfies $m_1'=\\alpha+\\beta m_1$. Itô’s formula applied to $X^2$ gives $m_2'=(2\\beta+\\delta^2)m_2+2(\\alpha+\\gamma\\delta)m_1+\\gamma^2$ for $m_2=E[X^2]$. The equations close because the coefficients are affine.",
+    "assumptions": "Constant coefficients and square-integrable initial value independent of the noise, so that the stochastic integrals have mean zero.",
+    "tags": [
+      "stage-3b"
+    ]
   }
 ] satisfies KnowledgeObject[];

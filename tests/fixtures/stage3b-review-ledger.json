@@ -3943,5 +3943,993 @@
       "result-jump-chain-time-average"
     ],
     "difficulty": "medium"
+  },
+  {
+    "id": "s3b-calc-conditional-square",
+    "difficultyRationale": "One decomposition and one variance.",
+    "verificationBasis": "Write $W_5=W_2+Z$ with $Z\\sim N(0,3)$ independent of $\\mathcal F_2$. Then $E[W_5^2\\mid\\mathcal F_2]=W_2^2+3=9+3=12$. The value 9 would follow if $W^2$ were a martingale; it is $W_t^2-t$ that is one. Adding 5 instead of 3 counts variance accumulated before time 2, which is already known.",
+    "overlapReview": "calc-004 conditions the value itself; this one conditions a nonlinear function.",
+    "objectiveReview": "Directly assesses: lo-stochastic-calculus-brownian-motion-properties. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. References: result-brownian-conditional-functionals; the full derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3b-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "$9$",
+        "accepted": false,
+        "review": "Treats the square as a martingale."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "$14$",
+        "accepted": false,
+        "review": "Adds the total variance 5."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "$12$",
+        "accepted": true,
+        "review": "3²+3."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "$5$",
+        "accepted": false,
+        "review": "Ignores the observation."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Finite and numerical checks support the recorded argument; they do not prove limit theorems or statements over all laws.",
+    "sources": [
+      "Explicit derivation in this record; executable checks in scripts/verify-stage3b-code.ts"
+    ],
+    "assumptionsChecked": "Natural filtration; independent increment over a time span of 3.",
+    "objectiveIds": [
+      "lo-stochastic-calculus-brownian-motion-properties"
+    ],
+    "familyId": "s3b-calc-conditional-square",
+    "knowledgeIds": [
+      "result-brownian-conditional-functionals"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "s3b-calc-conditional-exponential",
+    "difficultyRationale": "Requires factorisation, independence and a Gaussian exponential moment.",
+    "verificationBasis": "With $W_3=W_1+Z$ and $Z\\sim N(0,2)$ independent of $\\mathcal F_1$, the conditional expectation is $e^{W_1}E[e^Z]=e^{W_1+2/2}=e^{W_1+1}$. Omitting the factor $E[e^Z]$ gives $e^{W_1}$ and ignores convexity. The compensated process $e^{W_t-t/2}$ is the martingale.",
+    "overlapReview": "Existing items give the conditional mean of W only.",
+    "objectiveReview": "Directly assesses: lo-stochastic-calculus-brownian-motion-properties. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. References: result-brownian-conditional-functionals; the full derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3b-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "$e^{W_1+1}$",
+        "accepted": true,
+        "review": "Half the increment variance is 1."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "$e^{W_1}$",
+        "accepted": false,
+        "review": "Omits the exponential moment."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "$e^{W_1+2}$",
+        "accepted": false,
+        "review": "Uses the full increment variance."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "$e^{W_1+3/2}$",
+        "accepted": false,
+        "review": "Uses the variance of W_3 rather than of the increment."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Finite and numerical checks support the recorded argument; they do not prove limit theorems or statements over all laws.",
+    "sources": [
+      "Explicit derivation in this record; executable checks in scripts/verify-stage3b-code.ts"
+    ],
+    "assumptionsChecked": "Increment variance is 3-1=2; exponential moments are finite.",
+    "objectiveIds": [
+      "lo-stochastic-calculus-brownian-motion-properties"
+    ],
+    "familyId": "s3b-calc-conditional-exponential",
+    "knowledgeIds": [
+      "result-brownian-conditional-functionals"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "s3b-calc-square-root-drift-nonuniqueness",
+    "difficultyRationale": "Requires verifying two solutions and separating existence from uniqueness.",
+    "verificationBasis": "For $X_t=t^3$, $X_t'=3t^2=3(t^3)^{2/3}$ and $X_0=0$; the zero process also satisfies the equation. The drift is continuous but its slope is unbounded near 0, so it is not Lipschitz there and uniqueness can fail. Failure of a sufficient condition does not by itself rule out existence.",
+    "overlapReview": "The local-explosion item has locally Lipschitz drift and unique local solutions; here the Lipschitz condition fails and uniqueness is lost.",
+    "objectiveReview": "Directly assesses: lo-sde-uniqueness-beyond-lipschitz. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. References: result-sde-lipschitz-failure; the full derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3b-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "The zero process is the only solution.",
+        "accepted": false,
+        "review": "A second solution leaves zero immediately."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "No solution exists, because the drift is not Lipschitz at 0.",
+        "accepted": false,
+        "review": "Two explicit solutions exist."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "Every solution explodes in finite time.",
+        "accepted": false,
+        "review": "The cubic and zero solutions are finite for every t."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "Both $X_t=0$ and $X_t=t^3$ are solutions.",
+        "accepted": true,
+        "review": "Both satisfy the integral equation."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Finite and numerical checks support the recorded argument; they do not prove limit theorems or statements over all laws.",
+    "sources": [
+      "Explicit derivation in this record; executable checks in scripts/verify-stage3b-code.ts"
+    ],
+    "assumptionsChecked": "Degenerate noise makes the equation an ordinary differential equation for each path.",
+    "objectiveIds": [
+      "lo-sde-uniqueness-beyond-lipschitz"
+    ],
+    "familyId": "s3b-calc-square-root-drift-nonuniqueness",
+    "knowledgeIds": [
+      "result-sde-lipschitz-failure"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "s3b-calc-square-root-diffusion-uniqueness",
+    "difficultyRationale": "Requires applying a non-Lipschitz criterion and interpreting its scope.",
+    "verificationBasis": "In one dimension, pathwise uniqueness holds if the drift is Lipschitz and $|\\sigma(x)-\\sigma(y)|\\le h(|x-y|)$ with $h$ increasing, $h(0)=0$ and $\\int_{0+}h(u)^{-2}du=\\infty$. Here $h(u)=\\sqrt u$ gives $\\int_{0+}du/u=\\infty$. The Lipschitz condition is sufficient, not necessary. After reaching 0 the unique solution stays there. The analogous relaxation for the drift is false.",
+    "overlapReview": "calc-017 recalls the Lipschitz theorem; calc-026 is a different result with the same names. This item tests a weaker diffusion condition.",
+    "objectiveReview": "Directly assesses: lo-sde-uniqueness-beyond-lipschitz. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. References: result-sde-lipschitz-failure, def-sde-uniqueness-notions; the full derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3b-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "Pathwise uniqueness fails once $X$ reaches 0.",
+        "accepted": false,
+        "review": "The unique continuation from 0 is the zero process."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "Pathwise uniqueness holds, because $|\\sqrt{|x|}-\\sqrt{|y|}|\\le|x-y|^{1/2}$.",
+        "accepted": true,
+        "review": "The Hölder-1/2 bound meets the integral condition."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "Uniqueness in law holds, but pathwise uniqueness fails.",
+        "accepted": false,
+        "review": "The criterion gives the stronger pathwise statement."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "Nothing, because the criterion requires a Lipschitz diffusion coefficient.",
+        "accepted": false,
+        "review": "The criterion was designed for coefficients weaker than Lipschitz."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Finite and numerical checks support the recorded argument; they do not prove limit theorems or statements over all laws.",
+    "sources": [
+      "Explicit derivation in this record; executable checks in scripts/verify-stage3b-code.ts"
+    ],
+    "assumptionsChecked": "One-dimensional equation, zero drift, continuous coefficient with linear growth.",
+    "objectiveIds": [
+      "lo-sde-uniqueness-beyond-lipschitz"
+    ],
+    "familyId": "s3b-calc-square-root-diffusion-uniqueness",
+    "knowledgeIds": [
+      "result-sde-lipschitz-failure",
+      "def-sde-uniqueness-notions"
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "s3b-calc-represent-squared-terminal",
+    "difficultyRationale": "Requires deriving an explicit integrand and checking adaptedness.",
+    "verificationBasis": "Itô's formula gives $W_T^2=T+2\\int_0^TW_s\\,dW_s$, so $c=E[W_T^2]=T$ and $H_s=2W_s$. The integrand must be predictable: $2W_T$ uses information from the terminal time. As a check, the isometry gives $\\operatorname{Var}(W_T^2)=4\\int_0^Ts\\,ds=2T^2$, the correct variance.",
+    "overlapReview": "The cubic item asks for the integrand of a third power; this one also identifies the constant and rejects an anticipating integrand.",
+    "objectiveReview": "Directly assesses: lo-stochastic-calculus-martingale-representation. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. References: thm-martingale-representation, thm-ito-formula; the full derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3b-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "$0$ and $2W_s$",
+        "accepted": false,
+        "review": "Constant must be the mean T."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "$T$ and $W_s$",
+        "accepted": false,
+        "review": "Itô’s formula gives a factor 2."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "$T$ and $2W_s$",
+        "accepted": true,
+        "review": "Expectation T and predictable integrand 2W."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "$T$ and $2W_T$",
+        "accepted": false,
+        "review": "Uses the terminal value before time T."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Finite and numerical checks support the recorded argument; they do not prove limit theorems or statements over all laws.",
+    "sources": [
+      "Explicit derivation in this record; executable checks in scripts/verify-stage3b-code.ts"
+    ],
+    "assumptionsChecked": "Brownian filtration; the integrand is square-integrable.",
+    "objectiveIds": [
+      "lo-stochastic-calculus-martingale-representation"
+    ],
+    "familyId": "s3b-calc-represent-squared-terminal",
+    "knowledgeIds": [
+      "thm-martingale-representation",
+      "thm-ito-formula"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "s3b-calc-representation-needs-filtration",
+    "difficultyRationale": "Requires an orthogonality contradiction and identifies the missing hypothesis.",
+    "verificationBasis": "Taking expectations forces $c=0$. Since $[B,W]=0$, the product of the martingales $B$ and $\\int H\\,dW$ has expectation zero. If $B_T=\\int_0^TH_s\\,dW_s$, then $E[B_T^2]=0$, which contradicts $E[B_T^2]=T$. The representation theorem holds in the filtration generated by $W$; here a second integral against $B$ is needed.",
+    "overlapReview": "calc-020 recalls the filtration hypothesis; this item shows what fails in a larger filtration.",
+    "objectiveReview": "Directly assesses: lo-stochastic-calculus-martingale-representation. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. References: thm-martingale-representation, thm-stochastic-integral-brackets; the full derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3b-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "Yes, because $B_T$ is square-integrable.",
+        "accepted": false,
+        "review": "Square integrability alone is not enough in a larger filtration."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "Yes, with $H_s=1$.",
+        "accepted": false,
+        "review": "That integral is W_T, not B_T."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "No, because $B_T$ is not $\\mathcal F_T$-measurable.",
+        "accepted": false,
+        "review": "B is adapted to the joint filtration."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "No, because $E[B_T\\int_0^TH_s\\,dW_s]=0$ for every such $H$.",
+        "accepted": true,
+        "review": "Orthogonality would force zero variance."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Finite and numerical checks support the recorded argument; they do not prove limit theorems or statements over all laws.",
+    "sources": [
+      "Explicit derivation in this record; executable checks in scripts/verify-stage3b-code.ts"
+    ],
+    "assumptionsChecked": "Independent Brownian motions; square-integrable predictable integrand.",
+    "objectiveIds": [
+      "lo-stochastic-calculus-martingale-representation"
+    ],
+    "familyId": "s3b-calc-representation-needs-filtration",
+    "knowledgeIds": [
+      "thm-martingale-representation",
+      "thm-stochastic-integral-brackets"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "s3b-calc-discounted-quadratic-payoff",
+    "difficultyRationale": "Requires a discounted expectation and verification of the equation.",
+    "verificationBasis": "The representation is $u(t,x)=E[e^{-r(T-t)}(x+W_{T-t})^2]=e^{-r(T-t)}(x^2+T-t)$. Directly, with $D=e^{-r(T-t)}$: $u_t=ru-D$ and $\\frac12u_{xx}=D$, so $u_t+\\frac12u_{xx}-ru=0$. Dropping $T-t$ omits the variance, and reversing the sign of $r$ turns discounting into growth.",
+    "overlapReview": "The cosine item has no discounting and a bounded payoff; this one adds a rate and a growing payoff.",
+    "objectiveReview": "Directly assesses: lo-stochastic-calculus-feynman-kac. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. References: result-feynman-kac-extensions; the full derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3b-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "$e^{-r(T-t)}(x^2+T-t)$",
+        "accepted": true,
+        "review": "Satisfies both the equation and the terminal condition."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "$e^{-r(T-t)}x^2$",
+        "accepted": false,
+        "review": "Leaves the residual e^(-r(T-t)) from the second derivative."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "$e^{r(T-t)}(x^2+T-t)$",
+        "accepted": false,
+        "review": "Solves the equation with the sign of r reversed."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "$x^2+T-t$",
+        "accepted": false,
+        "review": "Solves the equation only for r=0."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Finite and numerical checks support the recorded argument; they do not prove limit theorems or statements over all laws.",
+    "sources": [
+      "Explicit derivation in this record; executable checks in scripts/verify-stage3b-code.ts"
+    ],
+    "assumptionsChecked": "Constant rate; quadratic growth selects the probabilistic solution.",
+    "objectiveIds": [
+      "lo-stochastic-calculus-feynman-kac"
+    ],
+    "familyId": "s3b-calc-discounted-quadratic-payoff",
+    "knowledgeIds": [
+      "result-feynman-kac-extensions"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "s3b-calc-running-cost",
+    "difficultyRationale": "Combines a conditional moment, a time integral and an equation check.",
+    "verificationBasis": "For $s\\ge t$, $E[W_s^2\\mid W_t=x]=x^2+(s-t)$. Integrating from $t$ to $T$ gives $u=x^2(T-t)+\\frac12(T-t)^2$. Then $u_t=-x^2-(T-t)$ and $\\frac12u_{xx}=T-t$, so $u_t+\\frac12u_{xx}=-x^2$. A running cost appears as a source term, and the terminal value is $u(T,x)=0$.",
+    "overlapReview": "Existing Feynman–Kac items have terminal payoffs only; none has a running cost.",
+    "objectiveReview": "Directly assesses: lo-stochastic-calculus-feynman-kac. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. References: result-feynman-kac-extensions; the full derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3b-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "$u=x^2(T-t)$, with $u_t+\\frac12u_{xx}+x^2=0$",
+        "accepted": false,
+        "review": "Omits the variance contribution."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "$u=x^2(T-t)+\\frac12(T-t)^2$, with $u_t+\\frac12u_{xx}=0$",
+        "accepted": false,
+        "review": "The source term is missing."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "$u=x^2(T-t)+\\frac12(T-t)^2$, with $u_t+\\frac12u_{xx}+x^2=0$",
+        "accepted": true,
+        "review": "Both the formula and the equation hold."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "$u=x^2(T-t)+(T-t)^2$, with $u_t+\\frac12u_{xx}+x^2=0$",
+        "accepted": false,
+        "review": "Integrating s-t gives half the square."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Finite and numerical checks support the recorded argument; they do not prove limit theorems or statements over all laws.",
+    "sources": [
+      "Explicit derivation in this record; executable checks in scripts/verify-stage3b-code.ts"
+    ],
+    "assumptionsChecked": "Nonnegative integrand permits exchanging expectation and time integral.",
+    "objectiveIds": [
+      "lo-stochastic-calculus-feynman-kac"
+    ],
+    "familyId": "s3b-calc-running-cost",
+    "knowledgeIds": [
+      "result-feynman-kac-extensions"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "s3b-calc-drifted-exit-probability",
+    "difficultyRationale": "Requires solving a generator equation and applying optional stopping.",
+    "verificationBasis": "Solve $Lf=0$: $f(x)=e^{-2x}$ works, since $-2e^{-2x}+\\frac12\\cdot4e^{-2x}=0$. The stopped process $f(X_{t\\wedge\\tau})$ is a bounded martingale, so $1=pe^{-2}+(1-p)e^2$. Hence $p=\\frac{e^2-1}{e^2-e^{-2}}=\\frac1{1+e^{-2}}\\approx0.881$. Without drift the answer would be $\\frac12$. The value $1-e^{-2}$ is the probability of never reaching $-1$ at all.",
+    "overlapReview": "Existing generator items state or evaluate the operator; the Brownian exit item in Stochastic Processes has no drift.",
+    "objectiveReview": "Directly assesses: lo-generator-applications. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. References: result-scale-function; the full derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3b-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "$\\frac12$",
+        "accepted": false,
+        "review": "Value for zero drift."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "$\\frac1{1+e^{-1}}$",
+        "accepted": false,
+        "review": "Uses e^(-x), which the generator does not annihilate."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "$1-e^{-2}$",
+        "accepted": false,
+        "review": "Probability of never reaching -1."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "$\\frac1{1+e^{-2}}$",
+        "accepted": true,
+        "review": "Solves 1=p e^(-2)+(1-p)e²."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Finite and numerical checks support the recorded argument; they do not prove limit theorems or statements over all laws.",
+    "sources": [
+      "Explicit derivation in this record; executable checks in scripts/verify-stage3b-code.ts"
+    ],
+    "assumptionsChecked": "Exit from a bounded interval is almost surely finite; f is bounded there.",
+    "objectiveIds": [
+      "lo-generator-applications"
+    ],
+    "familyId": "s3b-calc-drifted-exit-probability",
+    "knowledgeIds": [
+      "result-scale-function"
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "s3b-calc-read-coefficients",
+    "difficultyRationale": "Direct coefficient matching with one square root.",
+    "verificationBasis": "For $dX=b(X)dt+\\sigma(X)dW$ the generator is $bf'+\\frac12\\sigma^2f''$. Thus $b=3x$ and $\\frac12\\sigma^2=2x^2$, so $\\sigma=2x$, up to a sign that does not affect the law. Forgetting the factor $\\frac12$ gives $\\sqrt2x$, and treating the coefficient of $f''$ as $\\sigma$ gives $2x^2$.",
+    "overlapReview": "Existing items go from an SDE to its generator; this one goes back.",
+    "objectiveReview": "Directly assesses: lo-stochastic-calculus-infinitesimal-generators. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. References: def-infinitesimal-generator; the full derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3b-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "$dX_t=3X_t\\,dt+2X_t\\,dW_t$",
+        "accepted": true,
+        "review": "Half of (2x)² is 2x²."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "$dX_t=3X_t\\,dt+2X_t^2\\,dW_t$",
+        "accepted": false,
+        "review": "Uses the coefficient itself as σ."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "$dX_t=3X_t\\,dt+4X_t\\,dW_t$",
+        "accepted": false,
+        "review": "Half of (4x)² is 8x²."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "$dX_t=3X_t\\,dt+\\sqrt2\\,X_t\\,dW_t$",
+        "accepted": false,
+        "review": "Half of 2x² is x²."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Finite and numerical checks support the recorded argument; they do not prove limit theorems or statements over all laws.",
+    "sources": [
+      "Explicit derivation in this record; executable checks in scripts/verify-stage3b-code.ts"
+    ],
+    "assumptionsChecked": "Positive state space; sign of the diffusion coefficient is immaterial in law.",
+    "objectiveIds": [
+      "lo-stochastic-calculus-infinitesimal-generators"
+    ],
+    "familyId": "s3b-calc-read-coefficients",
+    "knowledgeIds": [
+      "def-infinitesimal-generator"
+    ],
+    "difficulty": "easy"
+  },
+  {
+    "id": "s3b-calc-quartic-potential-density",
+    "difficultyRationale": "Requires integrating a differential equation with a flux condition.",
+    "verificationBasis": "Integrating once gives $\\frac12p'+x^3p=k$. An integrable density with vanishing flux at infinity has $k=0$, so $p'/p=-2x^3$ and $p\\propto e^{-x^4/2}$. The factor 2 comes from the noise term $\\frac12p''$. Using the drift without it gives $e^{-x^4/4}$, while $e^{-x^2}$ belongs to the linear drift $-x$.",
+    "overlapReview": "Existing Kolmogorov items identify equations; the OU covariance item assumes its stationary law.",
+    "objectiveReview": "Directly assesses: lo-kolmogorov-solutions. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. References: result-stationary-density; the full derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3b-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "$e^{-x^4/4}$",
+        "accepted": false,
+        "review": "Omits the factor 2 from the diffusion term."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "$e^{-x^4/2}$",
+        "accepted": true,
+        "review": "Satisfies p=-(1/(2x³))p′ and is integrable."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "$e^{-x^2}$",
+        "accepted": false,
+        "review": "Stationary density for drift -x."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "$e^{x^4/2}$",
+        "accepted": false,
+        "review": "Not integrable."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Finite and numerical checks support the recorded argument; they do not prove limit theorems or statements over all laws.",
+    "sources": [
+      "Explicit derivation in this record; executable checks in scripts/verify-stage3b-code.ts"
+    ],
+    "assumptionsChecked": "Inward drift gives an integrable solution; flux vanishes at infinity.",
+    "objectiveIds": [
+      "lo-kolmogorov-solutions"
+    ],
+    "familyId": "s3b-calc-quartic-potential-density",
+    "knowledgeIds": [
+      "result-stationary-density"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "s3b-calc-backward-in-starting-point",
+    "difficultyRationale": "Requires choosing the right equation for a function of the starting point and checking a formula.",
+    "verificationBasis": "Since $X_\\tau\\sim N(x+\\tau,\\tau)$, $v=\\Phi(\\frac{x+\\tau}{\\sqrt\\tau})$. As a function of the starting point it satisfies the backward equation $v_\\tau=Lv$ with $L=\\partial_x+\\frac12\\partial_{xx}$. The version with $-v_x$ has the sign of the forward equation, which governs the density in the terminal variable, not a probability as a function of the start.",
+    "overlapReview": "calc-022 recalls the forward equation; this one uses the backward equation in elapsed time with a concrete solution.",
+    "objectiveReview": "Directly assesses: lo-kolmogorov-solutions. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. References: result-backward-equation; the full derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3b-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "$v=\\Phi(\\frac{x+\\tau}{\\sqrt\\tau})$, with $v_\\tau=-v_x+\\frac12v_{xx}$",
+        "accepted": false,
+        "review": "Uses the forward sign of the drift."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "$v=\\Phi(\\frac x{\\sqrt\\tau})$, with $v_\\tau=\\frac12v_{xx}$",
+        "accepted": false,
+        "review": "Omits the drift."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "$v=\\Phi(\\frac{x+\\tau}{\\sqrt\\tau})$, with $v_\\tau=v_x+\\frac12v_{xx}$",
+        "accepted": true,
+        "review": "Normal probability and backward operator agree."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "$v=\\Phi(\\frac{x+\\tau}\\tau)$, with $v_\\tau=v_x+\\frac12v_{xx}$",
+        "accepted": false,
+        "review": "Standardises by the variance."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Finite and numerical checks support the recorded argument; they do not prove limit theorems or statements over all laws.",
+    "sources": [
+      "Explicit derivation in this record; executable checks in scripts/verify-stage3b-code.ts"
+    ],
+    "assumptionsChecked": "Unit drift and diffusion; elapsed time rather than calendar time.",
+    "objectiveIds": [
+      "lo-kolmogorov-solutions"
+    ],
+    "familyId": "s3b-calc-backward-in-starting-point",
+    "knowledgeIds": [
+      "result-backward-equation"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "s3b-calc-coefficients-from-martingales",
+    "difficultyRationale": "Requires evaluating the operator on two functions and matching coefficients.",
+    "verificationBasis": "For $f(x)=x$, $Lf=b$, so $b=2$. For $f(x)=x^2$, $Lf=2bx+a=4x+9$, which confirms $b=2$ and gives $a=9$. The corresponding SDE is $dX_t=2\\,dt+3\\,dW_t$. The factor $\\frac12$ in $L$ cancels against $f''=2$, so no further halving or doubling is needed.",
+    "overlapReview": "The drift item shows a wrong generator failing; this one recovers the generator from two martingales.",
+    "objectiveReview": "Directly assesses: lo-stochastic-calculus-martingale-problems. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. References: def-martingale-problem; the full derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3b-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "$2$ and $9$",
+        "accepted": true,
+        "review": "L x = b and L x² = 2bx+a."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "$4$ and $9$",
+        "accepted": false,
+        "review": "Reads 4x as b x instead of 2b x."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "$2$ and $9/2$",
+        "accepted": false,
+        "review": "Halves a unnecessarily."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "$2$ and $18$",
+        "accepted": false,
+        "review": "Doubles a unnecessarily."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Finite and numerical checks support the recorded argument; they do not prove limit theorems or statements over all laws.",
+    "sources": [
+      "Explicit derivation in this record; executable checks in scripts/verify-stage3b-code.ts"
+    ],
+    "assumptionsChecked": "The use of unbounded test functions is supplied; coefficients are constants.",
+    "objectiveIds": [
+      "lo-stochastic-calculus-martingale-problems"
+    ],
+    "familyId": "s3b-calc-coefficients-from-martingales",
+    "knowledgeIds": [
+      "def-martingale-problem"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "s3b-calc-volatility-survives-measure-change",
+    "difficultyRationale": "Requires combining null-set equivalence with quadratic variation.",
+    "verificationBasis": "Quadratic variation is a limit in probability of sums of squared increments, and equivalent measures have the same limits in probability. Therefore $[2W]_T=4T$ under $Q$ as well as under $P$, whereas a standard Brownian motion has $[B]_T=T$. An equivalent change of measure can alter the drift but not the quadratic variation.",
+    "overlapReview": "Existing Girsanov items compute drifts or recall conditions; none states what cannot change.",
+    "objectiveReview": "Directly assesses: lo-stochastic-calculus-girsanov-theorem. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. References: result-equivalent-measure-bracket, thm-girsanov; the full derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3b-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "Yes, using the density $e^{-W_T-T/2}$.",
+        "accepted": false,
+        "review": "That density changes the drift of W, not its scale."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "Yes, by changing the drift suitably.",
+        "accepted": false,
+        "review": "Drift changes do not affect the bracket."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "Only if Novikov’s condition holds.",
+        "accepted": false,
+        "review": "No integrability condition can alter the bracket."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "No, because $[2W]_T=4T$ almost surely under every equivalent $Q$.",
+        "accepted": true,
+        "review": "4T≠T and the bracket is common to both measures."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Finite and numerical checks support the recorded argument; they do not prove limit theorems or statements over all laws.",
+    "sources": [
+      "Explicit derivation in this record; executable checks in scripts/verify-stage3b-code.ts"
+    ],
+    "assumptionsChecked": "Equivalence on the time-T sigma-algebra; T>0.",
+    "objectiveIds": [
+      "lo-stochastic-calculus-girsanov-theorem"
+    ],
+    "familyId": "s3b-calc-volatility-survives-measure-change",
+    "knowledgeIds": [
+      "result-equivalent-measure-bracket",
+      "thm-girsanov"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "s3b-calc-tilted-second-moment",
+    "difficultyRationale": "Requires converting a weighted expectation into a moment under a shifted law.",
+    "verificationBasis": "The factor $e^{W_T-T/2}$ is a density $dQ/dP$ under which $W_t=\\widetilde W_t+t$ with $\\widetilde W$ a $Q$-Brownian motion. Thus $W_2\\sim N(2,2)$ under $Q$, and the expectation is $E_Q[W_2^2]=2+2^2=6$. The value 2 ignores the tilt, 4 is the squared mean without the variance, and $6e$ omits the normalising factor $e^{-T/2}$.",
+    "overlapReview": "The tilted-mean item has a negative tilt and a first moment; this one needs both mean and variance.",
+    "objectiveReview": "Directly assesses: lo-stochastic-calculus-girsanov-theorem. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. References: thm-girsanov; the full derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3b-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "$2$",
+        "accepted": false,
+        "review": "Untilted second moment."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "$6$",
+        "accepted": true,
+        "review": "Variance 2 plus squared mean 4."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "$4$",
+        "accepted": false,
+        "review": "Squared mean only."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "$6e$",
+        "accepted": false,
+        "review": "Value without the factor e^(-T/2)."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Finite and numerical checks support the recorded argument; they do not prove limit theorems or statements over all laws.",
+    "sources": [
+      "Explicit derivation in this record; executable checks in scripts/verify-stage3b-code.ts"
+    ],
+    "assumptionsChecked": "Constant drift; T=2; the exponential has mean one.",
+    "objectiveIds": [
+      "lo-stochastic-calculus-girsanov-theorem"
+    ],
+    "familyId": "s3b-calc-tilted-second-moment",
+    "knowledgeIds": [
+      "thm-girsanov"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "s3b-calc-strict-local-martingale",
+    "difficultyRationale": "Requires separating fixed-time integrability from control of stopped values.",
+    "verificationBasis": "$M$ is nonnegative with $M_0=1$, so Fatou's lemma makes the local martingale a supermartingale. A true martingale would keep $E[M_t]=1$, but the means tend to 0. A bound on $\\sup_tE[M_t^2]$ at fixed times gives uniform integrability of $(M_t)$, not of the values stopped at a localising sequence. Integrability of $\\sup_{s\\le t}M_s$ for each $t$ would suffice, and it must fail here.",
+    "overlapReview": "Existing items recall localisation and sufficient conditions; none shows that boundedness in L² is insufficient for a local martingale.",
+    "objectiveReview": "Directly assesses: lo-stochastic-calculus-local-martingales. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. References: result-strict-local-martingale, cor-nonnegative-local-martingale; the full derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3b-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "$M$ is a true martingale, because it is bounded in $L^2$.",
+        "accepted": false,
+        "review": "For a true martingale the mean would stay 1."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "$M$ is a submartingale.",
+        "accepted": false,
+        "review": "Means decrease rather than increase."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "$M$ is a supermartingale but not a martingale, although it is bounded in $L^2$.",
+        "accepted": true,
+        "review": "Nonnegativity gives the supermartingale property; the means show it is strict."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "The stated facts contradict each other.",
+        "accepted": false,
+        "review": "The process is a standard example satisfying all the facts."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Finite and numerical checks support the recorded argument; they do not prove limit theorems or statements over all laws.",
+    "sources": [
+      "Explicit derivation in this record; executable checks in scripts/verify-stage3b-code.ts"
+    ],
+    "assumptionsChecked": "Three-dimensional Brownian motion does not return to the origin; stated moment facts are supplied.",
+    "objectiveIds": [
+      "lo-stochastic-calculus-local-martingales"
+    ],
+    "familyId": "s3b-calc-strict-local-martingale",
+    "knowledgeIds": [
+      "result-strict-local-martingale",
+      "cor-nonnegative-local-martingale"
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "s3b-calc-maximum-of-gaussian-martingale",
+    "difficultyRationale": "Combines a time change with the reflection principle.",
+    "verificationBasis": "The bracket is $[M]_t=\\int_0^ts^2ds=t^3/3$, which is deterministic, with $[M]_3=9$. Thus $M_t=\\beta_{t^3/3}$ for a Brownian motion $\\beta$, and the maximum of $M$ over $[0,3]$ is the maximum of $\\beta$ over $[0,9]$. Reflection gives $2P(\\beta_9\\ge3)=2(1-\\Phi(1))=0.3174$. The value 0.1587 is $P(M_3\\ge3)$ only.",
+    "overlapReview": "calc-025 recalls the time change; the reflection item has a fixed Brownian clock. This one combines them.",
+    "objectiveReview": "Directly assesses: lo-stochastic-calculus-continuous-martingales. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. References: thm-dambis-dubins-schwarz, result-brownian-reflection; the full derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3b-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "$0.1587$",
+        "accepted": false,
+        "review": "Terminal probability without the maximum."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "$0.3174$",
+        "accepted": true,
+        "review": "Twice the upper tail at one standard deviation."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "$0.0833$",
+        "accepted": false,
+        "review": "Uses clock value 3 instead of 9, which puts the level at √3 standard deviations."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "$0.6826$",
+        "accepted": false,
+        "review": "Probability of staying below the level."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Finite and numerical checks support the recorded argument; they do not prove limit theorems or statements over all laws.",
+    "sources": [
+      "Explicit derivation in this record; executable checks in scripts/verify-stage3b-code.ts"
+    ],
+    "assumptionsChecked": "Deterministic strictly increasing clock from 0 to 9.",
+    "objectiveIds": [
+      "lo-stochastic-calculus-continuous-martingales"
+    ],
+    "familyId": "s3b-calc-maximum-of-gaussian-martingale",
+    "knowledgeIds": [
+      "thm-dambis-dubins-schwarz",
+      "result-brownian-reflection"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "s3b-calc-absolute-value-decomposition",
+    "difficultyRationale": "Requires extending the chain rule to a convex nonsmooth function and testing by means.",
+    "verificationBasis": "This is Tanaka's formula. The second derivative of $|x|$ vanishes away from 0 and is concentrated at 0, so the correction is the local time $L$, a continuous increasing process that grows only on $\\{W=0\\}$. It cannot vanish: the integral has mean zero, so $E[L_t]=E|W_t|=\\sqrt{2t/\\pi}$. This is not linear in $t$, which also excludes $t/2$.",
+    "overlapReview": "The random-sign item studies the integral alone; this one relates it to the absolute value.",
+    "objectiveReview": "Directly assesses: lo-stochastic-calculus-semimartingales. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. References: result-tanaka; the full derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3b-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "$\\int_0^t\\operatorname{sgn}(W_s)\\,dW_s+L_t$, with $L$ increasing only when $W=0$",
+        "accepted": true,
+        "review": "Local time supplies the increasing part."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "$\\int_0^t\\operatorname{sgn}(W_s)\\,dW_s$, with no further term",
+        "accepted": false,
+        "review": "Would give E|W_t|=0."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "$\\int_0^t\\operatorname{sgn}(W_s)\\,dW_s+\\frac t2$",
+        "accepted": false,
+        "review": "Mean t/2 differs from √(2t/π)."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "It has no such decomposition, because $|x|$ is not differentiable at 0",
+        "accepted": false,
+        "review": "Convex functions of semimartingales remain semimartingales."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Finite and numerical checks support the recorded argument; they do not prove limit theorems or statements over all laws.",
+    "sources": [
+      "Explicit derivation in this record; executable checks in scripts/verify-stage3b-code.ts"
+    ],
+    "assumptionsChecked": "Brownian motion from 0; the sign convention at zero does not change the integral.",
+    "objectiveIds": [
+      "lo-stochastic-calculus-semimartingales"
+    ],
+    "familyId": "s3b-calc-absolute-value-decomposition",
+    "knowledgeIds": [
+      "result-tanaka"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "s3b-calc-affine-sde-second-moment",
+    "difficultyRationale": "Requires a coupled pair of moment equations.",
+    "verificationBasis": "$E[X_t]=t$. By Itô's formula, $d(X_t^2)=(2X_t+X_t^2)dt+2X_t^2dW_t$. With $m(t)=E[X_t^2]$ this gives $m'=m+2t$ and $m(0)=0$, whose solution is $m(t)=2(e^t-1-t)$. Hence $m(1)=2(e-2)\\approx1.437$. The value 1 is $(E[X_1])^2$ and ignores the variance.",
+    "overlapReview": "Existing SDE items give the GBM solution and OU mean; none closes a moment equation with multiplicative noise and constant drift.",
+    "objectiveReview": "Directly assesses: lo-stochastic-calculus-stochastic-differential-equations, lo-ito-transform. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. References: result-linear-sde-moments; the full derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3b-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "$1$",
+        "accepted": false,
+        "review": "Squared mean only."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "$e-2$",
+        "accepted": false,
+        "review": "Drops the factor 2 in the cross term, solving m′=m+t."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "$2(e-2)$",
+        "accepted": true,
+        "review": "2(e-1-1)."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "$e-1$",
+        "accepted": false,
+        "review": "Solves m′=m+1 instead of m′=m+2t."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Finite and numerical checks support the recorded argument; they do not prove limit theorems or statements over all laws.",
+    "sources": [
+      "Explicit derivation in this record; executable checks in scripts/verify-stage3b-code.ts"
+    ],
+    "assumptionsChecked": "Linear coefficients give finite moments and a true martingale term.",
+    "objectiveIds": [
+      "lo-stochastic-calculus-stochastic-differential-equations",
+      "lo-ito-transform"
+    ],
+    "familyId": "s3b-calc-affine-sde-second-moment",
+    "knowledgeIds": [
+      "result-linear-sde-moments"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "s3b-calc-skewed-ito-integral",
+    "difficultyRationale": "Combines the isometry with an explicit formula and a support argument.",
+    "verificationBasis": "The isometry gives $E[I^2]=\\int_0^1E[W_s^2]ds=\\int_0^1s\\,ds=\\frac12$, and $E[I]=0$. Itô's formula gives $I=\\frac12(W_1^2-1)\\ge-\\frac12$, and $W_1^2$ takes values arbitrarily near 0. So $I$ is a shifted scaled chi-square variable, not normal. Only deterministic integrands guarantee a normal integral.",
+    "overlapReview": "Existing isometry items use deterministic integrands with normal integrals; the bracket item does not find the law.",
+    "objectiveReview": "Directly assesses: lo-stochastic-calculus-ito-integral. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. References: thm-ito-isometry, thm-ito-formula; the full derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3b-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "$1/2$ and $-1/2$",
+        "accepted": true,
+        "review": "Isometry and I=(W_1²-1)/2."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "$1/2$; no such constant exists",
+        "accepted": false,
+        "review": "Assumes the integral is normal."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "$1$ and $-1/2$",
+        "accepted": false,
+        "review": "Omits the factor from integrating s."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "$1/3$ and $0$",
+        "accepted": false,
+        "review": "Uses the integral of s² and the wrong lower bound."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Finite and numerical checks support the recorded argument; they do not prove limit theorems or statements over all laws.",
+    "sources": [
+      "Explicit derivation in this record; executable checks in scripts/verify-stage3b-code.ts"
+    ],
+    "assumptionsChecked": "Brownian motion from 0; W_1 has a density positive at 0.",
+    "objectiveIds": [
+      "lo-stochastic-calculus-ito-integral"
+    ],
+    "familyId": "s3b-calc-skewed-ito-integral",
+    "knowledgeIds": [
+      "thm-ito-isometry",
+      "thm-ito-formula"
+    ],
+    "difficulty": "medium"
   }
 ]

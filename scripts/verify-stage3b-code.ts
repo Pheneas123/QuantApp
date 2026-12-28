@@ -283,5 +283,49 @@ answer('process-reflected-information','$S_n$ is not $\\mathcal G_n$-measurable,
 {const nbr=[[1,2,3],[0,2],[0,1],[0]],h=solve(4,(h,i)=>i===3?0:1+sum(nbr[i].map(j=>h[j]))/nbr[i].length);close(1+h[0],8,1e-9);}answer('process-graph-return-time','$8$');
 {const pi=[4/5,1/5];close(pi[0]*1,pi[1]*4);close(sum(pi),1);const visits=[pi[0]*1,pi[1]*4];close(visits[0]/sum(visits),1/2);}answer('process-time-versus-visits','$4/5$ of the time and $1/2$ of the visits');
 
+// Stochastic Calculus: Gaussian quadrature, finite-difference residuals and moment equations.
+const gauss=(f:(z:number)=>number)=>integrate(z=>f(z)*normal(z),-12,12,20000);
+const d1=(f:(x:number)=>number,x:number,h=1e-4)=>(f(x+h)-f(x-h))/(2*h),d2=(f:(x:number)=>number,x:number,h=1e-3)=>(f(x+h)-2*f(x)+f(x-h))/h**2;
+close(gauss(z=>(3+Math.sqrt(3)*z)**2),12,1e-7);answer('calc-conditional-square','$12$');
+close(gauss(z=>Math.exp(.4+Math.sqrt(2)*z)),Math.exp(1.4),1e-7);answer('calc-conditional-exponential','$e^{W_1+1}$');
+for(const t of [.1,1,3]){close(d1(x=>x**3,t),3*Math.cbrt(t**3)**2,1e-6);close(3*Math.cbrt(0)**2,0);}answer('calc-square-root-drift-nonuniqueness','Both $X_t=0$ and $X_t=t^3$ are solutions.');
+{const xs=range(61).map(i=>(i-30)/10);for(const x of xs)for(const y of xs)assert.ok(Math.abs(Math.sqrt(Math.abs(x))-Math.sqrt(Math.abs(y)))<=Math.sqrt(Math.abs(x-y))+1e-12);for(const e of [1e-3,1e-6])close(integrate(v=>1,Math.log(e),0,10),-Math.log(e));}
+answer('calc-square-root-diffusion-uniqueness','Pathwise uniqueness holds, because $|\\sqrt{|x|}-\\sqrt{|y|}|\\le|x-y|^{1/2}$.');
+// Discrete identity W_T²=Σ(ΔW)²+2ΣWΔW on arbitrary paths, plus the variance check.
+{const inc=[.3,-.7,1.1,.2,-.4];let w=0,s=0;for(const d of inc){s+=2*w*d;w+=d;}close(w*w,s+sum(inc.map(d=>d*d)));for(const T of [1,3])close(gauss(z=>(T*z*z-T)**2),integrate(u=>4*u,0,T),1e-6);}
+answer('calc-represent-squared-terminal','$T$ and $2W_s$');
+// Two-step sign model: every previsible sum against w is orthogonal to b.
+{const signs=[-1,1];for(const h of [[1,2,-3],[.5,-1,4]]){let e=0;for(const w1 of signs)for(const b1 of signs)for(const w2 of signs)for(const b2 of signs)e+=(b1+b2)*(h[0]*w1+(h[1]*w1+h[2]*b1)*w2)/16;close(e,0);}}
+answer('calc-representation-needs-filtration','No, because $E[B_T\\int_0^TH_s\\,dW_s]=0$ for every such $H$.');
+{const r=.3,T=2,forms=[(t:number,x:number)=>Math.exp(-r*(T-t))*(x*x+T-t),(t:number,x:number)=>Math.exp(-r*(T-t))*x*x,(t:number,x:number)=>Math.exp(r*(T-t))*(x*x+T-t),(t:number,x:number)=>x*x+T-t];
+ assert.deepEqual(forms.map(u=>[[.5,1],[1,-2]].every(([t,x])=>Math.abs(d1(s=>u(s,x),t)+.5*d2(y=>u(t,y),x)-r*u(t,x))<1e-5)),[true,false,false,false]);}
+answer('calc-discounted-quadratic-payoff','$e^{-r(T-t)}(x^2+T-t)$');
+{const T=2,u=(t:number,x:number)=>x*x*(T-t)+(T-t)**2/2;for(const [t,x] of [[.5,1],[1,-2]]){close(u(t,x),integrate(s=>x*x+s-t,t,T),1e-8);close(d1(s=>u(s,x),t)+.5*d2(y=>u(t,y),x)+x*x,0,1e-5);}}
+answer('calc-running-cost','$u=x^2(T-t)+\\frac12(T-t)^2$, with $u_t+\\frac12u_{xx}+x^2=0$');
+{const f=(x:number)=>Math.exp(-2*x);for(const x of [-.5,.2])close(d1(f,x)+.5*d2(f,x),0,1e-5);close((f(0)-f(-1))/(f(1)-f(-1)),1/(1+Math.exp(-2)));
+ // Independent drifted-walk approximation on a mesh of 1/40.
+ const n=81,h=1/40,p=.5*(1+h),q0=(1-p)/p;assert.ok(Math.abs((1-q0**40)/(1-q0**(n-1))-1/(1+Math.exp(-2)))<1e-3);}
+answer('calc-drifted-exit-probability','$\\frac1{1+e^{-2}}$');
+{const sig=[(x:number)=>2*x,(x:number)=>2*x*x,(x:number)=>4*x,(x:number)=>Math.SQRT2*x];assert.deepEqual(sig.map(s=>[.5,2,3].every(x=>Math.abs(s(x)**2/2-2*x*x)<1e-9)),[true,false,false,false]);}
+answer('calc-read-coefficients','$dX_t=3X_t\\,dt+2X_t\\,dW_t$');
+{const ps=[(x:number)=>Math.exp(-(x**4)/4),(x:number)=>Math.exp(-(x**4)/2),(x:number)=>Math.exp(-x*x),(x:number)=>Math.exp(x**4/2)];assert.deepEqual(ps.map(p=>[.4,-1.1].every(x=>Math.abs(.5*d1(p,x)+x**3*p(x))<1e-6)),[false,true,false,false]);}
+answer('calc-quartic-potential-density','$e^{-x^4/2}$');
+{const v=(t:number,x:number)=>Phi((x+t)/Math.sqrt(t));for(const [t,x] of [[1,.3],[2,-1]]){const vt=d1(s=>v(s,x),t),vx=d1(y=>v(t,y),x),vxx=d2(y=>v(t,y),x,.01);assert.ok(Math.abs(vt-vx-.5*vxx)<1e-4);assert.ok(Math.abs(vt+vx-.5*vxx)>1e-2);}}
+answer('calc-backward-in-starting-point','$v=\\Phi(\\frac{x+\\tau}{\\sqrt\\tau})$, with $v_\\tau=v_x+\\frac12v_{xx}$');
+{const L=(b:number,a:number,x:number)=>[b,2*b*x+a];assert.deepEqual([[2,9],[4,9],[2,4.5],[2,18]].map(([b,a])=>[0,1,-3].every(x=>L(b,a,x)[0]===2&&L(b,a,x)[1]===4*x+9)),[true,false,false,false]);}
+answer('calc-coefficients-from-martingales','$2$ and $9$');
+// Squared-increment sums of 2W concentrate at 4T: exact mean 4T and variance 32T²/n, incompatible with T.
+for(const n of [1e3,1e6]){const T=1.5;close(n*4*(T/n),4*T,1e-9);assert.ok(Math.sqrt(32*T*T/n)<3*T/10);}answer('calc-volatility-survives-measure-change','No, because $[2W]_T=4T$ almost surely under every equivalent $Q$.');
+close(gauss(z=>2*z*z*Math.exp(Math.SQRT2*z-1)),6,1e-7);answer('calc-tilted-second-moment','$6$');
+// Radial check: 1/r is harmonic in three dimensions; its mean under B_t started at radius 1 decreases from 1.
+{const inv=(r:number)=>1/r;for(const r of [.7,2])close(d2(inv,r)+2/r*d1(inv,r),0,1e-4);const mean=(t:number)=>integrate(r=>1/r*r*Math.sqrt(2/(Math.PI*t))*Math.exp(-(r*r+1)/(2*t))*Math.sinh(r/t),1e-9,1+12*Math.sqrt(t),40000);for(const t of [.5,2,10])close(mean(t),2*Phi(1/Math.sqrt(t))-1,1e-5);assert.ok(mean(10)<mean(2)&&mean(2)<1);}
+answer('calc-strict-local-martingale','$M$ is a supermartingale but not a martingale, although it is bounded in $L^2$.');
+close(integrate(s=>s*s,0,3),9,1e-6);close(2*(1-Phi(1)),.3174,1e-4);answer('calc-maximum-of-gaussian-martingale','$0.3174$');
+// Discrete Tanaka identity on all sign walks: the correction grows only at zero and has positive mean.
+{let mean=0;for(const m of range(1024)){let s=0,integral=0,local=0;for(let i=0;i<10;i++){const e=(m>>i)&1?1:-1,sg=Math.sign(s);const before=s;s+=e;integral+=sg*e;const gain=Math.abs(s)-integral-local;if(gain){assert.equal(before,0);assert.equal(gain,1);local+=gain;}}mean+=local/1024;}assert.ok(mean>1);close(gauss(Math.abs),Math.sqrt(2/Math.PI),1e-6);}
+answer('calc-absolute-value-decomposition','$\\int_0^t\\operatorname{sgn}(W_s)\\,dW_s+L_t$, with $L$ increasing only when $W=0$');
+{let m=0;const n=20000,h=1/n;for(let i=0;i<n;i++){const f=(t:number,y:number)=>y+2*t,t=i*h,k1=f(t,m),k2=f(t+h/2,m+h/2*k1);m+=h*k2;}close(m,2*(Math.E-2),1e-7);}answer('calc-affine-sde-second-moment','$2(e-2)$');
+close(gauss(z=>((z*z-1)/2)**2),1/2,1e-7);close(Math.min(...range(101).map(i=>(((i-50)/10)**2-1)/2)),-1/2);answer('calc-skewed-ito-integral','$1/2$ and $-1/2$');
+
 assert.equal(checked.size,stage3bQuestions.length);
 console.log(`PASS: ${checked.size}/${stage3bQuestions.length} Stage 3B keys cross-checked by enumeration, exact sums, quadrature or explicit laws. Limit theorems and statements over all laws rest on the derivations in the ledger; finite checks are supplementary.`);
