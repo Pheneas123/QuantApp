@@ -4931,5 +4931,985 @@
       "thm-ito-formula"
     ],
     "difficulty": "medium"
+  },
+  {
+    "id": "s3b-prog-switch-fallthrough",
+    "difficultyRationale": "Single trace of one control structure.",
+    "verificationBasis": "Control jumps to case 2 and prints B. There is no break, so execution continues into case 3 and prints C. The break then leaves the switch, so D is not printed. Case labels are entry points; they do not end the previous case.",
+    "overlapReview": "No existing item covers switch statements.",
+    "objectiveReview": "Directly assesses: lo-cpp-conversions-control-flow. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. References: prog-switch-fallthrough; the full derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3b-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "B",
+        "accepted": false,
+        "review": "Assumes each case ends itself."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "BC",
+        "accepted": true,
+        "review": "Enters at 2 and leaves at the break after C."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "BCD",
+        "accepted": false,
+        "review": "Ignores the break."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "ABC",
+        "accepted": false,
+        "review": "Starts at the first label."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Finite and numerical checks support the recorded argument; they do not prove limit theorems or statements over all laws.",
+    "sources": [
+      "Explicit derivation in this record; executable checks in scripts/verify-stage3b-code.ts"
+    ],
+    "assumptionsChecked": "Complete C++20 program.",
+    "objectiveIds": [
+      "lo-cpp-conversions-control-flow"
+    ],
+    "familyId": "s3b-prog-switch-fallthrough",
+    "knowledgeIds": [
+      "prog-switch-fallthrough"
+    ],
+    "difficulty": "easy"
+  },
+  {
+    "id": "s3b-prog-signed-unsigned-comparison",
+    "difficultyRationale": "Requires applying the usual arithmetic conversions to one of two comparisons.",
+    "verificationBasis": "In the first comparison the int operand is converted to unsigned int. The value -1 becomes 4294967295, which is not less than 1, so the result is 0. The second comparison uses two int values and gives 1. The conversion is well defined; the result is surprising but not undefined behaviour.",
+    "overlapReview": "prog-signed-overflow concerns undefined signed arithmetic; this conversion is defined.",
+    "objectiveReview": "Directly assesses: lo-cpp-conversions-control-flow. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. References: prog-signed-unsigned; the full derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3b-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "1 1",
+        "accepted": false,
+        "review": "Ignores the conversion."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "1 0",
+        "accepted": false,
+        "review": "Reverses the two results."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "0 1",
+        "accepted": true,
+        "review": "Only the mixed comparison converts -1."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "0 0",
+        "accepted": false,
+        "review": "The second comparison has no unsigned operand."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Finite and numerical checks support the recorded argument; they do not prove limit theorems or statements over all laws.",
+    "sources": [
+      "Explicit derivation in this record; executable checks in scripts/verify-stage3b-code.ts"
+    ],
+    "assumptionsChecked": "int and unsigned int have the same 32-bit width.",
+    "objectiveIds": [
+      "lo-cpp-conversions-control-flow"
+    ],
+    "familyId": "s3b-prog-signed-unsigned-comparison",
+    "knowledgeIds": [
+      "prog-signed-unsigned"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "s3b-prog-accumulate-initial-type",
+    "difficultyRationale": "Requires tracking template type deduction through repeated conversion.",
+    "verificationBasis": "The accumulator has the type of the initial value, here int. Each step computes 0 + 0.6 as a double and stores it in an int, which truncates it to 0. The final result is therefore 0. Passing 0.0 makes the accumulator a double and gives 1.8. Truncation happens at every step, not once at the end.",
+    "overlapReview": "Existing STL items concern ranges and invalidation, not accumulator types.",
+    "objectiveReview": "Directly assesses: lo-cpp-algorithm-contracts. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. References: prog-algorithm-contracts; the full derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3b-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "1.8",
+        "accepted": false,
+        "review": "Requires a double initial value."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "1",
+        "accepted": false,
+        "review": "Truncates only the final total."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "2",
+        "accepted": false,
+        "review": "Rounds the final total."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "0",
+        "accepted": true,
+        "review": "Every partial sum is truncated to 0."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Finite and numerical checks support the recorded argument; they do not prove limit theorems or statements over all laws.",
+    "sources": [
+      "Explicit derivation in this record; executable checks in scripts/verify-stage3b-code.ts"
+    ],
+    "assumptionsChecked": "Complete C++20 program; default formatting.",
+    "objectiveIds": [
+      "lo-cpp-algorithm-contracts"
+    ],
+    "familyId": "s3b-prog-accumulate-initial-type",
+    "knowledgeIds": [
+      "prog-algorithm-contracts"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "s3b-prog-sort-comparator-contract",
+    "difficultyRationale": "Requires recognising a library precondition that the compiler need not diagnose.",
+    "verificationBasis": "std::sort requires a comparator that induces a strict weak ordering, so comp(a, a) must be false. With <= it is true. Violating this precondition makes the behaviour undefined, even if a particular run appears to sort correctly. Using a < b fixes the call.",
+    "overlapReview": "Existing STL items do not test comparator requirements.",
+    "objectiveReview": "Directly assesses: lo-cpp-algorithm-contracts. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. References: prog-algorithm-contracts; the full derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3b-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "Nothing: it is guaranteed to sort in ascending order.",
+        "accepted": false,
+        "review": "Apparent success is not guaranteed."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "It sorts in descending order.",
+        "accepted": false,
+        "review": "The direction of the comparison is ascending."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "The comparator returns true for equal elements, so the behaviour is undefined.",
+        "accepted": true,
+        "review": "Irreflexivity fails, so the precondition is broken."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "It fails to compile because a lambda cannot be a comparator.",
+        "accepted": false,
+        "review": "Lambdas are valid comparators."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Finite and numerical checks support the recorded argument; they do not prove limit theorems or statements over all laws.",
+    "sources": [
+      "Explicit derivation in this record; executable checks in scripts/verify-stage3b-code.ts"
+    ],
+    "assumptionsChecked": "C++20 library requirements; the vector contains equal elements.",
+    "objectiveIds": [
+      "lo-cpp-algorithm-contracts"
+    ],
+    "familyId": "s3b-prog-sort-comparator-contract",
+    "knowledgeIds": [
+      "prog-algorithm-contracts"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "s3b-prog-member-initialisation-order",
+    "difficultyRationale": "Requires knowing that declaration order overrides the written order.",
+    "verificationBasis": "Non-static members are initialised in the order in which the class declares them, not in the order of the initialiser list. Here a is initialised before b, so a(b) reads an indeterminate value, which is undefined behaviour. Writing a(x) removes the dependency.",
+    "overlapReview": "Existing construction items concern base classes and virtual dispatch.",
+    "objectiveReview": "Directly assesses: lo-cpp-object-construction. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. References: prog-member-order; the full derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3b-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "a is initialised first, from the still uninitialised b.",
+        "accepted": true,
+        "review": "Declaration order puts a before b."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "b is initialised first, but a receives a reference to it.",
+        "accepted": false,
+        "review": "a is an int, not a reference."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "Members of type int cannot appear in an initialiser list.",
+        "accepted": false,
+        "review": "Fundamental types can be initialised this way."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "x is destroyed before the list is evaluated.",
+        "accepted": false,
+        "review": "The parameter lives throughout the constructor."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Finite and numerical checks support the recorded argument; they do not prove limit theorems or statements over all laws.",
+    "sources": [
+      "Explicit derivation in this record; executable checks in scripts/verify-stage3b-code.ts"
+    ],
+    "assumptionsChecked": "Automatic object s; int members have no default value.",
+    "objectiveIds": [
+      "lo-cpp-object-construction"
+    ],
+    "familyId": "s3b-prog-member-initialisation-order",
+    "knowledgeIds": [
+      "prog-member-order"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "s3b-prog-nonvirtual-destructor",
+    "difficultyRationale": "Requires combining the default deleter with the polymorphic deletion rule.",
+    "verificationBasis": "std::unique_ptr<Base> uses std::default_delete<Base>, which deletes through a Base*. The object is really a Derived and Base's destructor is not virtual, so the deletion is undefined behaviour. A virtual destructor in Base fixes it. A shared_ptr created by make_shared<Derived> would store the right deleter, but unique_ptr does not.",
+    "overlapReview": "The construction-dispatch item already has a virtual destructor and asks for output; this one tests its absence.",
+    "objectiveReview": "Directly assesses: lo-cpp-object-construction. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. References: prog-polymorphic-deletion; the full derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3b-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "Nothing: unique_ptr remembers the original type Derived.",
+        "accepted": false,
+        "review": "Only the static type Base is stored."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "Derived does not override f, so it cannot be instantiated.",
+        "accepted": false,
+        "review": "An inherited virtual function need not be overridden."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "The conversion from unique_ptr<Derived> to unique_ptr<Base> does not compile.",
+        "accepted": false,
+        "review": "The converting move constructor exists."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "Base has no virtual destructor, so destroying p has undefined behaviour.",
+        "accepted": true,
+        "review": "Deletion through a base without a virtual destructor is undefined."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Finite and numerical checks support the recorded argument; they do not prove limit theorems or statements over all laws.",
+    "sources": [
+      "Explicit derivation in this record; executable checks in scripts/verify-stage3b-code.ts"
+    ],
+    "assumptionsChecked": "Default deleter; p is destroyed at the end of main.",
+    "objectiveIds": [
+      "lo-cpp-object-construction"
+    ],
+    "familyId": "s3b-prog-nonvirtual-destructor",
+    "knowledgeIds": [
+      "prog-polymorphic-deletion"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "s3b-prog-structured-binding-copy",
+    "difficultyRationale": "Two short declarations with one difference.",
+    "verificationBasis": "The declaration auto [a, b] copies p, and a names a member of that hidden copy. Assigning 9 leaves p unchanged. The declaration auto& [c, d] binds to p itself, so d = 7 changes p.second. The output is 1 7.",
+    "overlapReview": "The decltype item concerns deduction for variables; structured bindings are new.",
+    "objectiveReview": "Directly assesses: lo-cpp-ranges-bindings. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. References: prog-structured-bindings; the full derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3b-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "1 7",
+        "accepted": true,
+        "review": "Copy for a, reference for d."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "9 7",
+        "accepted": false,
+        "review": "Treats both as references."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "9 2",
+        "accepted": false,
+        "review": "Reverses the two effects."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "1 2",
+        "accepted": false,
+        "review": "Treats both as copies."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Finite and numerical checks support the recorded argument; they do not prove limit theorems or statements over all laws.",
+    "sources": [
+      "Explicit derivation in this record; executable checks in scripts/verify-stage3b-code.ts"
+    ],
+    "assumptionsChecked": "Complete C++20 program.",
+    "objectiveIds": [
+      "lo-cpp-ranges-bindings"
+    ],
+    "familyId": "s3b-prog-structured-binding-copy",
+    "knowledgeIds": [
+      "prog-structured-bindings"
+    ],
+    "difficulty": "easy"
+  },
+  {
+    "id": "s3b-prog-lazy-transform-view",
+    "difficultyRationale": "Requires combining lazy evaluation with aliasing of the underlying vector.",
+    "verificationBasis": "A transform view stores a view of v and the function, not computed results. Creating it calls nothing. After v[0] = 7, dereferencing the first iterator calls the lambda once on the current value 7 and gives 70. The other elements are never transformed, so calls is 1.",
+    "overlapReview": "The span item tests lifetime; this one tests lazy evaluation.",
+    "objectiveReview": "Directly assesses: lo-cpp-ranges-bindings. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. References: prog-lazy-views; the full derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3b-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "10 3",
+        "accepted": false,
+        "review": "Eager evaluation of all elements."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "70 1",
+        "accepted": true,
+        "review": "One call on the current first element."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "70 3",
+        "accepted": false,
+        "review": "Would need all elements to be read."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "10 1",
+        "accepted": false,
+        "review": "Uses a value stored at creation."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Finite and numerical checks support the recorded argument; they do not prove limit theorems or statements over all laws.",
+    "sources": [
+      "Explicit derivation in this record; executable checks in scripts/verify-stage3b-code.ts"
+    ],
+    "assumptionsChecked": "v outlives the view and is not resized.",
+    "objectiveIds": [
+      "lo-cpp-ranges-bindings"
+    ],
+    "familyId": "s3b-prog-lazy-transform-view",
+    "knowledgeIds": [
+      "prog-lazy-views"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "s3b-prog-for-else-no-break",
+    "difficultyRationale": "Short trace of one control structure.",
+    "verificationBasis": "The else clause of a for loop runs when the loop finishes without break. No element is divisible by 5, so break never executes and none is printed once. The last line then prints done. The else belongs to the for, not to the if, so it does not run once for each element.",
+    "overlapReview": "No existing Python item covers loop else clauses.",
+    "objectiveReview": "Directly assesses: lo-python-scope-control. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. References: prog-python-loop-else; the full derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3b-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "done",
+        "accepted": false,
+        "review": "Would require break without output."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "hit done",
+        "accepted": false,
+        "review": "No multiple of 5 occurs."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "none done",
+        "accepted": true,
+        "review": "The loop ends normally."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "none none none done",
+        "accepted": false,
+        "review": "Attaches else to the if."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Finite and numerical checks support the recorded argument; they do not prove limit theorems or statements over all laws.",
+    "sources": [
+      "Explicit derivation in this record; executable checks in scripts/verify-stage3b-code.ts"
+    ],
+    "assumptionsChecked": "Indentation as shown.",
+    "objectiveIds": [
+      "lo-python-scope-control"
+    ],
+    "familyId": "s3b-prog-for-else-no-break",
+    "knowledgeIds": [
+      "prog-python-loop-else"
+    ],
+    "difficulty": "easy"
+  },
+  {
+    "id": "s3b-prog-unbound-local",
+    "difficultyRationale": "Requires knowing that scope is decided for the whole function body.",
+    "verificationBasis": "An assignment to x anywhere in the body makes x local to the whole function, unless it is declared global or nonlocal. At print(x) the local name has no value yet, so Python raises UnboundLocalError. It does not fall back to the global variable, even though the assignment is on a later line.",
+    "overlapReview": "The closure item concerns late binding; this one concerns local scope.",
+    "objectiveReview": "Directly assesses: lo-python-scope-control. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. References: prog-python-local-scope; the full derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3b-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "It prints 1 and the global x becomes 2.",
+        "accepted": false,
+        "review": "Needs a global declaration."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "It prints 1 and the global x stays 1.",
+        "accepted": false,
+        "review": "Would hold without the assignment in f."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "It prints None.",
+        "accepted": false,
+        "review": "An unassigned local has no default."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "It raises UnboundLocalError at print(x).",
+        "accepted": true,
+        "review": "x is local throughout f."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Finite and numerical checks support the recorded argument; they do not prove limit theorems or statements over all laws.",
+    "sources": [
+      "Explicit derivation in this record; executable checks in scripts/verify-stage3b-code.ts"
+    ],
+    "assumptionsChecked": "No global or nonlocal declaration.",
+    "objectiveIds": [
+      "lo-python-scope-control"
+    ],
+    "familyId": "s3b-prog-unbound-local",
+    "knowledgeIds": [
+      "prog-python-local-scope"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "s3b-prog-equal-numeric-keys",
+    "difficultyRationale": "Requires key equality across types and the rule for the retained key.",
+    "verificationBasis": "Dictionary keys are matched by hash and equality. In Python 1 == 1.0 == True, and the three values have the same hash, so they address one entry. Later values replace the stored value, but the original key object 1 is kept. The dictionary is {1: 'c'}.",
+    "overlapReview": "The hashability item concerns a mutable member of a key; this one concerns equal keys of different types.",
+    "objectiveReview": "Directly assesses: lo-python-containers-aliasing. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. References: prog-python-dict-keys; the full derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3b-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "3 {1: 'a', 1.0: 'b', True: 'c'}",
+        "accepted": false,
+        "review": "Treats types as part of key identity."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "1 {1: 'c'}",
+        "accepted": true,
+        "review": "One entry with the first key and last value."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "1 {True: 'c'}",
+        "accepted": false,
+        "review": "The first key object is kept."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "2 {1: 'b', True: 'c'}",
+        "accepted": false,
+        "review": "bool is also equal to 1."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Finite and numerical checks support the recorded argument; they do not prove limit theorems or statements over all laws.",
+    "sources": [
+      "Explicit derivation in this record; executable checks in scripts/verify-stage3b-code.ts"
+    ],
+    "assumptionsChecked": "CPython-independent language semantics for numeric hashing.",
+    "objectiveIds": [
+      "lo-python-containers-aliasing"
+    ],
+    "familyId": "s3b-prog-equal-numeric-keys",
+    "knowledgeIds": [
+      "prog-python-dict-keys"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "s3b-prog-repeated-row-alias",
+    "difficultyRationale": "Requires separating mutation of a shared object from rebinding one slot.",
+    "verificationBasis": "Repeating the outer list repeats a reference to one inner list. Changing grid[0][1] therefore appears in all three rows. Assigning grid[2] replaces only the third reference with a new list and does not alter the shared one. Building the rows with a list comprehension gives independent rows.",
+    "overlapReview": "The shallow-copy and deepcopy items copy lists; this one creates aliases by repetition.",
+    "objectiveReview": "Directly assesses: lo-python-containers-aliasing. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. References: prog-python-repetition; the full derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3b-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "[[0, 5], [0, 5], [8, 8]]",
+        "accepted": true,
+        "review": "Shared mutation in two rows, replacement in the third."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "[[0, 5], [0, 0], [8, 8]]",
+        "accepted": false,
+        "review": "Treats the rows as independent."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "[[8, 8], [8, 8], [8, 8]]",
+        "accepted": false,
+        "review": "Treats the replacement as a mutation."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "[[0, 5], [0, 5], [0, 5]]",
+        "accepted": false,
+        "review": "Ignores the last assignment."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Finite and numerical checks support the recorded argument; they do not prove limit theorems or statements over all laws.",
+    "sources": [
+      "Explicit derivation in this record; executable checks in scripts/verify-stage3b-code.ts"
+    ],
+    "assumptionsChecked": "Integers are immutable, so the inner repetition is harmless.",
+    "objectiveIds": [
+      "lo-python-containers-aliasing"
+    ],
+    "familyId": "s3b-prog-repeated-row-alias",
+    "knowledgeIds": [
+      "prog-python-repetition"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "s3b-prog-elementwise-versus-matmul",
+    "difficultyRationale": "Requires two different product rules and their orientations.",
+    "verificationBasis": "The * operator is elementwise. The shape (2,) broadcasts as a row, so column 0 is multiplied by 1 and column 1 by 2. The @ operator treats a one-dimensional left operand as a row vector: [1*1+2*100, 1*10+2*1000] = [201, 2010]. The product A @ a would give [21, 2100].",
+    "overlapReview": "The broadcast item adds arrays; no existing item covers matrix multiplication.",
+    "objectiveReview": "Directly assesses: lo-numpy-dtypes-products. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. References: prog-numpy-products; the full derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3b-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "[[1, 20], [100, 2000]] [201, 2010]",
+        "accepted": true,
+        "review": "Columns are scaled by * and rows combined by @."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "[[1, 10], [200, 2000]] [201, 2010]",
+        "accepted": false,
+        "review": "Scales rows instead of columns."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "[[1, 20], [100, 2000]] [21, 2100]",
+        "accepted": false,
+        "review": "Uses A @ a."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "[201, 2010] [201, 2010]",
+        "accepted": false,
+        "review": "Treats * as a matrix product."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Finite and numerical checks support the recorded argument; they do not prove limit theorems or statements over all laws.",
+    "sources": [
+      "Explicit derivation in this record; executable checks in scripts/verify-stage3b-code.ts"
+    ],
+    "assumptionsChecked": "Integer arrays without overflow.",
+    "objectiveIds": [
+      "lo-numpy-dtypes-products"
+    ],
+    "familyId": "s3b-prog-elementwise-versus-matmul",
+    "knowledgeIds": [
+      "prog-numpy-products"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "s3b-prog-uint8-array-wraparound",
+    "difficultyRationale": "Requires contrasting elementwise and reduction dtypes.",
+    "verificationBasis": "Adding two uint8 arrays gives a uint8 array, so 200 + 100 = 300 is reduced modulo 256 to 44. By default, sum accumulates small unsigned integers in the platform's default unsigned integer type, so the two sums are 210 and 120 and their total is 330. Array addition does not saturate at 255 or promote to a wider type.",
+    "overlapReview": "No existing NumPy item covers fixed-width overflow.",
+    "objectiveReview": "Directly assesses: lo-numpy-dtypes-products. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. References: prog-numpy-integer-dtypes; the full derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3b-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "[300, 30] 330",
+        "accepted": false,
+        "review": "Assumes promotion of the elementwise sum."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "[255, 30] 330",
+        "accepted": false,
+        "review": "Assumes saturation."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "[44, 30] 330",
+        "accepted": true,
+        "review": "Wraps elementwise but not in the reduction."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "[44, 30] 74",
+        "accepted": false,
+        "review": "Assumes the reduction also wraps."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Finite and numerical checks support the recorded argument; they do not prove limit theorems or statements over all laws.",
+    "sources": [
+      "Explicit derivation in this record; executable checks in scripts/verify-stage3b-code.ts"
+    ],
+    "assumptionsChecked": "Default sum dtype on a 32-bit or 64-bit platform.",
+    "objectiveIds": [
+      "lo-numpy-dtypes-products"
+    ],
+    "familyId": "s3b-prog-uint8-array-wraparound",
+    "knowledgeIds": [
+      "prog-numpy-integer-dtypes"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "s3b-prog-quadratic-merge-recurrence",
+    "difficultyRationale": "Requires summing a recursion tree.",
+    "verificationBasis": "At depth $j$ there are $2^j$ subproblems of size $n/2^j$, which contribute $2^j(n/2^j)^2=n^2/2^j$. The level costs form a geometric series bounded by $2n^2$, and the top level alone costs $n^2$, so $T(n)=\\Theta(n^2)$. A logarithmic factor appears when all levels cost the same, as in $2T(n/2)+n$.",
+    "overlapReview": "The geometric-loop item sums a loop; no existing item solves a divide-and-conquer recurrence.",
+    "objectiveReview": "Directly assesses: lo-programming-algorithms-and-complexity. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. References: prog-divide-conquer; the full derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3b-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "$\\Theta(n\\log n)$",
+        "accepted": false,
+        "review": "Correct for a linear combining step."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "$\\Theta(n^2\\log n)$",
+        "accepted": false,
+        "review": "Would need equal level costs."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "$\\Theta(n^3)$",
+        "accepted": false,
+        "review": "Bounds each level too loosely."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "$\\Theta(n^2)$",
+        "accepted": true,
+        "review": "The top level dominates a geometric series."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Finite and numerical checks support the recorded argument; they do not prove limit theorems or statements over all laws.",
+    "sources": [
+      "Explicit derivation in this record; executable checks in scripts/verify-stage3b-code.ts"
+    ],
+    "assumptionsChecked": "Powers of two; unit-cost steps.",
+    "objectiveIds": [
+      "lo-programming-algorithms-and-complexity"
+    ],
+    "familyId": "s3b-prog-quadratic-merge-recurrence",
+    "knowledgeIds": [
+      "prog-divide-conquer"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "s3b-prog-dijkstra-negative-edge",
+    "difficultyRationale": "Requires a full trace, a check of tie-breaking and an independent shortest path.",
+    "verificationBasis": "The algorithm finalises a at 2, then relaxes a→c to give c distance 3. Vertices b and c are now tied at 3. Whichever comes first, a is already final, so the path s→b→a of length 1 cannot update it. The reported distance is 3, while s→b→a→c has length 3-2+1=2. Finalisation is justified only when no later edge can reduce a distance, which nonnegative weights guarantee. There is no negative cycle, so the true distance exists.",
+    "overlapReview": "No existing item covers graph algorithms.",
+    "objectiveReview": "Directly assesses: lo-shortest-path-conditions. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. References: prog-dijkstra-condition; the full derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3b-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "3 and 3",
+        "accepted": false,
+        "review": "The path through b is shorter."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "3 and 2",
+        "accepted": true,
+        "review": "Finalising a too early propagates to c."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "2 and 2",
+        "accepted": false,
+        "review": "The algorithm cannot update a."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "2 and 3",
+        "accepted": false,
+        "review": "Reverses the two values."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Finite and numerical checks support the recorded argument; they do not prove limit theorems or statements over all laws.",
+    "sources": [
+      "Explicit derivation in this record; executable checks in scripts/verify-stage3b-code.ts"
+    ],
+    "assumptionsChecked": "No negative cycle; ties do not affect the result.",
+    "objectiveIds": [
+      "lo-shortest-path-conditions"
+    ],
+    "familyId": "s3b-prog-dijkstra-negative-edge",
+    "knowledgeIds": [
+      "prog-dijkstra-condition"
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "s3b-prog-unsigned-countdown",
+    "difficultyRationale": "Requires joining unsigned wraparound with a loop condition and an index bound.",
+    "verificationBasis": "std::size_t is unsigned, so i >= 0 is always true. After index 0, --i wraps to the largest size_t value, which is well defined, but reading v[i] there is out of bounds and undefined behaviour. One fix is for (std::size_t i = v.size(); i-- > 0;), which also handles an empty vector.",
+    "overlapReview": "The off-by-one item has a range that is one too long; this fault comes from an unsigned type.",
+    "objectiveReview": "Directly assesses: lo-programming-debugging-and-code-analysis. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. References: prog-unsigned-loop; the full derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3b-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "It skips the last element.",
+        "accepted": false,
+        "review": "The loop starts at the last index."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "It skips the first element.",
+        "accepted": false,
+        "review": "Index 0 is read before the wrap."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "The condition is always true, and the loop then reads outside v.",
+        "accepted": true,
+        "review": "Unsigned values are never negative."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "Nothing: it stops after index 0.",
+        "accepted": false,
+        "review": "It would need a signed index."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Finite and numerical checks support the recorded argument; they do not prove limit theorems or statements over all laws.",
+    "sources": [
+      "Explicit derivation in this record; executable checks in scripts/verify-stage3b-code.ts"
+    ],
+    "assumptionsChecked": "Non-empty vector whose sum does not overflow.",
+    "objectiveIds": [
+      "lo-programming-debugging-and-code-analysis"
+    ],
+    "familyId": "s3b-prog-unsigned-countdown",
+    "knowledgeIds": [
+      "prog-unsigned-loop"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "s3b-prog-remove-during-iteration",
+    "difficultyRationale": "Requires tracking an index over a shrinking list.",
+    "verificationBasis": "The loop keeps an index into the same list. At index 1 it removes the first 2, and the remaining elements shift left to [1, 2, 3]. The next index is 2, which holds 3, so the second 2 is never tested. Lists do not detect this change. Iterating over a copy or building a filtered list avoids the skip.",
+    "overlapReview": "The alias item asks for a safe replacement; this one asks for the result of the faulty loop.",
+    "objectiveReview": "Directly assesses: lo-programming-debugging-and-code-analysis. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. References: prog-list-mutation-loop; the full derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3b-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "[1, 3]",
+        "accepted": false,
+        "review": "Assumes every 2 is tested."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "[1, 2, 3]",
+        "accepted": true,
+        "review": "The second 2 shifts into an already visited position."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "[1, 2, 2, 3]",
+        "accepted": false,
+        "review": "One element is removed."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "It raises RuntimeError.",
+        "accepted": false,
+        "review": "That error is raised for dictionaries and sets that change size."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Finite and numerical checks support the recorded argument; they do not prove limit theorems or statements over all laws.",
+    "sources": [
+      "Explicit derivation in this record; executable checks in scripts/verify-stage3b-code.ts"
+    ],
+    "assumptionsChecked": "List iteration in Python 3.",
+    "objectiveIds": [
+      "lo-programming-debugging-and-code-analysis"
+    ],
+    "familyId": "s3b-prog-remove-during-iteration",
+    "knowledgeIds": [
+      "prog-list-mutation-loop"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "s3b-prog-finite-difference-step",
+    "difficultyRationale": "Requires interpreting two error sources and minimising their sum.",
+    "verificationBasis": "The truncation error is at most $Mh/2$ by Taylor's theorem, and the two evaluation errors contribute at most $2\\delta/h$. Setting the derivative $\\frac M2-\\frac{2\\delta}{h^2}$ to zero gives $h=2\\sqrt{\\delta/M}$, where the bound equals $2\\sqrt{\\delta M}$. A very small $h$ makes $2\\delta/h$ large. In double precision with values of order 1 this suggests $h$ near $10^{-8}$.",
+    "overlapReview": "Existing numerical items concern sums, variances and exponentials; none concerns derivatives.",
+    "objectiveReview": "Directly assesses: lo-numerical-error-control. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. References: prog-finite-difference-error; the full derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3b-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "$2\\sqrt{\\delta/M}$",
+        "accepted": true,
+        "review": "Balances both terms at 2√(δM)."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "$\\sqrt{\\delta/M}$",
+        "accepted": false,
+        "review": "Gives the larger bound 2.5√(δM)."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "$2\\delta/M$",
+        "accepted": false,
+        "review": "Uses a linear rather than square-root scale."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "The smallest representable $h$",
+        "accepted": false,
+        "review": "The evaluation error term diverges."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Finite and numerical checks support the recorded argument; they do not prove limit theorems or statements over all laws.",
+    "sources": [
+      "Explicit derivation in this record; executable checks in scripts/verify-stage3b-code.ts"
+    ],
+    "assumptionsChecked": "The minimised quantity is the stated bound, not the exact error.",
+    "objectiveIds": [
+      "lo-numerical-error-control"
+    ],
+    "familyId": "s3b-prog-finite-difference-step",
+    "knowledgeIds": [
+      "prog-finite-difference-error"
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "s3b-prog-one-minus-cosine",
+    "difficultyRationale": "Requires locating cancellation in three forms and applying an identity.",
+    "verificationBasis": "The identity $1-\\cos x=2\\sin^2(x/2)$ removes the subtraction of nearly equal numbers, and the last expression gives a value close to $\\frac12$. For $x=10^{-9}$, $\\cos x$ differs from 1 by about $5\\times10^{-19}$, which is below double precision, so cos(x) rounds to 1 and the first two expressions lose all significant digits. The square-root version has the same cancellation.",
+    "overlapReview": "The stable-sum and log-sum-exp items use other remedies.",
+    "objectiveReview": "Directly assesses: lo-numerical-error-control. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. References: prog-cancellation-identities; the full derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3b-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "(1 - math.cos(x)) / x**2",
+        "accepted": false,
+        "review": "The difference rounds to 0."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "1 / x**2 - math.cos(x) / x**2",
+        "accepted": false,
+        "review": "Subtracts two numbers near 10^18."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "(1 - math.sqrt(1 - math.sin(x)**2)) / x**2",
+        "accepted": false,
+        "review": "The square root also rounds to 1."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "2 * math.sin(x / 2)**2 / x**2",
+        "accepted": true,
+        "review": "Involves only products and a quotient."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Finite and numerical checks support the recorded argument; they do not prove limit theorems or statements over all laws.",
+    "sources": [
+      "Explicit derivation in this record; executable checks in scripts/verify-stage3b-code.ts"
+    ],
+    "assumptionsChecked": "Correctly rounded or nearly correctly rounded library functions.",
+    "objectiveIds": [
+      "lo-numerical-error-control"
+    ],
+    "familyId": "s3b-prog-one-minus-cosine",
+    "knowledgeIds": [
+      "prog-cancellation-identities"
+    ],
+    "difficulty": "medium"
   }
 ]

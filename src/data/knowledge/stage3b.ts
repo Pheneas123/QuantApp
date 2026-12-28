@@ -672,5 +672,233 @@ export default [
     "tags": [
       "stage-3b"
     ]
+  },
+  {
+    "id": "prog-switch-fallthrough",
+    "name": "C++ switch fallthrough",
+    "type": "key_result",
+    "category": "Programming",
+    "subcategory": "C++ fundamentals",
+    "statement": "A C++ switch jumps to the matching case label and then runs statements in order until a break, return or the end of the switch. Later case labels do not stop execution. The attribute [[fallthrough]] documents intentional fallthrough.",
+    "assumptions": "C++17 or later for the attribute; default is used only when no case matches.",
+    "tags": [
+      "stage-3b"
+    ]
+  },
+  {
+    "id": "prog-signed-unsigned",
+    "name": "C++ signed and unsigned conversions",
+    "type": "key_result",
+    "category": "Programming",
+    "subcategory": "C++ fundamentals",
+    "statement": "When an int and an unsigned int meet in an arithmetic or comparison operator, the int is converted to unsigned int, modulo $2^N$ for an N-bit type. Thus -1 < 1u is false. The conversion is well defined. std::cmp_less compares the mathematical values instead.",
+    "assumptions": "int and unsigned int have the same width; std::cmp_less requires C++20 and the utility header.",
+    "tags": [
+      "stage-3b"
+    ]
+  },
+  {
+    "id": "prog-algorithm-contracts",
+    "name": "Accumulator types and sort comparators",
+    "type": "key_result",
+    "category": "Programming",
+    "subcategory": "C++ STL and algorithms",
+    "statement": "std::accumulate keeps its running total in the type of the initial value, so an int initial value truncates every partial sum of doubles. std::sort requires a comparator that is a strict weak ordering; in particular comp(a, a) must be false. Using <= breaks this precondition and gives undefined behaviour.",
+    "assumptions": "C++20 standard library.",
+    "tags": [
+      "stage-3b"
+    ]
+  },
+  {
+    "id": "prog-member-order",
+    "name": "C++ member initialisation order",
+    "type": "key_result",
+    "category": "Programming",
+    "subcategory": "C++ object-oriented programming and memory",
+    "statement": "Non-static data members are initialised in the order of their declarations in the class, whatever order the constructor’s initialiser list uses. Bases are initialised before members, and destruction runs in the reverse order. Reading a member before it is initialised can be undefined behaviour.",
+    "assumptions": "Applies to one constructor call for a complete object; virtual bases are initialised first of all.",
+    "tags": [
+      "stage-3b"
+    ]
+  },
+  {
+    "id": "prog-polymorphic-deletion",
+    "name": "Deleting through a base pointer",
+    "type": "key_result",
+    "category": "Programming",
+    "subcategory": "C++ object-oriented programming and memory",
+    "statement": "Deleting a derived object through a pointer to its base is undefined behaviour unless the base destructor is virtual. unique_ptr<Base> with the default deleter performs such a deletion. shared_ptr stores a deleter for the type with which it was created.",
+    "assumptions": "The static type is a base class of the dynamic type; C++20 destroying operator delete is not used.",
+    "tags": [
+      "stage-3b"
+    ]
+  },
+  {
+    "id": "prog-structured-bindings",
+    "name": "C++ structured bindings: copy or reference",
+    "type": "key_result",
+    "category": "Programming",
+    "subcategory": "Modern C++",
+    "statement": "The declaration auto [a, b] = p copies p into a hidden object and names its elements. The declaration auto& [a, b] = p binds to p itself, so assignments through the names change p.",
+    "assumptions": "p is a modifiable pair, tuple or aggregate whose elements are not references.",
+    "tags": [
+      "stage-3b"
+    ]
+  },
+  {
+    "id": "prog-lazy-views",
+    "name": "Lazy C++20 range views",
+    "type": "key_result",
+    "category": "Programming",
+    "subcategory": "Modern C++",
+    "statement": "A std::views::transform view holds a view of its source and a callable. Creating it computes nothing. The callable runs when an iterator is dereferenced, using the current source element, and results are not cached, so reading an element twice calls it twice.",
+    "assumptions": "The source outlives the view and its iterators remain valid.",
+    "tags": [
+      "stage-3b"
+    ]
+  },
+  {
+    "id": "prog-python-loop-else",
+    "name": "Python loop else clauses",
+    "type": "key_result",
+    "category": "Programming",
+    "subcategory": "Python fundamentals",
+    "statement": "The else clause of a Python for or while loop runs if the loop ends without executing break. It also runs when the loop body never executes. A break, return or uncaught exception skips it.",
+    "assumptions": "Python 3.",
+    "tags": [
+      "stage-3b"
+    ]
+  },
+  {
+    "id": "prog-python-local-scope",
+    "name": "Python local scope and UnboundLocalError",
+    "type": "key_result",
+    "category": "Programming",
+    "subcategory": "Python fundamentals",
+    "statement": "An assignment to a name anywhere in a Python function makes that name local to the whole function body, unless it is declared global or nonlocal. Reading it before assignment raises UnboundLocalError.",
+    "assumptions": "Python 3 function scope; class bodies follow different rules.",
+    "tags": [
+      "stage-3b"
+    ]
+  },
+  {
+    "id": "prog-python-dict-keys",
+    "name": "Python dictionary key equality",
+    "type": "key_result",
+    "category": "Programming",
+    "subcategory": "Python data structures",
+    "statement": "A Python dictionary finds a key by hash and equality. Since 1, 1.0 and True are equal and have equal hashes, they share one entry. Assigning to an existing key replaces the value and keeps the original key object.",
+    "assumptions": "Python 3 numeric types.",
+    "tags": [
+      "stage-3b"
+    ]
+  },
+  {
+    "id": "prog-python-repetition",
+    "name": "Python sequence repetition and aliases",
+    "type": "key_result",
+    "category": "Programming",
+    "subcategory": "Python data structures",
+    "statement": "Multiplying a Python list by n repeats references to the same elements. For mutable elements, a change through one position is visible through the others, while assigning to a position replaces only that reference. [[0] * m for _ in range(n)] creates n separate rows.",
+    "assumptions": "Python 3 built-in lists.",
+    "tags": [
+      "stage-3b"
+    ]
+  },
+  {
+    "id": "prog-numpy-products",
+    "name": "NumPy elementwise and matrix products",
+    "type": "key_result",
+    "category": "Programming",
+    "subcategory": "NumPy and scientific Python",
+    "statement": "For NumPy arrays, * multiplies elementwise with broadcasting, and @ is the matrix product. A one-dimensional operand of @ acts as a row vector on the left and a column vector on the right, and the added dimension is removed from the result.",
+    "assumptions": "ndarray operands of at most two dimensions; np.matrix is not used.",
+    "tags": [
+      "stage-3b"
+    ]
+  },
+  {
+    "id": "prog-numpy-integer-dtypes",
+    "name": "NumPy fixed-width integer results",
+    "type": "key_result",
+    "category": "Programming",
+    "subcategory": "NumPy and scientific Python",
+    "statement": "Adding two NumPy arrays of the same integer dtype keeps that dtype, so uint8 results are reduced modulo 256. The default sum and prod reductions accumulate small integer types in the platform’s default signed or unsigned integer type.",
+    "assumptions": "ndarray operands; an explicit dtype argument changes the accumulator.",
+    "tags": [
+      "stage-3b"
+    ]
+  },
+  {
+    "id": "prog-divide-conquer",
+    "name": "Divide-and-conquer recurrences",
+    "type": "key_result",
+    "category": "Programming",
+    "subcategory": "Algorithms and complexity",
+    "statement": "For $T(n)=aT(n/b)+n^d$ with a≥1, b>1 and d≥0, depth j costs $n^d(a/b^d)^j$. Thus $T(n)=\\Theta(n^d)$ if $a<b^d$, $\\Theta(n^d\\log n)$ if $a=b^d$, and $\\Theta(n^{\\log_ba})$ if $a>b^d$.",
+    "assumptions": "n is a power of b and T(1) is a positive constant.",
+    "tags": [
+      "stage-3b"
+    ]
+  },
+  {
+    "id": "prog-dijkstra-condition",
+    "name": "Dijkstra’s algorithm and negative edges",
+    "type": "key_result",
+    "category": "Programming",
+    "subcategory": "Algorithms and complexity",
+    "statement": "Dijkstra’s algorithm finalises the unvisited vertex with the least tentative distance. This is correct when all edge weights are nonnegative, because any later route is at least as long. A negative edge can make a finalised distance too large. Bellman–Ford handles negative edges when no negative cycle is reachable.",
+    "assumptions": "Finite directed graph; each vertex is finalised once.",
+    "tags": [
+      "stage-3b"
+    ]
+  },
+  {
+    "id": "prog-unsigned-loop",
+    "name": "Counting down with unsigned indices",
+    "type": "key_result",
+    "category": "Programming",
+    "subcategory": "Debugging and code analysis",
+    "statement": "An unsigned index is never negative, so i >= 0 is always true, and decrementing zero wraps to the largest value. A safe C++ countdown is for (std::size_t i = n; i-- > 0;), which visits n-1 to 0 and does nothing when n is 0.",
+    "assumptions": "C++ unsigned arithmetic is modular; out-of-range vector operator[] access is undefined behaviour.",
+    "tags": [
+      "stage-3b"
+    ]
+  },
+  {
+    "id": "prog-list-mutation-loop",
+    "name": "Changing a Python list during iteration",
+    "type": "key_result",
+    "category": "Programming",
+    "subcategory": "Debugging and code analysis",
+    "statement": "A Python for loop over a list uses an advancing index. Removing the current element shifts later elements left, so the next one is skipped. Iterate over a copy or build a filtered list. Dictionaries and sets instead raise RuntimeError when iteration continues after a change of size.",
+    "assumptions": "Python 3 built-in containers.",
+    "tags": [
+      "stage-3b"
+    ]
+  },
+  {
+    "id": "prog-finite-difference-error",
+    "name": "Step size for a forward difference",
+    "type": "key_result",
+    "category": "Programming",
+    "subcategory": "Numerical and quantitative programming",
+    "statement": "If $|f''|\\le M$ and each computed value of f has absolute error at most δ, a forward difference with step h has error at most $Mh/2+2\\delta/h$. The bound is smallest at $h=2\\sqrt{\\delta/M}$, where it equals $2\\sqrt{\\delta M}$. Decreasing h further increases the error bound.",
+    "assumptions": "δ, M, h>0; other rounding is ignored; f is twice differentiable between x and x+h.",
+    "tags": [
+      "stage-3b"
+    ]
+  },
+  {
+    "id": "prog-cancellation-identities",
+    "name": "Avoiding cancellation with identities",
+    "type": "key_result",
+    "category": "Programming",
+    "subcategory": "Numerical and quantitative programming",
+    "statement": "Subtracting nearly equal floating-point numbers can remove most correct digits. Rewriting the formula avoids this: $1-\\cos x=2\\sin^2(x/2)$, $\\sqrt{x+1}-\\sqrt x=1/(\\sqrt{x+1}+\\sqrt x)$, and expm1 and log1p handle $e^x-1$ and $\\log(1+x)$ near zero.",
+    "assumptions": "IEEE-754 arithmetic; x>0 in the square-root identity.",
+    "tags": [
+      "stage-3b"
+    ]
   }
 ] satisfies KnowledgeObject[];

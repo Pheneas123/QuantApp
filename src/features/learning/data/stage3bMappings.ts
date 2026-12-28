@@ -611,5 +611,125 @@ export const stage3bMappings: Record<string, ItemMapping> = {
       "lo-stochastic-calculus-ito-integral"
     ],
     "familyId": "s3b-calc-skewed-ito-integral"
+  },
+  "s3b-prog-switch-fallthrough": {
+    "objectiveIds": [
+      "lo-cpp-conversions-control-flow"
+    ],
+    "familyId": "s3b-prog-switch-fallthrough"
+  },
+  "s3b-prog-signed-unsigned-comparison": {
+    "objectiveIds": [
+      "lo-cpp-conversions-control-flow"
+    ],
+    "familyId": "s3b-prog-signed-unsigned-comparison"
+  },
+  "s3b-prog-accumulate-initial-type": {
+    "objectiveIds": [
+      "lo-cpp-algorithm-contracts"
+    ],
+    "familyId": "s3b-prog-accumulate-initial-type"
+  },
+  "s3b-prog-sort-comparator-contract": {
+    "objectiveIds": [
+      "lo-cpp-algorithm-contracts"
+    ],
+    "familyId": "s3b-prog-sort-comparator-contract"
+  },
+  "s3b-prog-member-initialisation-order": {
+    "objectiveIds": [
+      "lo-cpp-object-construction"
+    ],
+    "familyId": "s3b-prog-member-initialisation-order"
+  },
+  "s3b-prog-nonvirtual-destructor": {
+    "objectiveIds": [
+      "lo-cpp-object-construction"
+    ],
+    "familyId": "s3b-prog-nonvirtual-destructor"
+  },
+  "s3b-prog-structured-binding-copy": {
+    "objectiveIds": [
+      "lo-cpp-ranges-bindings"
+    ],
+    "familyId": "s3b-prog-structured-binding-copy"
+  },
+  "s3b-prog-lazy-transform-view": {
+    "objectiveIds": [
+      "lo-cpp-ranges-bindings"
+    ],
+    "familyId": "s3b-prog-lazy-transform-view"
+  },
+  "s3b-prog-for-else-no-break": {
+    "objectiveIds": [
+      "lo-python-scope-control"
+    ],
+    "familyId": "s3b-prog-for-else-no-break"
+  },
+  "s3b-prog-unbound-local": {
+    "objectiveIds": [
+      "lo-python-scope-control"
+    ],
+    "familyId": "s3b-prog-unbound-local"
+  },
+  "s3b-prog-equal-numeric-keys": {
+    "objectiveIds": [
+      "lo-python-containers-aliasing"
+    ],
+    "familyId": "s3b-prog-equal-numeric-keys"
+  },
+  "s3b-prog-repeated-row-alias": {
+    "objectiveIds": [
+      "lo-python-containers-aliasing"
+    ],
+    "familyId": "s3b-prog-repeated-row-alias"
+  },
+  "s3b-prog-elementwise-versus-matmul": {
+    "objectiveIds": [
+      "lo-numpy-dtypes-products"
+    ],
+    "familyId": "s3b-prog-elementwise-versus-matmul"
+  },
+  "s3b-prog-uint8-array-wraparound": {
+    "objectiveIds": [
+      "lo-numpy-dtypes-products"
+    ],
+    "familyId": "s3b-prog-uint8-array-wraparound"
+  },
+  "s3b-prog-quadratic-merge-recurrence": {
+    "objectiveIds": [
+      "lo-programming-algorithms-and-complexity"
+    ],
+    "familyId": "s3b-prog-quadratic-merge-recurrence"
+  },
+  "s3b-prog-dijkstra-negative-edge": {
+    "objectiveIds": [
+      "lo-shortest-path-conditions"
+    ],
+    "familyId": "s3b-prog-dijkstra-negative-edge"
+  },
+  "s3b-prog-unsigned-countdown": {
+    "objectiveIds": [
+      "lo-programming-debugging-and-code-analysis"
+    ],
+    "familyId": "s3b-prog-unsigned-countdown"
+  },
+  "s3b-prog-remove-during-iteration": {
+    "objectiveIds": [
+      "lo-programming-debugging-and-code-analysis"
+    ],
+    "familyId": "s3b-prog-remove-during-iteration"
+  },
+  "s3b-prog-finite-difference-step": {
+    "objectiveIds": [
+      "lo-numerical-error-control"
+    ],
+    "familyId": "s3b-prog-finite-difference-step"
+  },
+  "s3b-prog-one-minus-cosine": {
+    "objectiveIds": [
+      "lo-numerical-error-control"
+    ],
+    "familyId": "s3b-prog-one-minus-cosine"
   }
 };
