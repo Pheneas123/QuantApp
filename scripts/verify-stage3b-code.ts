@@ -369,5 +369,37 @@ answer('prog-dijkstra-negative-edge','3 and 2');
 for(const [d,M] of [[1e-16,1],[1e-6,4]]){const bound=(h:number)=>M*h/2+2*d/h,h=2*Math.sqrt(d/M);close(bound(h)/(2*Math.sqrt(d*M)),1);for(const f of [.5,.9,1.1,2,2*Math.sqrt(d/M)])assert.ok(bound(h*f)>bound(h));}
 answer('prog-finite-difference-step','$2\\sqrt{\\delta/M}$');
 
+// Machine Learning: exact enumeration, simulated updates, quadrature and finite differences.
+{let mse=0;for(const f of [2-Math.sqrt(3),2+Math.sqrt(3)])for(const e of [-1,1])mse+=(e-f)**2/4;close(mse,8);}answer('ml-bias-variance-total','$8$');
+{let fits=0;for(let o=0;o<5;o++){for(let s=0;s<4;s++)for(let i=0;i<3;i++)fits++;fits++;}assert.equal(fits,65);}answer('ml-nested-cv-fit-count','$65$');
+{const loss=(w:number)=>[[-1,0],[1,1]].reduce((s,[x,y])=>{const p=1/(1+Math.exp(-w*x));return s-Math.log(y?p:1-p);},0);for(const w of [-3,-1,0,1,5,20])assert.ok(loss(w+1)<loss(w)&&loss(w)>0);
+ // The penalised derivative changes sign exactly once on a fine grid.
+ const g=(w:number)=>-2/(1+Math.exp(w))+2*.1*w,signs=range(2001).map(i=>Math.sign(g((i-1000)/100+.0007)));assert.equal(signs.filter((s,i)=>i&&s!==signs[i-1]).length,1);}
+answer('ml-separable-logistic-regression','No finite maximiser exists; adding $\\lambda w^2$ to the loss with $\\lambda>0$ gives a unique finite minimiser.');
+{const gini=(a:number,b:number)=>1-(a/(a+b))**2-(b/(a+b))**2;close(gini(4,4)-.5*gini(3,1)-.5*gini(1,3),1/8);}answer('ml-gini-split-gain','$1/8$');
+{const e=[5,3,1,1],scaled=(k:number)=>sum(e.slice(0,k).map(v=>(Math.sqrt(v)**2)))/sum(e);close(scaled(2),.8);}answer('ml-explained-variance-share','$8/10$');
+close(normal(0)/(normal(0)+normal(2)),1/(1+Math.exp(-2)));answer('ml-mixture-responsibility','$\\frac1{1+e^{-2}}$');
+{const g=[6,8],n=Math.hypot(...g),c=g.map(v=>v*Math.min(1,5/n));assert.deepEqual(c,[3,4]);close(Math.hypot(...c),5);}answer('ml-gradient-norm-clipping','$(3,4)$');
+// The proximal step minimises 0.6η|z|+½(z−v)²: confirm by direct search.
+{const v=1-.5*1.5,h=(z:number)=>.3*Math.abs(z)+(z-v)**2/2,best=range(4001).map(i=>(i-2000)/1000).reduce((a,b)=>h(b)<h(a)?b:a);assert.equal(best,0);}answer('ml-proximal-l1-step','$0$');
+// Exact variance for random-sign components in dimension 6 (the law only enters through its second moment).
+{const d=6;let m2=0;for(const a of range(2**d))for(const b of range(2**d)){let s=0;for(let i=0;i<d;i++)s+=((a>>i&1)?1:-1)*((b>>i&1)?1:-1);m2+=s*s/4**d;}close(m2,d);close(64/Math.sqrt(64)**2,1);}answer('ml-attention-score-scaling','$64$ and $1$');
+{const X=[-1,.5,2],Y=[.3,-.2,1];let u=[[.4,.1,.7],[.4,.1,.7]];for(let step=0;step<200;step++){const grad=u.map(()=>[0,0,0]);X.forEach((x,n)=>{const h=u.map(([w,b])=>Math.tanh(w*x+b)),e=sum(u.map((p,i)=>p[2]*h[i]))-Y[n];u.forEach((p,i)=>{const d=e*p[2]*(1-h[i]**2);grad[i][0]+=d*x;grad[i][1]+=d;grad[i][2]+=e*h[i];});});u=u.map((p,i)=>p.map((v,j)=>v-.05*grad[i][j]));}assert.deepEqual(u[0],u[1]);assert.notEqual(u[0][0],.4);}
+answer('ml-identical-hidden-units','They receive equal gradients and stay identical at every step.');
+close([1,2].reduceRight((G,r)=>r+.5*G,8),4);close(1+.5*4,3);answer('ml-two-step-return','$4$ and $3$');
+{let e=10,k=0;while(e>1){e*=.9;k++;}assert.equal(k,22);}answer('ml-value-iteration-error-bound','$22$');
+{const n=(x:number,m:number,v:number)=>Math.exp(-((x-m)**2)/(2*v))/Math.sqrt(2*Math.PI*v),p=(x:number)=>.5*n(x,-3,1)+.5*n(x,3,1),kl=(a:(x:number)=>number,b:(x:number)=>number)=>integrate(x=>a(x)*Math.log(a(x)/b(x)),-30,30,20000);
+ const forward=(m:number,v:number)=>kl(p,x=>n(x,m,v)),best=forward(0,10);for(const [m,v] of [[3,1],[0,1],[0,9],[0,11],[.2,10],[1,8]])assert.ok(forward(m,v)>best);
+ const one=kl(x=>n(x,3,1),p),wide=kl(x=>n(x,0,10),p);assert.ok(one<=Math.log(2)+1e-9);close(wide,.938,.001);}
+answer('ml-kl-direction-bimodal','$\\mathrm{KL}(p\\|q)$ is minimised by $N(0,10)$; $q=N(3,1)$ has $\\mathrm{KL}(q\\|p)\\le\\log2$, which is smaller than for $q=N(0,10)$.');
+close(integrate(t=>t**4,0,1)/.5**4,16/5,1e-8);answer('ml-coin-bayes-factor','$16/5$');
+{const h3=(w:number,h0=1)=>range(3).reduce(h=>w*h,h0),e=1e-5;close((h3(2,1+e)-h3(2,1-e))/(2*e),8,1e-6);close((h3(2+e)-h3(2-e))/(2*e),12,1e-6);}answer('ml-backpropagation-through-time','$8$ and $12$');
+// Posterior moments by quadrature of prior density times likelihood.
+{const w=(x:number)=>Math.exp(-((x-2)**2)/8-((6-x)**2)/8),z=integrate(w,-30,40,20000),m=integrate(x=>x*w(x),-30,40,20000)/z;close(m,4,1e-7);close(integrate(x=>(x-m)**2*w(x),-30,40,20000)/z,2,1e-7);}answer('ml-scalar-kalman-update','$N(4,2)$');
+{const score=(f:number)=>.6*(1-f)**2+.4*f**2;close(score(.8),.28);close(score(.6),.24);for(const i of range(101))assert.ok(score(i/100)>=.24-1e-12);}answer('ml-brier-calibration','$0.28$ and $0.24$');
+{const pos=10,neg=990,tp=.9*pos,fp=.1*neg;close(tp/(tp+fp),1/12);close(450/(450+50),.9);}answer('ml-precision-under-prevalence','$1/12$');
+{const rows=[['a',1],['b',0],['c',1],['d',5]] as [string,number][],enc=rows.map(([c])=>{const y=rows.filter(r=>r[0]===c).map(r=>r[1]);return sum(y)/y.length;});assert.deepEqual(enc,rows.map(r=>r[1]));}answer('ml-target-encoding-leak','The encoded column equals the target on every training row, so the model learns a leak.');
+for(const i of range(1001)){const p=i/1000;if(i!==200)assert.equal(1-p<4*p,p>.2);}close(1-.2,4*.2);answer('ml-cost-sensitive-threshold','$p\\ge0.2$');
+
 assert.equal(checked.size,stage3bQuestions.length);
 console.log(`PASS: ${checked.size}/${stage3bQuestions.length} Stage 3B keys cross-checked by enumeration, exact sums, quadrature, explicit laws or compiled and executed code. Limit theorems and statements over all laws rest on the derivations in the ledger; finite checks are supplementary.`);

@@ -5911,5 +5911,987 @@
       "prog-cancellation-identities"
     ],
     "difficulty": "medium"
+  },
+  {
+    "id": "s3b-ml-bias-variance-total",
+    "difficultyRationale": "One substitution into a three-term identity.",
+    "verificationBasis": "The expected squared error is $\\text{bias}^2+\\text{variance}+\\text{noise}=2^2+3+1=8$. The cross terms vanish because the noise in the new outcome is centred and independent of the training data. Adding the bias unsquared gives 6, and omitting the noise gives 7.",
+    "overlapReview": "The ensemble items compute variance only; the Statistics items decompose estimator error, without outcome noise.",
+    "objectiveReview": "Directly assesses: lo-bias-variance-validation. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. References: result-prediction-error, result-bias-variance; the full derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3b-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "$6$",
+        "accepted": false,
+        "review": "Uses the bias unsquared."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "$7$",
+        "accepted": false,
+        "review": "Omits irreducible noise."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "$8$",
+        "accepted": true,
+        "review": "4+3+1."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "$14$",
+        "accepted": false,
+        "review": "Squares the variance as well."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Finite and numerical checks support the recorded argument; they do not prove limit theorems or statements over all laws.",
+    "sources": [
+      "Explicit derivation in this record; executable checks in scripts/verify-stage3b-code.ts"
+    ],
+    "assumptionsChecked": "New noise independent of the training sets; finite second moments.",
+    "objectiveIds": [
+      "lo-bias-variance-validation"
+    ],
+    "familyId": "s3b-ml-bias-variance-total",
+    "knowledgeIds": [
+      "result-prediction-error",
+      "result-bias-variance"
+    ],
+    "difficulty": "easy"
+  },
+  {
+    "id": "s3b-ml-nested-cv-fit-count",
+    "difficultyRationale": "Requires translating a two-level validation design into a count.",
+    "verificationBasis": "Each outer fold needs $4\\times3=12$ inner fits and one refit, so 13 fits. Five outer folds give $5\\times13=65$. The value 60 omits the refits. The inner loop selects the setting and the outer loop estimates the performance of the whole selection procedure, so different outer folds may select different settings.",
+    "overlapReview": "Existing validation items concern leakage and selection optimism.",
+    "objectiveReview": "Directly assesses: lo-bias-variance-validation. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. References: result-nested-cv; the full derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3b-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "$65$",
+        "accepted": true,
+        "review": "5(4·3+1)."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "$60$",
+        "accepted": false,
+        "review": "Omits five refits."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "$20$",
+        "accepted": false,
+        "review": "Omits the inner folds and the refits."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "$17$",
+        "accepted": false,
+        "review": "Adds the levels instead of nesting them."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Finite and numerical checks support the recorded argument; they do not prove limit theorems or statements over all laws.",
+    "sources": [
+      "Explicit derivation in this record; executable checks in scripts/verify-stage3b-code.ts"
+    ],
+    "assumptionsChecked": "No final refit on all data is counted.",
+    "objectiveIds": [
+      "lo-bias-variance-validation"
+    ],
+    "familyId": "s3b-ml-nested-cv-fit-count",
+    "knowledgeIds": [
+      "result-nested-cv"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "s3b-ml-separable-logistic-regression",
+    "difficultyRationale": "Requires distinguishing an infimum from a minimum and explaining the effect of a penalty.",
+    "verificationBasis": "The negative log-likelihood is $2\\log(1+e^{-w})$. It is strictly decreasing with infimum 0, which no finite $w$ attains, so gradient descent makes $w$ grow without limit. The likelihood itself is at most 1. With $\\lambda w^2$ added, the loss is strictly convex and tends to infinity as $|w|\\to\\infty$, so it has exactly one minimiser. Correct classification alone does not maximise the likelihood.",
+    "overlapReview": "The logistic item evaluates a probability; no existing item covers separability.",
+    "objectiveReview": "Directly assesses: lo-classifier-fitting-splits. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. References: result-separable-logistic; the full derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3b-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "The unique maximiser is $w=0$.",
+        "accepted": false,
+        "review": "The loss still decreases at w=0."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "The likelihood is unbounded, so the loss tends to $-\\infty$.",
+        "accepted": false,
+        "review": "A likelihood of a binary outcome is at most 1."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "Every $w>0$ is a maximiser, because it classifies both points correctly.",
+        "accepted": false,
+        "review": "The loss differs between positive weights."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "No finite maximiser exists; adding $\\lambda w^2$ to the loss with $\\lambda>0$ gives a unique finite minimiser.",
+        "accepted": true,
+        "review": "Strict monotonicity and then strict convexity with coercivity."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Finite and numerical checks support the recorded argument; they do not prove limit theorems or statements over all laws.",
+    "sources": [
+      "Explicit derivation in this record; executable checks in scripts/verify-stage3b-code.ts"
+    ],
+    "assumptionsChecked": "Linearly separable data; one weight and no intercept.",
+    "objectiveIds": [
+      "lo-classifier-fitting-splits"
+    ],
+    "familyId": "s3b-ml-separable-logistic-regression",
+    "knowledgeIds": [
+      "result-separable-logistic"
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "s3b-ml-gini-split-gain",
+    "difficultyRationale": "Requires three impurity values and a weighted difference.",
+    "verificationBasis": "The parent impurity is $2\\cdot\\frac12\\cdot\\frac12=\\frac12$. The children have positive fractions $\\frac34$ and $\\frac14$, so each has impurity $2\\cdot\\frac34\\cdot\\frac14=\\frac38$. The weighted child impurity is $\\frac38$, and the decrease is $\\frac12-\\frac38=\\frac18$. The value $\\frac38$ is what remains after the split, not the improvement.",
+    "overlapReview": "No existing item covers decision-tree splitting.",
+    "objectiveReview": "Directly assesses: lo-classifier-fitting-splits. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. References: result-gini-gain; the full derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3b-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "$1/4$",
+        "accepted": false,
+        "review": "Decrease in misclassification rate."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "$1/8$",
+        "accepted": true,
+        "review": "1/2-3/8."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "$3/8$",
+        "accepted": false,
+        "review": "Impurity after the split."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "$1/2$",
+        "accepted": false,
+        "review": "Impurity before the split."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Finite and numerical checks support the recorded argument; they do not prove limit theorems or statements over all laws.",
+    "sources": [
+      "Explicit derivation in this record; executable checks in scripts/verify-stage3b-code.ts"
+    ],
+    "assumptionsChecked": "Binary classes; the right child has 1 positive and 3 negatives.",
+    "objectiveIds": [
+      "lo-classifier-fitting-splits"
+    ],
+    "familyId": "s3b-ml-gini-split-gain",
+    "knowledgeIds": [
+      "result-gini-gain"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "s3b-ml-explained-variance-share",
+    "difficultyRationale": "Direct use of the trace identity.",
+    "verificationBasis": "The total variance is the trace of the covariance matrix, which equals the sum of the eigenvalues: $5+3+1+1=10$. The first two components retain $5+3=8$, a fraction of $8/10$. Eigenvalues of the covariance matrix are already variances, so squaring them, which gives $34/36$, is wrong.",
+    "overlapReview": "Existing PCA items ask for a direction and a rank, not retained variance.",
+    "objectiveReview": "Directly assesses: lo-latent-structure-diagnostics. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. References: ml-pca, result-pca-explained-variance; the full derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3b-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "$2/4$",
+        "accepted": false,
+        "review": "Counts components."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "$34/36$",
+        "accepted": false,
+        "review": "Squares the eigenvalues."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "$5/10$",
+        "accepted": false,
+        "review": "Uses only the first component."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "$8/10$",
+        "accepted": true,
+        "review": "Sum of the two largest over the trace."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Finite and numerical checks support the recorded argument; they do not prove limit theorems or statements over all laws.",
+    "sources": [
+      "Explicit derivation in this record; executable checks in scripts/verify-stage3b-code.ts"
+    ],
+    "assumptionsChecked": "Covariance eigenvalues, not singular values of the data matrix.",
+    "objectiveIds": [
+      "lo-latent-structure-diagnostics"
+    ],
+    "familyId": "s3b-ml-explained-variance-share",
+    "knowledgeIds": [
+      "ml-pca",
+      "result-pca-explained-variance"
+    ],
+    "difficulty": "easy"
+  },
+  {
+    "id": "s3b-ml-mixture-responsibility",
+    "difficultyRationale": "Requires Bayes’ theorem with Gaussian densities.",
+    "verificationBasis": "The responsibility is the posterior probability $\\frac{\\phi(x-2)}{\\phi(x)+\\phi(x-2)}$, as the weights are equal. At $x=2$ the densities are proportional to $e^{-2}$ and $1$, which gives $\\frac1{1+e^{-2}}\\approx0.881$. The assignment is soft: a value of 1 would be the hard assignment used by k-means.",
+    "overlapReview": "The k-means items use hard assignments; no existing item covers mixtures or EM.",
+    "objectiveReview": "Directly assesses: lo-latent-structure-diagnostics. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. References: result-gaussian-mixture-em; the full derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3b-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "$\\frac1{1+e^{-2}}$",
+        "accepted": true,
+        "review": "Density ratio e² to 1."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "$1$",
+        "accepted": false,
+        "review": "Hard assignment."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "$\\frac1{1+e^{-4}}$",
+        "accepted": false,
+        "review": "Omits the factor 1/2 in the exponent."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "$\\frac12$",
+        "accepted": false,
+        "review": "Uses the prior weights only."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Finite and numerical checks support the recorded argument; they do not prove limit theorems or statements over all laws.",
+    "sources": [
+      "Explicit derivation in this record; executable checks in scripts/verify-stage3b-code.ts"
+    ],
+    "assumptionsChecked": "Equal weights and unit variances.",
+    "objectiveIds": [
+      "lo-latent-structure-diagnostics"
+    ],
+    "familyId": "s3b-ml-mixture-responsibility",
+    "knowledgeIds": [
+      "result-gaussian-mixture-em"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "s3b-ml-gradient-norm-clipping",
+    "difficultyRationale": "One norm and one rescaling.",
+    "verificationBasis": "The norm is $\\sqrt{36+64}=10$, which exceeds 5, so the whole vector is multiplied by $5/10$ to give $(3,4)$. The direction is unchanged. Clipping each coordinate at 5 would give $(5,5)$, which has a different direction and a norm above 5.",
+    "overlapReview": "No existing item covers clipping.",
+    "objectiveReview": "Directly assesses: lo-update-modifications. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. References: result-gradient-clipping; the full derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3b-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "$(5,5)$",
+        "accepted": false,
+        "review": "Clips each coordinate."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "$(3,4)$",
+        "accepted": true,
+        "review": "Rescales to norm 5."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "$(6,8)$",
+        "accepted": false,
+        "review": "The norm exceeds the threshold."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "$(1.2,1.6)$",
+        "accepted": false,
+        "review": "Divides by the threshold: norm 2."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Finite and numerical checks support the recorded argument; they do not prove limit theorems or statements over all laws.",
+    "sources": [
+      "Explicit derivation in this record; executable checks in scripts/verify-stage3b-code.ts"
+    ],
+    "assumptionsChecked": "Norm clipping rather than value clipping; no stabilising constant.",
+    "objectiveIds": [
+      "lo-update-modifications"
+    ],
+    "familyId": "s3b-ml-gradient-norm-clipping",
+    "knowledgeIds": [
+      "result-gradient-clipping"
+    ],
+    "difficulty": "easy"
+  },
+  {
+    "id": "s3b-ml-proximal-l1-step",
+    "difficultyRationale": "Two-stage update with a comparison.",
+    "verificationBasis": "The gradient step gives $v=1-0.5\\cdot1.5=0.25$. The threshold is $0.6\\cdot0.5=0.3$, which exceeds $|v|$, so the result is exactly 0. Soft thresholding is how an L1 penalty produces exact zeros. Subtracting without the maximum would give $-0.05$, which crosses zero incorrectly.",
+    "overlapReview": "Existing regularisation items use squared penalties; none has an L1 penalty.",
+    "objectiveReview": "Directly assesses: lo-update-modifications. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. References: result-soft-threshold; the full derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3b-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "$-0.05$",
+        "accepted": false,
+        "review": "Omits the maximum with zero."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "$0.25$",
+        "accepted": false,
+        "review": "Omits the threshold."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "$0$",
+        "accepted": true,
+        "review": "0.25 is below 0.3."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "$-0.35$",
+        "accepted": false,
+        "review": "Subtracts the unscaled weight 0.6."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Finite and numerical checks support the recorded argument; they do not prove limit theorems or statements over all laws.",
+    "sources": [
+      "Explicit derivation in this record; executable checks in scripts/verify-stage3b-code.ts"
+    ],
+    "assumptionsChecked": "The penalty weight is 0.6 and the step size 0.5.",
+    "objectiveIds": [
+      "lo-update-modifications"
+    ],
+    "familyId": "s3b-ml-proximal-l1-step",
+    "knowledgeIds": [
+      "result-soft-threshold"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "s3b-ml-attention-score-scaling",
+    "difficultyRationale": "Combines the variance of products, independent sums and scaling.",
+    "verificationBasis": "Each product $q_ik_i$ has mean 0 and variance $E[q_i^2]E[k_i^2]=1$. The 64 products are independent, so the sum has variance 64. Dividing by $\\sqrt{64}=8$ divides the variance by 64 and gives 1. Without the scaling, large scores can push the softmax towards a one-hot output with very small gradients.",
+    "overlapReview": "The attention-mask item concerns information flow, not score size.",
+    "objectiveReview": "Directly assesses: lo-network-signal-symmetry. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. References: result-attention-scaling; the full derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3b-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "$64$ and $8$",
+        "accepted": false,
+        "review": "Divides the variance by 8 rather than 64."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "$8$ and $1$",
+        "accepted": false,
+        "review": "8 is the standard deviation of the unscaled score."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "$64$ and $1$",
+        "accepted": true,
+        "review": "Sum of 64 unit variances, then division by 64."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "$1$ and $1/64$",
+        "accepted": false,
+        "review": "Treats the sum as an average."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Finite and numerical checks support the recorded argument; they do not prove limit theorems or statements over all laws.",
+    "sources": [
+      "Explicit derivation in this record; executable checks in scripts/verify-stage3b-code.ts"
+    ],
+    "assumptionsChecked": "All 128 components are independent, as an idealised initialisation model.",
+    "objectiveIds": [
+      "lo-network-signal-symmetry"
+    ],
+    "familyId": "s3b-ml-attention-score-scaling",
+    "knowledgeIds": [
+      "result-attention-scaling"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "s3b-ml-identical-hidden-units",
+    "difficultyRationale": "Requires a symmetry argument through backpropagation.",
+    "verificationBasis": "The two units have the same activations and the same output weights, so the chain rule gives equal gradients for their corresponding parameters. Equal parameters updated by equal amounts remain equal, and induction covers every step. The pair behaves like one unit with a doubled contribution. Random initialisation breaks this symmetry; dropout can also break it during training.",
+    "overlapReview": "The backpropagation item computes one derivative; this one tests an invariance.",
+    "objectiveReview": "Directly assesses: lo-network-signal-symmetry. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. References: result-hidden-unit-symmetry; the full derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3b-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "They separate after the first step, because backpropagation visits them in a different order.",
+        "accepted": false,
+        "review": "The gradients do not depend on the order of evaluation."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "One of them becomes zero.",
+        "accepted": false,
+        "review": "Equal updates cannot single out one unit."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "They separate if the learning rate is small enough.",
+        "accepted": false,
+        "review": "Equality holds for any learning rate."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "They receive equal gradients and stay identical at every step.",
+        "accepted": true,
+        "review": "Induction from equal parameters and gradients."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Finite and numerical checks support the recorded argument; they do not prove limit theorems or statements over all laws.",
+    "sources": [
+      "Explicit derivation in this record; executable checks in scripts/verify-stage3b-code.ts"
+    ],
+    "assumptionsChecked": "Exact arithmetic; no dropout or other random or unit-specific operation.",
+    "objectiveIds": [
+      "lo-network-signal-symmetry"
+    ],
+    "familyId": "s3b-ml-identical-hidden-units",
+    "knowledgeIds": [
+      "result-hidden-unit-symmetry"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "s3b-ml-two-step-return",
+    "difficultyRationale": "Requires two targets with different discounting.",
+    "verificationBasis": "The two-step target is $1+\\frac12\\cdot2+\\frac14\\cdot8=4$. The TD(0) target is $R_1+\\gamma V(S_1)=1+\\frac12\\cdot4=3$. The bootstrap value after two steps is discounted twice; discounting it once gives 6. The two targets differ because they replace the unknown later rewards by estimates at different times.",
+    "overlapReview": "Existing RL items use one-step targets only.",
+    "objectiveReview": "Directly assesses: lo-returns-and-iteration. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. References: result-n-step-return; the full derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3b-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "$4$ and $3$",
+        "accepted": true,
+        "review": "Correct discounting of both targets."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "$6$ and $3$",
+        "accepted": false,
+        "review": "Discounts V(S_2) once."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "$4$ and $5$",
+        "accepted": false,
+        "review": "Omits discounting in the second target."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "$2$ and $3$",
+        "accepted": false,
+        "review": "Omits the bootstrap term."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Finite and numerical checks support the recorded argument; they do not prove limit theorems or statements over all laws.",
+    "sources": [
+      "Explicit derivation in this record; executable checks in scripts/verify-stage3b-code.ts"
+    ],
+    "assumptionsChecked": "S_2 is nonterminal; both value estimates are fixed.",
+    "objectiveIds": [
+      "lo-returns-and-iteration"
+    ],
+    "familyId": "s3b-ml-two-step-return",
+    "knowledgeIds": [
+      "result-n-step-return"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "s3b-ml-value-iteration-error-bound",
+    "difficultyRationale": "Requires iterating a contraction and solving an exponential inequality.",
+    "verificationBasis": "Since $V^*$ is the fixed point, $\\|V_k-V^*\\|_\\infty\\le0.9^k\\cdot10$. The guarantee needs $0.9^k\\le0.1$, so $k\\ge2.3026/0.1054\\approx21.85$ and hence $k=22$. Rounding down to 21 leaves the bound at about 1.09. A linear estimate of one unit per step is not valid, because the bound shrinks geometrically.",
+    "overlapReview": "The Bellman fixed-point item solves one equation; none concerns convergence speed.",
+    "objectiveReview": "Directly assesses: lo-returns-and-iteration. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. References: result-value-iteration-contraction; the full derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3b-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "$10$",
+        "accepted": false,
+        "review": "Uses a linear decrease."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "$21$",
+        "accepted": false,
+        "review": "Rounds down."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "$22$",
+        "accepted": true,
+        "review": "Smallest integer above 21.85."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "$9$",
+        "accepted": false,
+        "review": "Uses 10 times 0.9."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Finite and numerical checks support the recorded argument; they do not prove limit theorems or statements over all laws.",
+    "sources": [
+      "Explicit derivation in this record; executable checks in scripts/verify-stage3b-code.ts"
+    ],
+    "assumptionsChecked": "Exact sweeps with synchronous updates.",
+    "objectiveIds": [
+      "lo-returns-and-iteration"
+    ],
+    "familyId": "s3b-ml-value-iteration-error-bound",
+    "knowledgeIds": [
+      "result-value-iteration-contraction"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "s3b-ml-kl-direction-bimodal",
+    "difficultyRationale": "Requires a moment-matching argument and a bound for the opposite direction.",
+    "verificationBasis": "Minimising $\\mathrm{KL}(p\\|q)$ over Gaussians maximises $E_p[\\log q]$, which matches the mean 0 and the variance $1+3^2=10$. For $q=N(3,1)$, $p\\ge\\frac12q$ gives $\\mathrm{KL}(q\\|p)\\le\\log2\\approx0.693$. For $N(0,10)$, numerical integration gives $\\mathrm{KL}(q\\|p)\\approx0.938$, because $q$ puts mass between and beyond the modes, where $p$ is small. Reverse KL therefore favours covering one mode here, and forward KL favours covering both.",
+    "overlapReview": "The ELBO item uses one identity; none compares the two directions.",
+    "objectiveReview": "Directly assesses: lo-bayesian-model-tools. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. References: result-kl-directions; the full derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3b-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "Both $\\mathrm{KL}(p\\|q)$ and $\\mathrm{KL}(q\\|p)$ are minimised by $N(0,10)$.",
+        "accepted": false,
+        "review": "The reverse direction does better at one mode."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "$\\mathrm{KL}(p\\|q)$ is minimised by $N(0,10)$; $q=N(3,1)$ has $\\mathrm{KL}(q\\|p)\\le\\log2$, which is smaller than for $q=N(0,10)$.",
+        "accepted": true,
+        "review": "Moment matching and the bound p≥q/2."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "$\\mathrm{KL}(p\\|q)$ is minimised by $N(3,1)$; $\\mathrm{KL}(q\\|p)$ is minimised by $N(0,10)$.",
+        "accepted": false,
+        "review": "Reverses the two behaviours."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "$\\mathrm{KL}(p\\|q)$ is minimised by $N(0,1)$, the average of the two components.",
+        "accepted": false,
+        "review": "Ignores the spread between the means."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Finite and numerical checks support the recorded argument; they do not prove limit theorems or statements over all laws.",
+    "sources": [
+      "Explicit derivation in this record; executable checks in scripts/verify-stage3b-code.ts"
+    ],
+    "assumptionsChecked": "Gaussian q with free mean and positive variance; natural logarithms.",
+    "objectiveIds": [
+      "lo-bayesian-model-tools"
+    ],
+    "familyId": "s3b-ml-kl-direction-bimodal",
+    "knowledgeIds": [
+      "result-kl-directions"
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "s3b-ml-coin-bayes-factor",
+    "difficultyRationale": "Requires a marginal likelihood integral and a ratio.",
+    "verificationBasis": "The marginal likelihood of $M_1$ averages the likelihood over the prior: $\\int_0^1\\theta^4d\\theta=\\frac15$. For $M_0$ it is $(\\frac12)^4=\\frac1{16}$. The Bayes factor is $\\frac{1/5}{1/16}=\\frac{16}5=3.2$. Using the maximum likelihood value $\\theta=1$ instead of the average gives 16, which ignores the penalty for spreading the prior over other values.",
+    "overlapReview": "Existing Bayesian items compute posteriors within one model, not evidence between models.",
+    "objectiveReview": "Directly assesses: lo-bayesian-model-tools. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. References: result-bayes-factor; the full derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3b-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "$16$",
+        "accepted": false,
+        "review": "Uses the maximised likelihood."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "$5/16$",
+        "accepted": false,
+        "review": "Gives the reciprocal."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "$4$",
+        "accepted": false,
+        "review": "Uses 1/4 for the integral."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "$16/5$",
+        "accepted": true,
+        "review": "1/5 divided by 1/16."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Finite and numerical checks support the recorded argument; they do not prove limit theorems or statements over all laws.",
+    "sources": [
+      "Explicit derivation in this record; executable checks in scripts/verify-stage3b-code.ts"
+    ],
+    "assumptionsChecked": "Same observed sequence under both models.",
+    "objectiveIds": [
+      "lo-bayesian-model-tools"
+    ],
+    "familyId": "s3b-ml-coin-bayes-factor",
+    "knowledgeIds": [
+      "result-bayes-factor"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "s3b-ml-backpropagation-through-time",
+    "difficultyRationale": "Requires distinguishing a state derivative from the derivative of a shared weight.",
+    "verificationBasis": "Since $h_3=w^3h_0$, $\\partial h_3/\\partial h_0=w^3=8$ and $dh_3/dw=3w^2h_0=12$. Backpropagation through time gives the same value by adding one contribution of $w^2h_0=4$ for each of the three uses of $w$. Reporting 4 keeps only one use. For $|w|\\ne1$ the factor $w^t$ vanishes or explodes as $t$ grows.",
+    "overlapReview": "The backpropagation item has one use of the weight; no existing item covers recurrence.",
+    "objectiveReview": "Directly assesses: lo-recurrent-and-state-space. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. References: result-bptt; the full derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3b-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "$8$ and $4$",
+        "accepted": false,
+        "review": "Counts one use of w."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "$8$ and $12$",
+        "accepted": true,
+        "review": "Unrolled derivatives of w³."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "$12$ and $8$",
+        "accepted": false,
+        "review": "Swaps the two derivatives."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "$6$ and $12$",
+        "accepted": false,
+        "review": "Uses 3w for the state derivative."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Finite and numerical checks support the recorded argument; they do not prove limit theorems or statements over all laws.",
+    "sources": [
+      "Explicit derivation in this record; executable checks in scripts/verify-stage3b-code.ts"
+    ],
+    "assumptionsChecked": "Scalar linear recurrence without inputs.",
+    "objectiveIds": [
+      "lo-recurrent-and-state-space"
+    ],
+    "familyId": "s3b-ml-backpropagation-through-time",
+    "knowledgeIds": [
+      "result-bptt"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "s3b-ml-scalar-kalman-update",
+    "difficultyRationale": "Requires a prediction step followed by a Gaussian update.",
+    "verificationBasis": "Prediction leaves the mean at 2 and increases the variance to $3+1=4$. The Kalman gain is $K=\\frac4{4+4}=\\frac12$. The updated mean is $2+\\frac12(6-2)=4$ and the updated variance is $(1-\\frac12)\\cdot4=2$. Omitting the prediction step uses $K=\\frac37$ and gives $N(\\frac{26}7,\\frac{12}7)$.",
+    "overlapReview": "The Gaussian predictive item conditions one pair; it has no state dynamics.",
+    "objectiveReview": "Directly assesses: lo-recurrent-and-state-space. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. References: result-kalman-scalar; the full derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3b-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "$N(4,2)$",
+        "accepted": true,
+        "review": "Predicted variance 4 and gain 1/2."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "$N(4,4)$",
+        "accepted": false,
+        "review": "Reports the predicted variance."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "$N(26/7,12/7)$",
+        "accepted": false,
+        "review": "Omits the process noise."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "$N(6,4)$",
+        "accepted": false,
+        "review": "Ignores the prediction."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Finite and numerical checks support the recorded argument; they do not prove limit theorems or statements over all laws.",
+    "sources": [
+      "Explicit derivation in this record; executable checks in scripts/verify-stage3b-code.ts"
+    ],
+    "assumptionsChecked": "Linear Gaussian model with independent noises.",
+    "objectiveIds": [
+      "lo-recurrent-and-state-space"
+    ],
+    "familyId": "s3b-ml-scalar-kalman-update",
+    "knowledgeIds": [
+      "result-kalman-scalar"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "s3b-ml-brier-calibration",
+    "difficultyRationale": "Requires an expected proper score for two forecasts.",
+    "verificationBasis": "For a forecast $f$ and event probability $p$, the expected score is $p(1-f)^2+(1-p)f^2=(f-p)^2+p(1-p)$. For $f=0.8$ it is $0.04+0.24=0.28$, and for $f=0.6$ it is $0.24$. The calibrated forecast has the smaller expected loss, but its score is not 0, because the outcome remains uncertain.",
+    "overlapReview": "Existing evaluation items use hard labels or rankings, not forecast probabilities.",
+    "objectiveReview": "Directly assesses: lo-probability-forecast-evaluation. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. References: result-brier-score; the full derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3b-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "$0.04$ and $0$",
+        "accepted": false,
+        "review": "Omits the outcome variance."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "$0.24$ and $0.24$",
+        "accepted": false,
+        "review": "Omits the miscalibration term."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "$0.20$ and $0.40$",
+        "accepted": false,
+        "review": "Uses absolute error at the likelier outcome."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "$0.28$ and $0.24$",
+        "accepted": true,
+        "review": "Miscalibration 0.04 plus variance 0.24."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Finite and numerical checks support the recorded argument; they do not prove limit theorems or statements over all laws.",
+    "sources": [
+      "Explicit derivation in this record; executable checks in scripts/verify-stage3b-code.ts"
+    ],
+    "assumptionsChecked": "The outcome has probability 0.6 in each case.",
+    "objectiveIds": [
+      "lo-probability-forecast-evaluation"
+    ],
+    "familyId": "s3b-ml-brier-calibration",
+    "knowledgeIds": [
+      "result-brier-score"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "s3b-ml-precision-under-prevalence",
+    "difficultyRationale": "Requires reweighting two error rates by prevalence and interpreting the change.",
+    "verificationBasis": "Precision is $\\frac{0.9\\pi}{0.9\\pi+0.1(1-\\pi)}$ for prevalence $\\pi$. With $\\pi=0.01$ this is $\\frac{0.009}{0.009+0.099}=\\frac1{12}\\approx0.083$. The ROC curve depends only on the two rates, so it does not change with prevalence, but precision does. A balanced test set can therefore greatly overstate the precision seen in deployment.",
+    "overlapReview": "The precision item uses fixed counts; this one transfers rates to a different prevalence.",
+    "objectiveReview": "Directly assesses: lo-probability-forecast-evaluation. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. References: result-precision-prevalence; the full derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3b-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "$0.9$",
+        "accepted": false,
+        "review": "Keeps the balanced value."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "$1/12$",
+        "accepted": true,
+        "review": "9 true positives and 99 false positives per 1000."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "$0.01$",
+        "accepted": false,
+        "review": "Reports the prevalence."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "$1/11$",
+        "accepted": false,
+        "review": "Divides true positives by false positives only."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Finite and numerical checks support the recorded argument; they do not prove limit theorems or statements over all laws.",
+    "sources": [
+      "Explicit derivation in this record; executable checks in scripts/verify-stage3b-code.ts"
+    ],
+    "assumptionsChecked": "The class-conditional score distributions do not change.",
+    "objectiveIds": [
+      "lo-probability-forecast-evaluation"
+    ],
+    "familyId": "s3b-ml-precision-under-prevalence",
+    "knowledgeIds": [
+      "result-precision-prevalence"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "s3b-ml-target-encoding-leak",
+    "difficultyRationale": "Requires recognising leakage inside the training set.",
+    "verificationBasis": "The mean over a category with one row is that row's own target, so the new feature reproduces the label exactly. The model can fit the training data perfectly by copying it, and the relation disappears for new rows. Encodings should be computed out of fold, so that a row's own target is excluded, usually with shrinkage towards the overall mean. Leakage can occur without using any test row.",
+    "overlapReview": "Existing leakage items cross a validation boundary; here the leak is from a row’s own label.",
+    "objectiveReview": "Directly assesses: lo-deployment-decisions. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. References: result-target-encoding; the full derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3b-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "The encoded column equals the target on every training row, so the model learns a leak.",
+        "accepted": true,
+        "review": "Mean of one target is that target."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "The encoded column is constant, so it carries no information.",
+        "accepted": false,
+        "review": "It varies with the target."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "Nothing: test rows were not used.",
+        "accepted": false,
+        "review": "Leakage here is within the training rows."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "The encoding has infinite variance.",
+        "accepted": false,
+        "review": "It has the same finite variance as the target."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Finite and numerical checks support the recorded argument; they do not prove limit theorems or statements over all laws.",
+    "sources": [
+      "Explicit derivation in this record; executable checks in scripts/verify-stage3b-code.ts"
+    ],
+    "assumptionsChecked": "Unsmoothed encoding fitted on the rows used for training.",
+    "objectiveIds": [
+      "lo-deployment-decisions"
+    ],
+    "familyId": "s3b-ml-target-encoding-leak",
+    "knowledgeIds": [
+      "result-target-encoding"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "s3b-ml-cost-sensitive-threshold",
+    "difficultyRationale": "Requires deriving a decision rule from asymmetric costs.",
+    "verificationBasis": "Predicting positive has expected cost $1-p$, and predicting negative has expected cost $4p$. Positive is at least as good when $1-p\\le4p$, that is $p\\ge\\frac15$. The threshold is $\\frac{c_{FP}}{c_{FP}+c_{FN}}$. The usual value 0.5 is optimal only for equal costs. Using the cost ratio $\\frac14$ as the probability threshold confuses odds with probability.",
+    "overlapReview": "No existing item covers decision thresholds or misclassification costs.",
+    "objectiveReview": "Directly assesses: lo-deployment-decisions. No new prerequisite edges.",
+    "hintReferenceReview": "Two progressive hints checked against the prompt and solution. References: result-cost-threshold; the full derivation is in the explanation.",
+    "verificationMethod": "Explicit derivation and all-choice refutation, supplemented by scripts/verify-stage3b-code.ts; not schema or model endorsement.",
+    "choices": [
+      {
+        "canonicalIndex": 0,
+        "answer": "$p\\ge0.5$",
+        "accepted": false,
+        "review": "Assumes equal costs."
+      },
+      {
+        "canonicalIndex": 1,
+        "answer": "$p\\ge0.8$",
+        "accepted": false,
+        "review": "Swaps the two costs."
+      },
+      {
+        "canonicalIndex": 2,
+        "answer": "$p\\ge0.2$",
+        "accepted": true,
+        "review": "1-p≤4p."
+      },
+      {
+        "canonicalIndex": 3,
+        "answer": "$p\\ge0.25$",
+        "accepted": false,
+        "review": "Applies the odds threshold to p."
+      }
+    ],
+    "verificationStatus": "checked-by-derivation-and-reproducible-checks; no external human certification",
+    "verificationLimitations": "Finite and numerical checks support the recorded argument; they do not prove limit theorems or statements over all laws.",
+    "sources": [
+      "Explicit derivation in this record; executable checks in scripts/verify-stage3b-code.ts"
+    ],
+    "assumptionsChecked": "p is the true conditional probability; at equality both decisions are optimal.",
+    "objectiveIds": [
+      "lo-deployment-decisions"
+    ],
+    "familyId": "s3b-ml-cost-sensitive-threshold",
+    "knowledgeIds": [
+      "result-cost-threshold"
+    ],
+    "difficulty": "medium"
   }
 ]

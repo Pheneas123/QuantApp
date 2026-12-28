@@ -900,5 +900,245 @@ export default [
     "tags": [
       "stage-3b"
     ]
+  },
+  {
+    "id": "result-prediction-error",
+    "name": "Prediction error with irreducible noise",
+    "type": "key_result",
+    "category": "Machine Learning",
+    "subcategory": "Machine learning foundations",
+    "statement": "At a fixed input, if $Y=f(x)+\\varepsilon$ with centred noise of variance σ² independent of the training data, then $E[(Y-\\hat f(x))^2]=(E[\\hat f(x)]-f(x))^2+\\operatorname{Var}(\\hat f(x))+\\sigma^2$. The three terms are squared bias, variance and irreducible noise.",
+    "assumptions": "Squared loss, finite second moments; expectation over training sets and the new outcome.",
+    "tags": [
+      "stage-3b"
+    ]
+  },
+  {
+    "id": "result-nested-cv",
+    "name": "Nested cross-validation",
+    "type": "key_result",
+    "category": "Machine Learning",
+    "subcategory": "Machine learning foundations",
+    "statement": "The inner loop of nested cross-validation selects a setting using only the outer training set, and the outer loop evaluates the complete selection procedure. With K outer folds, J inner folds, m settings and one refit for each outer fold, it needs K(mJ+1) fits.",
+    "assumptions": "Grid search over m settings; a final refit on all data is not included.",
+    "tags": [
+      "stage-3b"
+    ]
+  },
+  {
+    "id": "result-separable-logistic",
+    "name": "Logistic regression on separable data",
+    "type": "key_result",
+    "category": "Machine Learning",
+    "subcategory": "Supervised learning",
+    "statement": "If a hyperplane separates the classes strictly, the unregularised logistic loss has infimum 0 but no finite minimiser: scaling a separating weight vector up always reduces the loss. Adding a positive squared penalty on the weights restores a unique finite weight vector.",
+    "assumptions": "Binary labels, both classes present; with an intercept, the penalty may omit the intercept.",
+    "tags": [
+      "stage-3b"
+    ]
+  },
+  {
+    "id": "result-gini-gain",
+    "name": "Gini impurity decrease of a split",
+    "type": "key_result",
+    "category": "Machine Learning",
+    "subcategory": "Supervised learning",
+    "statement": "For a binary node with positive fraction p, Gini impurity is $2p(1-p)=1-p^2-(1-p)^2$. The gain of a split is the parent impurity minus the average child impurity weighted by the number of examples. It is never negative.",
+    "assumptions": "Unweighted examples; nonempty children.",
+    "tags": [
+      "stage-3b"
+    ]
+  },
+  {
+    "id": "result-pca-explained-variance",
+    "name": "Variance retained by principal components",
+    "type": "key_result",
+    "category": "Machine Learning",
+    "subcategory": "Unsupervised learning",
+    "statement": "The total variance of centred data is the trace of the covariance matrix, which is the sum of its eigenvalues. The first k principal components retain the sum of the k largest eigenvalues divided by the trace.",
+    "assumptions": "Covariance PCA with positive total variance. Eigenvalues are proportional to squared singular values of the centred data matrix.",
+    "tags": [
+      "stage-3b"
+    ]
+  },
+  {
+    "id": "result-gaussian-mixture-em",
+    "name": "EM responsibilities in a Gaussian mixture",
+    "type": "key_result",
+    "category": "Machine Learning",
+    "subcategory": "Unsupervised learning",
+    "statement": "In the E-step, component k receives responsibility $r_k(x)=\\frac{\\pi_kN(x;\\mu_k,\\Sigma_k)}{\\sum_j\\pi_jN(x;\\mu_j,\\Sigma_j)}$, its posterior probability. The M-step computes weights, means and covariances weighted by responsibilities. An EM iteration does not decrease the likelihood.",
+    "assumptions": "Current parameters are held fixed in the E-step; covariances are nonsingular.",
+    "tags": [
+      "stage-3b"
+    ]
+  },
+  {
+    "id": "result-gradient-clipping",
+    "name": "Gradient clipping by norm",
+    "type": "key_result",
+    "category": "Machine Learning",
+    "subcategory": "Optimisation and training",
+    "statement": "Clipping a gradient g at norm c>0 returns $g\\min(1,c/\\|g\\|)$ for g≠0. It limits the length and keeps the direction. Clipping each coordinate separately can change the direction.",
+    "assumptions": "Euclidean norm over all parameters treated as one vector.",
+    "tags": [
+      "stage-3b"
+    ]
+  },
+  {
+    "id": "result-soft-threshold",
+    "name": "Soft thresholding for an L1 penalty",
+    "type": "key_result",
+    "category": "Machine Learning",
+    "subcategory": "Optimisation and training",
+    "statement": "For $g(w)+\\lambda\\|w\\|_1$ with g differentiable, a proximal-gradient step computes $v=w-\\eta\\nabla g(w)$ and then $\\operatorname{sign}(v_i)\\max(|v_i|-\\eta\\lambda,0)$ for each coordinate. Coordinates with $|v_i|\\le\\eta\\lambda$ become exactly zero.",
+    "assumptions": "η, λ>0. Convergence needs further conditions, such as convex smooth g and a suitable step size.",
+    "tags": [
+      "stage-3b"
+    ]
+  },
+  {
+    "id": "result-attention-scaling",
+    "name": "Scaled dot-product attention scores",
+    "type": "key_result",
+    "category": "Machine Learning",
+    "subcategory": "Neural networks and deep learning",
+    "statement": "If the components of q and k in $\\mathbb R^d$ are independent with mean 0 and variance 1, then $q\\cdot k$ has mean 0 and variance d. Dividing by $\\sqrt d$ gives unit variance and helps to keep the softmax away from saturation.",
+    "assumptions": "An idealised model of the inputs; trained queries and keys need not satisfy it.",
+    "tags": [
+      "stage-3b"
+    ]
+  },
+  {
+    "id": "result-hidden-unit-symmetry",
+    "name": "Symmetry of identical hidden units",
+    "type": "key_result",
+    "category": "Machine Learning",
+    "subcategory": "Neural networks and deep learning",
+    "statement": "Hidden units in one layer with equal incoming and outgoing parameters receive equal gradients, so deterministic gradient training keeps them equal. Random initialisation of the weights breaks this symmetry.",
+    "assumptions": "Same activation function and learning rate; no random or unit-specific operation such as dropout.",
+    "tags": [
+      "stage-3b"
+    ]
+  },
+  {
+    "id": "result-n-step-return",
+    "name": "n-step bootstrap targets",
+    "type": "key_result",
+    "category": "Machine Learning",
+    "subcategory": "Reinforcement learning",
+    "statement": "The n-step target from time t is $\\sum_{i=1}^n\\gamma^{i-1}R_{t+i}+\\gamma^nV(S_{t+n})$. TD(0) is the case n=1. If the episode ends within n steps, the sum stops there and the bootstrap term is zero.",
+    "assumptions": "On-policy rewards; V is the current value estimate; 0≤γ≤1.",
+    "tags": [
+      "stage-3b"
+    ]
+  },
+  {
+    "id": "result-value-iteration-contraction",
+    "name": "Convergence rate of value iteration",
+    "type": "key_result",
+    "category": "Machine Learning",
+    "subcategory": "Reinforcement learning",
+    "statement": "In a finite Markov decision process with 0≤γ<1, the Bellman optimality operator satisfies $\\|TV-TU\\|_\\infty\\le\\gamma\\|V-U\\|_\\infty$. It has a unique fixed point V*, and value iteration satisfies $\\|V_k-V^*\\|_\\infty\\le\\gamma^k\\|V_0-V^*\\|_\\infty$.",
+    "assumptions": "Finite states and actions with bounded rewards; exact expectations and maximisation.",
+    "tags": [
+      "stage-3b"
+    ]
+  },
+  {
+    "id": "result-kl-directions",
+    "name": "Forward and reverse KL fits",
+    "type": "key_result",
+    "category": "Machine Learning",
+    "subcategory": "Probabilistic and Bayesian machine learning",
+    "statement": "Over Gaussians q, $\\mathrm{KL}(p\\|q)$ is minimised by matching the mean and covariance of p. Minimising $\\mathrm{KL}(q\\|p)$ heavily penalises mass where p is small, so for well-separated modes it tends to concentrate on one. If $p\\ge\\alpha q$ then $\\mathrm{KL}(q\\|p)\\le-\\log\\alpha$.",
+    "assumptions": "p has a density with finite second moments and nonsingular covariance; the concentration statement is a tendency, not a theorem for every p.",
+    "tags": [
+      "stage-3b"
+    ]
+  },
+  {
+    "id": "result-bayes-factor",
+    "name": "Marginal likelihood and Bayes factors",
+    "type": "key_result",
+    "category": "Machine Learning",
+    "subcategory": "Probabilistic and Bayesian machine learning",
+    "statement": "The evidence of a model is $p(D\\mid M)=\\int p(D\\mid\\theta,M)p(\\theta\\mid M)\\,d\\theta$. The Bayes factor of M₁ against M₀ is the ratio of their evidences and multiplies the prior odds to give the posterior odds. It averages over the prior rather than maximising the likelihood.",
+    "assumptions": "Proper priors and the same data under both models.",
+    "tags": [
+      "stage-3b"
+    ]
+  },
+  {
+    "id": "result-bptt",
+    "name": "Backpropagation through time",
+    "type": "key_result",
+    "category": "Machine Learning",
+    "subcategory": "Time series and sequential machine learning",
+    "statement": "A recurrent model uses the same weights at every step, so the derivative with respect to a weight is the sum of the contributions from all steps. For $h_t=wh_{t-1}$, $h_T=w^Th_0$, the state derivative is $w^T$ and the weight derivative is $Tw^{T-1}h_0$. Long products of this kind can vanish or explode.",
+    "assumptions": "Scalar linear recurrence for the formula; h₀ does not depend on w.",
+    "tags": [
+      "stage-3b"
+    ]
+  },
+  {
+    "id": "result-kalman-scalar",
+    "name": "Scalar Kalman filter",
+    "type": "key_result",
+    "category": "Machine Learning",
+    "subcategory": "Time series and sequential machine learning",
+    "statement": "For $X_t=X_{t-1}+\\eta_t$ and $Y_t=X_t+\\varepsilon_t$ with noise variances Q and R, a filtered law N(m,P) is predicted as N(m,P+Q). With $P^-=P+Q$ and $K=P^-/(P^-+R)$, the update after observing y is $N(m+K(y-m),(1-K)P^-)$.",
+    "assumptions": "Independent Gaussian noises, independent of the initial Gaussian state; R>0.",
+    "tags": [
+      "stage-3b"
+    ]
+  },
+  {
+    "id": "result-brier-score",
+    "name": "Brier score and calibration",
+    "type": "key_result",
+    "category": "Machine Learning",
+    "subcategory": "Evaluation and generalisation",
+    "statement": "For an event of probability p, the forecast f has expected Brier score $(f-p)^2+p(1-p)$. The first term is miscalibration and the second is unavoidable outcome variance. The score is strictly proper: its expectation is smallest only at f=p.",
+    "assumptions": "Binary outcome coded 0 or 1; lower scores are better.",
+    "tags": [
+      "stage-3b"
+    ]
+  },
+  {
+    "id": "result-precision-prevalence",
+    "name": "Precision and class prevalence",
+    "type": "key_result",
+    "category": "Machine Learning",
+    "subcategory": "Evaluation and generalisation",
+    "statement": "With true-positive rate t, false-positive rate u and prevalence π, precision is $t\\pi/(t\\pi+u(1-\\pi))$. If t and u stay fixed, precision falls as positives become rarer, while the ROC curve does not change.",
+    "assumptions": "Fixed threshold, unchanged class-conditional score distributions and at least one predicted positive in expectation.",
+    "tags": [
+      "stage-3b"
+    ]
+  },
+  {
+    "id": "result-target-encoding",
+    "name": "Leakage in target encoding",
+    "type": "key_result",
+    "category": "Machine Learning",
+    "subcategory": "Applied machine learning and implementation",
+    "statement": "Encoding a category by its mean target uses labels. If a row’s own label enters its encoding, the feature leaks the target, most strongly for rare categories. Computing encodings out of fold, with shrinkage towards the overall mean, reduces this.",
+    "assumptions": "Supervised learning on tabular data; the same rule applies inside every validation fold.",
+    "tags": [
+      "stage-3b"
+    ]
+  },
+  {
+    "id": "result-cost-threshold",
+    "name": "Cost-sensitive decision threshold",
+    "type": "key_result",
+    "category": "Machine Learning",
+    "subcategory": "Applied machine learning and implementation",
+    "statement": "If a false positive costs $c_{FP}$, a false negative costs $c_{FN}$ and correct decisions cost nothing, predicting positive minimises expected cost when $p\\ge c_{FP}/(c_{FP}+c_{FN})$. Equal costs give the threshold 0.5.",
+    "assumptions": "p is a calibrated conditional probability; both costs are positive.",
+    "tags": [
+      "stage-3b"
+    ]
   }
 ] satisfies KnowledgeObject[];
